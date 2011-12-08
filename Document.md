@@ -1,1 +1,1 @@
-[Install Guide](Install Guide)
+[Installation Guide](Installation Guide)
