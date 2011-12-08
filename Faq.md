@@ -1,0 +1,28 @@
+<hr noshade="noshade">
+<center>
+<a href="http://github.com/xianyi/OpenBLAS/wiki/Home"> [Home]</a>
+<a href="http://github.com/xianyi/OpenBLAS/wiki/Document"> [Document]</a>
+<a href="http://github.com/xianyi/OpenBLAS/wiki/faq"> [FAQ]</a>
+<a href="http://github.com/xianyi/OpenBLAS/wiki/download"> [Download]</a>
+<a href="http://list.rdcps.ac.cn/mailman/listinfo/openblas">[Mailing List]</a>
+</center>
+<hr noshade="noshade">
+
++ What is OpenBLAS? Why did you create this project?
+
+OpenBLAS is an open source BLAS library forked from GotoBLAS2-1.13 BSD version. Becasue Mr.Kazushige Goto left TACC, GotoBLAS is not an active project. Thus, we created this project to continue developing OpenBLAS/GotoBLAS.
+
++ What's the difference between OpenBLAS and GotoBLAS? 
+
+We optimized level 3 BLAS performance on [ICT Loongson-3A](http://en.wikipedia.org/wiki/Loongson) CPU. It outperformed GotoBLAS by 135% in single thread and 120% in 4 threads.
+
+We fixed some bugs of GotoBLAS including SEGFAULT bug on new Linux kernel, MingW32/64 bugs, ztrmm computing error bug on Intel Nehalem.
+
+We added some minor features, e.g. supporting "make install", compiling without LAPACK and upgrading LAPACK version into 3.4.1.
+
+You can find the total modifications in Changelog.txt.
+
++ What's the plan about Intel Sandybridge and AMD Bulldozer? 
+
+Yes, we indeed plan to optimize BLAS3 on Intel SandyBridge. We just bought some SandyBridge desktop computers for the experiment. I think we can achieve preliminary double precision BLAS 3 in 2012 Q1/Q2. We may complete BLAS3 tuning in second half year of 2012. So far, we don't have the plan about AMD Interlagos/Bulldozer. 
+
