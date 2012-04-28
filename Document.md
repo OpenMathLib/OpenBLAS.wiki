@@ -9,3 +9,5 @@
 <hr noshade="noshade">
 
 [Installation Guide](Installation-Guide)
+
+[Use OpenBLAS in MS Visual Studio](How-to-use-OpenBLAS-in-Microsoft-Visual-Studio)
