@@ -8,6 +8,8 @@
 </center>
 <hr noshade="noshade">
 
+### General questions
+
 + **What is OpenBLAS? Why did you create this project?**
 
 OpenBLAS is an open source BLAS library forked from GotoBLAS2-1.13 BSD version. Becasue Mr.Kazushige Goto left TACC, GotoBLAS is not an active project. Thus, we created this project to continue developing OpenBLAS/GotoBLAS.
@@ -30,3 +32,11 @@ We focus on optimizing BLAS3 on Intel SandyBridge. In our preliminary test, we o
 Please file an issue in this [issue page](https://github.com/xianyi/OpenBLAS/issues) or send a mail to [OpenBLAS mailing list](http://list.rdcps.ac.cn/mailman/listinfo/openblas).
 
 Please provide the information as following, CPU, OS, Compiler, OpenBLAS compiling flags(Makefile.rule). Meanwhile, please describe how to reproduce this bug.
+
+
+### OS
+
++ **How could I call an OpenBLAS function in Microsoft Visual Studio?** 
+
+Please read [this page](How-to-use-OpenBLAS-in-Microsoft-Visual-Studio).
+
