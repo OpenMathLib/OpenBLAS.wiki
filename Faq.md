@@ -34,9 +34,13 @@ Please file an issue in this [issue page](https://github.com/xianyi/OpenBLAS/iss
 Please provide the information as following, CPU, OS, Compiler, OpenBLAS compiling flags(Makefile.rule). Meanwhile, please describe how to reproduce this bug.
 
 
-### OS
+### OS and Compiler
 
 + **How could I call an OpenBLAS function in Microsoft Visual Studio?** 
 
 Please read [this page](How-to-use-OpenBLAS-in-Microsoft-Visual-Studio).
+
++ **How could I use CBLAS without C99 complex number support (e.g. Visual Studio)**
+
+Zaheer has fixed this bug. Now you can use the structure instead of C99 complex number. Please read [this issue page](http://github.com/xianyi/OpenBLAS/issues/95) for the details.
 
