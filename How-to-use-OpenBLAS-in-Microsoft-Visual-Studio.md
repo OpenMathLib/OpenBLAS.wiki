@@ -7,9 +7,9 @@
 
 ### Generate import library
 
-1. It requires the "lib" tool in MS Visual Studio. 
-1. cd OPENBLAS_TOP_DIR/exports
-1. For 32-bit, run "lib /machine:i386 /def:libopenblas.def". For 64-bit, run "lib /machine:X64 /def:libopenblas.def".
+1. It requires the `lib.exe` tool in MS Visual Studio. 
+1. `cd OPENBLAS_TOP_DIR/exports`
+1. For 32-bit, run `lib /machine:i386 /def:libopenblas.def`. For 64-bit, run `lib /machine:X64 /def:libopenblas.def`.
 1. Then, it will generate the import library "libopenblas.lib" and the export library "libopenblas.exp" in OPENBLAS_TOP_DIR/exports folder. Although the import library has the same name with the static library, they are totally different.
 
 ### Use OpenBLAS dll libray in Visual Studio
