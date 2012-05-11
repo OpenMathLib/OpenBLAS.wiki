@@ -10,9 +10,11 @@
 </center>
 <hr noshade="noshade">
 
+### Introduction
 OpenBLAS is an optimized BLAS library based on [GotoBLAS2](http://www.tacc.utexas.edu/tacc-projects/gotoblas2) 1.13 BSD version. OpenBLAS is an open source project supported by [Lab of Parallel Software and Computational Science, ISCAS](http://www.rdcps.ac.cn/).
 
-License: BSD
+### License
+BSD
 
 Copyright (c) 2011,2012 Lab of Parallel Software and Computational Science,ISCAS
 
@@ -43,3 +45,9 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, 
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE 
 USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+### Acknowledgements
+
+This work is partially supported by 
+* Research and Development of Compiler System and Toolchain for Domestic CPU, National S&T Major Projects: Core Electronic Devices, High-end General Chips and Fundamental Software (No.2009ZX01036-001-002)
