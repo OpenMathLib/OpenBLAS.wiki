@@ -44,3 +44,10 @@ Please read [this page](How-to-use-OpenBLAS-in-Microsoft-Visual-Studio).
 
 Zaheer has fixed this bug. Now you can use the structure instead of C99 complex number. Please read [this issue page](http://github.com/xianyi/OpenBLAS/issues/95) for the details.
 
++ **I have SEGFAULT with multi-threading on Linux. What's wrong?**
+
+This may be related to a bug in the Linux kernel 2.6.32 (?). Try applying the patch segaults.patch to disable mbind using
+
+     patch < segfaults.patch
+
+and see if the crashes persist. Note that this patch will lead to many compiler warnings.
