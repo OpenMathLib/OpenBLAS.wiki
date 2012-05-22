@@ -1,3 +1,41 @@
+On Windows it is currently (as of v0.1.1) only possible to build OpenBLAS with MinGW.  The resulting library can be used from Visual Studio, however it is only possible to link dynamically.  This configuration has not been thoroughly tested and should be considered experimental.
+
+### Incompatible x86 calling conventions
+
+Due to incompatibilities between the calling conventions of MinGW and Visual Studio you will need to make the following modifications (32-bit only):
+
+1. Force the use of G77 calling conventions:
+```
+--- a/Makefile.system
++++ b/Makefile.system
+@@ -382,7 +382,7 @@
+ endif
+
+ ifeq ($(F_COMPILER), GFORTRAN)
+-CCOMMON_OPT += -DF_INTERFACE_GFORT
++CCOMMON_OPT += -DF_INTERFACE_G77
+ FCOMMON_OPT += -Wall
+ EXTRALIB += -lgfortran
+ ifdef NO_BINARY_MODE
+```
+
+2. Ensure correct stack alignment
+```
+--- a/Makefile.rule
++++ b/Makefile.rule
+@@ -118,6 +118,9 @@ else
+ COMMON_OPT += -O2
+ endif
+
++# Stack alignment: compatibility with Visual Studio
++COMMON_OPT += -mincoming-stack-boundary=2
++
+ # Profiling flags
+ COMMON_PROF = -pg
+```
+
+Further details on why this is necessary are listed here: http://list.rdcps.ac.cn/pipermail/openblas/2012-May/000082.html
+
 ### Build OpenBLAS on Windows OS
 
 1. Install MinGW (GCC) compiler suite, 32-bit http://www.mingw.org/ or 64-bit http://mingw-w64.sourceforge.net/ . In addition, please install msys in MinGW.
