@@ -2,7 +2,9 @@ On Windows it is currently (as of v0.1.1) only possible to build OpenBLAS with M
 
 ### Incompatible x86 calling conventions
 
-Due to incompatibilities between the calling conventions of MinGW and Visual Studio you will need to make the following modifications (32-bit only):
+Due to incompatibilities between the calling conventions of MinGW and Visual Studio you will need to make the following modifications (**32-bit only**):
+
+1. Use the newer GCC 4.7.0. The older GCC (<4.7.0) is ABI incompatibility for returning aggregate structures larger than 8 bytes with MSVC. 
 
 1. Force the use of G77 calling conventions:
 ```
@@ -19,7 +21,7 @@ Due to incompatibilities between the calling conventions of MinGW and Visual Stu
  ifdef NO_BINARY_MODE
 ```
 
-2. Ensure correct stack alignment
+1. Ensure correct stack alignment
 ```
 --- a/Makefile.rule
 +++ b/Makefile.rule
