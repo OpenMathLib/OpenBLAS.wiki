@@ -1,5 +1,9 @@
 ## Quick Installation
 
+### Mac OSX
+
+If your CPU is Sandy Bridge, please use Clang version 3.1 and above. The Clang 3.0 will generate the wrong AVX binary code of OpenBLAS.
+
 ### FreeBSD
 
 You will need to install the following tools from the FreeBSD ports tree:
