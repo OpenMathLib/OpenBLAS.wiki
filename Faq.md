@@ -16,6 +16,8 @@ OpenBLAS is an open source BLAS library forked from GotoBLAS2-1.13 BSD version. 
 
 + **What's the difference between OpenBLAS and GotoBLAS?** 
 
+In OpenBLAS 0.2.0 version, we optimized level 3 BLAS on Intel Sandy Bridge 64-bit OS. We obtained the comparable performance with Intel MKL.  
+
 We optimized level 3 BLAS performance on [ICT Loongson-3A](http://en.wikipedia.org/wiki/Loongson) CPU. It outperformed GotoBLAS by 135% in single thread and 120% in 4 threads.
 
 We fixed some bugs of GotoBLAS including SEGFAULT bug on new Linux kernel, MingW32/64 bugs, ztrmm computing error bug on Intel Nehalem.
@@ -25,7 +27,13 @@ You can find the total modifications in Changelog.txt.
 
 + **What's the plan about Intel Sandybridge and AMD Bulldozer?** 
 
-We focus on optimizing BLAS3 on Intel SandyBridge. In our preliminary test, we obtained the comparable DGEMM perfomrance. We plans to achieve optimized double precision BLAS 3 in 2012 Q2. We may complete BLAS3 tuning in second half year of 2012. So far, we don't have the plan about AMD Interlagos/Bulldozer. 
+We already complete BLAS3 tuning of Sandy Bridge on x86-64 OS. So far, we don't have the plan about AMD Interlagos/Bulldozer. We didn't have AMD Interlagos/Bulldozer platform. 
+
++ **How about level-3 BLAS performance on Intel Sandy Bridge?** 
+
+We obtained the comparable performance with Intel MKL. Actually, OpenBLAS outperformed Intel MKL in some case.
+Here is DGEMM performance result on Intel Core i5-2500K Windows 7 SP1 64-bit.
+![Single Thread DGEMM Performance on Intel Desktop Sandy Bridge](http://xianyi.github.com/OpenBLAS/dgemm_snb_1thread.png)
 
 + **How could I report a bug?** 
 
