@@ -12,47 +12,48 @@
 
 + **What is OpenBLAS? Why did you create this project?**
 
-OpenBLAS is an open source BLAS library forked from GotoBLAS2-1.13 BSD version. Becasue Mr.Kazushige Goto left TACC, GotoBLAS is not an active project. Thus, we created this project to continue developing OpenBLAS/GotoBLAS.
+OpenBLAS is an open source BLAS library forked from the GotoBLAS2-1.13 BSD version. Since Mr. Kazushige Goto left TACC, GotoBLAS is no longer being maintained. Thus, we created this project to continue developing OpenBLAS/GotoBLAS.
 
 + **What's the difference between OpenBLAS and GotoBLAS?** 
 
-In OpenBLAS 0.2.0 version, we optimized level 3 BLAS on Intel Sandy Bridge 64-bit OS. We obtained the comparable performance with Intel MKL.  
+In OpenBLAS 0.2.0, we optimized level 3 BLAS on the Intel Sandy Bridge 64-bit OS. We obtained a performance comparable with that Intel MKL.  
 
-We optimized level 3 BLAS performance on [ICT Loongson-3A](http://en.wikipedia.org/wiki/Loongson) CPU. It outperformed GotoBLAS by 135% in single thread and 120% in 4 threads.
+We optimized level 3 BLAS performance on the [ICT Loongson-3A](http://en.wikipedia.org/wiki/Loongson) CPU. It outperformed GotoBLAS by 135% in a single thread and 120% in 4 threads.
 
-We fixed some bugs of GotoBLAS including SEGFAULT bug on new Linux kernel, MingW32/64 bugs, ztrmm computing error bug on Intel Nehalem.
-We added some minor features, e.g. supporting "make install", compiling without LAPACK and upgrading LAPACK version into 3.4.1.
+We fixed some GotoBLAS bugs including a SEGFAULT bug on the new Linux kernel, MingW32/64 bugs, and a ztrmm computing error bug on Intel Nehalem.
 
-You can find the total modifications in Changelog.txt.
+We also added some minor features, e.g. supporting "make install", compiling without LAPACK and upgrading the LAPACK version to 3.4.1.
 
-+ **What's the plan about Intel Sandybridge and AMD Bulldozer?** 
+You can find the full list of modifications in Changelog.txt.
 
-We already complete BLAS3 tuning of Sandy Bridge on x86-64 OS. So far, we don't have the plan about AMD Interlagos/Bulldozer. We didn't have AMD Interlagos/Bulldozer platform. 
++ **What's the plan for Intel Sandy Bridge and AMD Bulldozer?** 
 
-+ **How about level-3 BLAS performance on Intel Sandy Bridge?** 
+We already completed the BLAS3 tuning of Sandy Bridge on x86-64 OS. So far, we don't have plans for AMD Interlagos/Bulldozer because we don't have an AMD Interlagos/Bulldozer platform. 
 
-We obtained the comparable performance with Intel MKL. Actually, OpenBLAS outperformed Intel MKL in some case.
-Here is DGEMM performance result on Intel Core i5-2500K Windows 7 SP1 64-bit.
++ **How about the level 3 BLAS performance on Intel Sandy Bridge?** 
+
+We obtained a performance comparable with Intel MKL that actually outperformed Intel MKL in some cases.
+Here is the result of the DGEMM subroutine's performance on Intel Core i5-2500K Windows 7 SP1 64-bit:
 ![Single Thread DGEMM Performance on Intel Desktop Sandy Bridge](http://xianyi.github.com/OpenBLAS/dgemm_snb_1thread.png)
 
-+ **How could I report a bug?** 
++ **How can I report a bug?** 
 
-Please file an issue in this [issue page](https://github.com/xianyi/OpenBLAS/issues) or send a mail to [OpenBLAS mailing list](http://list.rdcps.ac.cn/mailman/listinfo/openblas).
+Please file an issue at this [issue page](https://github.com/xianyi/OpenBLAS/issues) or send mail to the [OpenBLAS mailing list](http://list.rdcps.ac.cn/mailman/listinfo/openblas).
 
-Please provide the information as following, CPU, OS, Compiler, OpenBLAS compiling flags(Makefile.rule). Meanwhile, please describe how to reproduce this bug.
+Please provide the following information: CPU, OS, compiler, and OpenBLAS compiling flags (Makefile.rule). In addition, please describe how to reproduce this bug.
 
 
 ### OS and Compiler
 
-+ **How could I call an OpenBLAS function in Microsoft Visual Studio?** 
++ **How can I call an OpenBLAS function in Microsoft Visual Studio?** 
 
 Please read [this page](How-to-use-OpenBLAS-in-Microsoft-Visual-Studio).
 
-+ **How could I use CBLAS without C99 complex number support (e.g. Visual Studio)**
++ **How can I use CBLAS without C99 complex number support (e.g. in Visual Studio)?**
 
-Zaheer has fixed this bug. Now you can use the structure instead of C99 complex number. Please read [this issue page](http://github.com/xianyi/OpenBLAS/issues/95) for the details.
+Zaheer has fixed this bug. You can now use the structure instead of C99 complex numbers. Please read [this issue page](http://github.com/xianyi/OpenBLAS/issues/95) for details.
 
-+ **I have SEGFAULT with multi-threading on Linux. What's wrong?**
++ **I get a SEGFAULT with multi-threading on Linux. What's wrong?**
 
 This may be related to a bug in the Linux kernel 2.6.32 (?). Try applying the patch segaults.patch to disable mbind using
 
