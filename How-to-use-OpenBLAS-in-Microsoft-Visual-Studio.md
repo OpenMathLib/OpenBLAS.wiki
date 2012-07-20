@@ -43,7 +43,6 @@ Further details on why this is necessary are listed here: http://list.rdcps.ac.c
 1. Install the MinGW (GCC) compiler suite, either 32-bit (http://www.mingw.org/) or 64-bit (http://mingw-w64.sourceforge.net/). In addition, please install MSYS with MinGW.
 1. Build OpenBLAS in the MSYS shell. Usually, you can just type "make". OpenBLAS will detect the compiler and CPU automatically. 
 1. After the build is complete, OpenBLAS will generate the static library "libopenblas.lib" and the shared dll library "libopenblas.dll" in the folder. You can type "make PREFIX=/your/installation/path install" to install the library to a certain location.
-1. You can use the static library with the MinGW compiler. However, you cannot use the static library in MS Visual Studio. In addition, because you are lacking the import library, you cannot use the .dll library in MS Visual Studio either.
 
 ### Generate import library
 
@@ -57,3 +56,7 @@ Further details on why this is necessary are listed here: http://list.rdcps.ac.c
 1. Please follow the documentation about using third-party .dll libraries in MS Visual Studio 2008 or 2010. 
 
 **Notice. If you need CBLAS, you should include cblas.h in /your/installation/path/include in Visual Studio.  Please read [this page](http://github.com/xianyi/OpenBLAS/issues/95).**
+
+### Limitations
+* Both static and dynamic linking are supported with MinGW.  With Visual Studio, however, only dynamic linking is supported and so you should use the import library.
+* Debugging from Visual Studio does not work because MinGW and Visual Studio have incompatible formats for debug information (PDB vs. DWARF/STABS).  You should either debug with GDB on the command-line or with a visual frontend, for instance [Eclipse](http://www.eclipse.org/cdt/) or [Qt Creator](http://qt.nokia.com/products/developer-tools/).
