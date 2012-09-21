@@ -1,4 +1,4 @@
-As of OpenBLAS v0.2.2, it is currently only possible on Windows to build OpenBLAS with MinGW.  The resulting library can be used in Visual Studio, but it can only be linked dynamically.  This configuration has not been thoroughly tested and should be considered experimental.
+As of OpenBLAS v0.2.3, it is currently only possible on Windows to build OpenBLAS with MinGW.  The resulting library can be used in Visual Studio, but it can only be linked dynamically.  This configuration has not been thoroughly tested and should be considered experimental.
 
 ### Incompatible x86 calling conventions
 
