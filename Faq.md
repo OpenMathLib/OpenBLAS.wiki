@@ -22,7 +22,7 @@ We optimized level 3 BLAS performance on the [ICT Loongson-3A](http://en.wikiped
 
 We fixed some GotoBLAS bugs including a SEGFAULT bug on the new Linux kernel, MingW32/64 bugs, and a ztrmm computing error bug on Intel Nehalem.
 
-We also added some minor features, e.g. supporting "make install", compiling without LAPACK and upgrading the LAPACK version to 3.4.1.
+We also added some minor features, e.g. supporting "make install", compiling without LAPACK and upgrading the LAPACK version to 3.4.2.
 
 You can find the full list of modifications in Changelog.txt.
 
@@ -60,3 +60,11 @@ This may be related to a bug in the Linux kernel 2.6.32 (?). Try applying the pa
      patch < segfaults.patch
 
 and see if the crashes persist. Note that this patch will lead to many compiler warnings.
+
++ **When I make the library, there is no such instruction: `xgetbv' error. What's wrong?**
+
+Please use GCC 4.4 and later version. This version supports xgetbv instruction. If you use the library for Sandy Bridge with AVX instructions, you should use GCC 4.6 and later version.
+
+On Mac OS X, please use Clang 3.1 and later version. For example, make CC=clang
+
+For the compatibility with old compilers (GCC < 4.4), you can enable NO_AVX flag. For example, make NO_AVX=1
