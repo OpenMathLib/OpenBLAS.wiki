@@ -9,12 +9,26 @@
 <hr noshade="noshade">
 
 ### General questions
++ **[What is OpenBLAS? Why did you create this project?](#pookie)**
++ **[What's the difference between OpenBLAS and GotoBLAS?](#gotoblas)** 
++ **[How can I report a bug?](#reportbug)** 
++ **[How can I use OpenBLAS in multi-threaded applications?](#multi-threaded)** 
++ **[What's the plan for Intel Sandy Bridge and AMD Bulldozer?](#sandybridge)** 
++ **[How about the level 3 BLAS performance on Intel Sandy Bridge?](#sandybridge_perf)**
 
-+ **What is OpenBLAS? Why did you create this project?**
+### OS and Compiler
++ **[How can I call an OpenBLAS function in Microsoft Visual Studio?](#MSVC)**
++ **[How can I use CBLAS without C99 complex number support (e.g. in Visual Studio)?](#C99_complex_number)**
++ **[I get a SEGFAULT with multi-threading on Linux. What's wrong?](#Linux_SEGFAULT)**
++ **[When I make the library, there is no such instruction: `xgetbv' error. What's wrong?](#xgetbv)** 
+
+<hr noshade="noshade">
+### General questions
++ <a id="what"></a>**What is OpenBLAS? Why did you create this project?**
 
 OpenBLAS is an open source BLAS library forked from the GotoBLAS2-1.13 BSD version. Since Mr. Kazushige Goto left TACC, GotoBLAS is no longer being maintained. Thus, we created this project to continue developing OpenBLAS/GotoBLAS.
 
-+ **What's the difference between OpenBLAS and GotoBLAS?** 
++ <a id="gotoblas"></a>**What's the difference between OpenBLAS and GotoBLAS?** 
 
 In OpenBLAS 0.2.0, we optimized level 3 BLAS on the Intel Sandy Bridge 64-bit OS. We obtained a performance comparable with that Intel MKL.  
 
@@ -26,34 +40,46 @@ We also added some minor features, e.g. supporting "make install", compiling wit
 
 You can find the full list of modifications in Changelog.txt.
 
-+ **What's the plan for Intel Sandy Bridge and AMD Bulldozer?** 
-
-We already completed the BLAS3 tuning of Sandy Bridge on x86-64 OS. So far, we don't have plans for AMD Interlagos/Bulldozer because we don't have an AMD Interlagos/Bulldozer platform. 
-
-+ **How about the level 3 BLAS performance on Intel Sandy Bridge?** 
-
-We obtained a performance comparable with Intel MKL that actually outperformed Intel MKL in some cases.
-Here is the result of the DGEMM subroutine's performance on Intel Core i5-2500K Windows 7 SP1 64-bit:
-![Single Thread DGEMM Performance on Intel Desktop Sandy Bridge](http://xianyi.github.com/OpenBLAS/dgemm_snb_1thread.png)
-
-+ **How can I report a bug?** 
++ <a id="reportbug"></a>**How can I report a bug?** 
 
 Please file an issue at this [issue page](https://github.com/xianyi/OpenBLAS/issues) or send mail to the [OpenBLAS mailing list](http://list.rdcps.ac.cn/mailman/listinfo/openblas).
 
 Please provide the following information: CPU, OS, compiler, and OpenBLAS compiling flags (Makefile.rule). In addition, please describe how to reproduce this bug.
 
++ <a id="multi-threaded"></a>**How can I use OpenBLAS in multi-threaded applications?** 
 
+If your application is already multi-threaded, it will conflict with OpenBLAS multi-threading. Thus, you must set OpenBLAS to use single thread as following.
+
+   * export OPENBLAS_NUM_THREADS=1 in the environment variables. 
+Or
+   * Call openblas_set_num_threads(1) in the application on runtime.
+Or
+   * Build OpenBLAS single thread version, e.g. make USE_THREAD=0
+
+If the application is parallelized by OpenMP, please build OpenBLAS with USE_OPENMP=1
+
++ <a id="sandybridge"></a>**What's the plan for Intel Sandy Bridge and AMD Bulldozer?** 
+
+We already completed the BLAS3 tuning of Sandy Bridge on x86-64 OS. So far, we don't have plans for AMD Interlagos/Bulldozer because we don't have an AMD Interlagos/Bulldozer platform. 
+
++ <a id="sandybridge_perf"></a>**How about the level 3 BLAS performance on Intel Sandy Bridge?** 
+
+We obtained a performance comparable with Intel MKL that actually outperformed Intel MKL in some cases.
+Here is the result of the DGEMM subroutine's performance on Intel Core i5-2500K Windows 7 SP1 64-bit:
+![Single Thread DGEMM Performance on Intel Desktop Sandy Bridge](http://xianyi.github.com/OpenBLAS/dgemm_snb_1thread.png)
+
+<hr noshade="noshade">
 ### OS and Compiler
 
-+ **How can I call an OpenBLAS function in Microsoft Visual Studio?** 
++ <a id="MSVC"></a>**How can I call an OpenBLAS function in Microsoft Visual Studio?** 
 
 Please read [this page](How-to-use-OpenBLAS-in-Microsoft-Visual-Studio).
 
-+ **How can I use CBLAS without C99 complex number support (e.g. in Visual Studio)?**
++ <a id="C99_complex_number"></a>**How can I use CBLAS without C99 complex number support (e.g. in Visual Studio)?**
 
 Zaheer has fixed this bug. You can now use the structure instead of C99 complex numbers. Please read [this issue page](http://github.com/xianyi/OpenBLAS/issues/95) for details.
 
-+ **I get a SEGFAULT with multi-threading on Linux. What's wrong?**
++ <a id="Linux_SEGFAULT"></a>**I get a SEGFAULT with multi-threading on Linux. What's wrong?**
 
 This may be related to a bug in the Linux kernel 2.6.32 (?). Try applying the patch segaults.patch to disable mbind using
 
@@ -61,7 +87,7 @@ This may be related to a bug in the Linux kernel 2.6.32 (?). Try applying the pa
 
 and see if the crashes persist. Note that this patch will lead to many compiler warnings.
 
-+ **When I make the library, there is no such instruction: `xgetbv' error. What's wrong?**
++ <a id="xgetbv"></a>**When I make the library, there is no such instruction: `xgetbv' error. What's wrong?**
 
 Please use GCC 4.4 and later version. This version supports xgetbv instruction. If you use the library for Sandy Bridge with AVX instructions, you should use GCC 4.6 and later version.
 
