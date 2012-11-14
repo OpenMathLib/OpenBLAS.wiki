@@ -6,21 +6,6 @@ Due to incompatibilities between the calling conventions of MinGW and Visual Stu
 
 1. Use the newer GCC 4.7.0. The older GCC (<4.7.0) has an ABI incompatibility for returning aggregate structures larger than 8 bytes with MSVC. 
 
-1. Force the use of G77 calling conventions:
-```
---- a/Makefile.system
-+++ b/Makefile.system
-@@ -382,7 +382,7 @@
- endif
-
- ifeq ($(F_COMPILER), GFORTRAN)
--CCOMMON_OPT += -DF_INTERFACE_GFORT
-+CCOMMON_OPT += -DF_INTERFACE_G77
- FCOMMON_OPT += -Wall
- EXTRALIB += -lgfortran
- ifdef NO_BINARY_MODE
-```
-
 1. Ensure the correct stack alignment:
 ```
 --- a/Makefile.rule
