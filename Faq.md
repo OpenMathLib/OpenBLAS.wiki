@@ -21,6 +21,8 @@
 + **[How can I use CBLAS without C99 complex number support (e.g. in Visual Studio)?](#C99_complex_number)**
 + **[I get a SEGFAULT with multi-threading on Linux. What's wrong?](#Linux_SEGFAULT)**
 + **[When I make the library, there is no such instruction: `xgetbv' error. What's wrong?](#xgetbv)** 
++ **[My build fails due to the linker error "multiple definition of `dlamc3_'". What is the problem?](#patch_missing)**
+
 
 <hr noshade="noshade">
 ### General questions
@@ -94,3 +96,9 @@ Please use GCC 4.4 and later version. This version supports xgetbv instruction. 
 On Mac OS X, please use Clang 3.1 and later version. For example, make CC=clang
 
 For the compatibility with old compilers (GCC < 4.4), you can enable NO_AVX flag. For example, make NO_AVX=1
+
++ <a id="patch_missing"></a>**My build fails due to the linker error "multiple definition of `dlamc3_'". What is the problem?**
+
+This linker error occurs if GNU patch is missing or if our patch for LAPACK fails to apply.
+
+Background: OpenBLAS implements optimized versions of some LAPACK functions, so we need to disable the reference versions.  If this process fails we end with duplicated implementations of the same function.
