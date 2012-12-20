@@ -13,6 +13,7 @@
 + **[What is OpenBLAS? Why did you create this project?](#pookie)**
 + **[What's the difference between OpenBLAS and GotoBLAS?](#gotoblas)** 
 + **[How can I report a bug?](#reportbug)** 
++ **[How to reference OpenBLAS.](#publication)** 
 + **[How can I use OpenBLAS in multi-threaded applications?](#multi-threaded)** 
 + **[What's the plan for Intel Sandy Bridge and AMD Bulldozer?](#sandybridge)** 
 + **[How about the level 3 BLAS performance on Intel Sandy Bridge?](#sandybridge_perf)**
@@ -48,6 +49,10 @@ You can find the full list of modifications in Changelog.txt.
 Please file an issue at this [issue page](https://github.com/xianyi/OpenBLAS/issues) or send mail to the [OpenBLAS mailing list](http://list.rdcps.ac.cn/mailman/listinfo/openblas).
 
 Please provide the following information: CPU, OS, compiler, and OpenBLAS compiling flags (Makefile.rule). In addition, please describe how to reproduce this bug.
+
++ <a id="publication"></a>**How to reference OpenBLAS.** 
+
+You can reference our papers in [this page](Publications). Alternatively, you can cite the OpenBLAS homepage  http://xianyi.github.com/OpenBLAS.
 
 + <a id="multi-threaded"></a>**How can I use OpenBLAS in multi-threaded applications?** 
 
