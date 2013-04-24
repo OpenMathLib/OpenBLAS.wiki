@@ -2,12 +2,12 @@
 
 <hr noshade="noshade">
 <center>
-<a href="Home"> [Home]</a>
-<a href="Document"> [Document]</a>
-<a href="faq"> [FAQ]</a>
-<a href="publications"> [Publications]</a>
-<a href="download"> [Download]</a>
-<a href="Mailing-List">[Mailing List]</a>
+<a href="wiki/Home"> [Home]</a>
+<a href="wiki/Document"> [Document]</a>
+<a href="wiki/faq"> [FAQ]</a>
+<a href="wiki/publications"> [Publications]</a>
+<a href="wiki/download"> [Download]</a>
+<a href="wiki/Mailing-List">[Mailing List]</a>
 </center>
 <hr noshade="noshade">
 
