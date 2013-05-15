@@ -24,7 +24,7 @@
 + **[I get a SEGFAULT with multi-threading on Linux. What's wrong?](#Linux_SEGFAULT)**
 + **[When I make the library, there is no such instruction: `xgetbv' error. What's wrong?](#xgetbv)** 
 + **[My build fails due to the linker error "multiple definition of `dlamc3_'". What is the problem?](#patch_missing)**
-
++ **[How could I disable OpenBLAS threading affinity on runtime?](#no_affinity)**
 
 <hr noshade="noshade">
 ### General questions
@@ -108,3 +108,12 @@ For the compatibility with old compilers (GCC < 4.4), you can enable NO_AVX flag
 This linker error occurs if GNU patch is missing or if our patch for LAPACK fails to apply.
 
 Background: OpenBLAS implements optimized versions of some LAPACK functions, so we need to disable the reference versions.  If this process fails we end with duplicated implementations of the same function.
+
++ <a id="no_affinity"></a>**How could I disable OpenBLAS threading affinity on runtime?**
+
+You can define the OPENBLAS_MAIN_FREE or GOTOBLAS_MAIN_FREE environment variable to disable threading affinity on runtime. For example, before the running,
+```
+export OPENBLAS_MAIN_FREE=1
+```
+
+Alternatively, you can disable affinity feature with enabling NO_AFFINITY=1 in Makefile.rule.
