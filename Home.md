@@ -17,7 +17,7 @@ OpenBLAS is an optimized BLAS library based on [GotoBLAS2](http://www.tacc.utexa
 ### License
 BSD
 
-Copyright (c) 2011,2012 Lab of Parallel Software and Computational Science,ISCAS
+Copyright (c) 2011-2013 CAS
 
 All rights reserved.
 
