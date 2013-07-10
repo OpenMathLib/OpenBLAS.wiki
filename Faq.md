@@ -15,7 +15,7 @@
 + **[How can I report a bug?](#reportbug)** 
 + **[How to reference OpenBLAS.](#publication)** 
 + **[How can I use OpenBLAS in multi-threaded applications?](#multi-threaded)** 
-+ **[What's the plan for Intel Sandy Bridge and AMD Bulldozer?](#sandybridge)** 
++ **[What's the plan for Intel Sandy Bridge, Haswell, AMD Bulldozer, Piledriver?](#sandybridge)** 
 + **[How about the level 3 BLAS performance on Intel Sandy Bridge?](#sandybridge_perf)**
 
 ### OS and Compiler
@@ -66,9 +66,12 @@ Or
 
 If the application is parallelized by OpenMP, please build OpenBLAS with USE_OPENMP=1
 
-+ <a id="sandybridge"></a>**What's the plan for Intel Sandy Bridge and AMD Bulldozer?** 
++ <a id="sandybridge"></a>**What's the plan for Intel Sandy Bridge, Haswell, AMD Bulldozer, Piledriver?** 
 
-We already completed the BLAS3 tuning of Sandy Bridge on x86-64 OS. So far, we don't have plans for AMD Interlagos/Bulldozer because we don't have an AMD Interlagos/Bulldozer platform. 
+ * We already completed the BLAS3 tuning of Sandy Bridge on x86-64 OS.  
+ * For AMD Interlagos/Bulldozer, Werner Saar already contributed the patch on x86-64 OS. 
+ * For AMD Piledriver, we already have some preliminary results for DGEMM, DGEMV, and DAXPY. However, we didn't merge these codes yet.  
+ * For Intel Haswell, we didn't have the platform.
 
 + <a id="sandybridge_perf"></a>**How about the level 3 BLAS performance on Intel Sandy Bridge?** 
 
