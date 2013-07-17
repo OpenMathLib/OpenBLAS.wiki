@@ -2,7 +2,7 @@ As of OpenBLAS v0.2.3, it is currently only possible on Windows to build OpenBLA
 
 ### Incompatible x86 calling conventions
 
-Due to incompatibilities between the calling conventions of MinGW and Visual Studio you will need to make the following modifications (**32-bit only**):
+Due to incompatibilities between the calling conventions of MinGW and Visual Studio you will need to make the following modifications ( **32-bit only** ):
 
 1. Use the newer GCC 4.7.0. The older GCC (<4.7.0) has an ABI incompatibility for returning aggregate structures larger than 8 bytes with MSVC. 
 
@@ -21,7 +21,7 @@ Due to incompatibilities between the calling conventions of MinGW and Visual Stu
  COMMON_PROF = -pg
 ```
 
-Further details on why this is necessary are listed here: http://list.rdcps.ac.cn/pipermail/openblas/2012-May/000082.html
+Further details on why this is necessary are listed here: http://permalink.gmane.org/gmane.comp.lib.openblas.general/97
 
 ### Build OpenBLAS on Windows OS
 
