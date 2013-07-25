@@ -1,4 +1,4 @@
-As of OpenBLAS v0.2.3, it is currently only possible on Windows to build OpenBLAS with MinGW.  The resulting library can be used in Visual Studio, but it can only be linked dynamically.  This configuration has not been thoroughly tested and should be considered experimental.
+As of OpenBLAS v0.2.7, it is currently only possible on Windows to build OpenBLAS with MinGW.  The resulting library can be used in Visual Studio, but it can only be linked dynamically.  This configuration has not been thoroughly tested and should be considered experimental.
 
 ### Incompatible x86 calling conventions
 
@@ -6,22 +6,6 @@ Due to incompatibilities between the calling conventions of MinGW and Visual Stu
 
 1. Use the newer GCC 4.7.0. The older GCC (<4.7.0) has an ABI incompatibility for returning aggregate structures larger than 8 bytes with MSVC. 
 
-1. Ensure the correct stack alignment:
-```
---- a/Makefile.rule
-+++ b/Makefile.rule
-@@ -118,6 +118,9 @@ else
- COMMON_OPT += -O2
- endif
-
-+# Stack alignment: compatibility with Visual Studio
-+COMMON_OPT += -mincoming-stack-boundary=2
-+
- # Profiling flags
- COMMON_PROF = -pg
-```
-
-Further details on why this is necessary are listed here: http://permalink.gmane.org/gmane.comp.lib.openblas.general/97
 
 ### Build OpenBLAS on Windows OS
 
