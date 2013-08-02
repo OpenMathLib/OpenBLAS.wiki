@@ -46,7 +46,7 @@ You can find the full list of modifications in Changelog.txt.
 
 + <a id="reportbug"></a>**How can I report a bug?** 
 
-Please file an issue at this [issue page](https://github.com/xianyi/OpenBLAS/issues) or send mail to the [OpenBLAS mailing list](http://list.rdcps.ac.cn/mailman/listinfo/openblas).
+Please file an issue at this [issue page](https://github.com/xianyi/OpenBLAS/issues) or send mail to the [OpenBLAS mailing list](https://groups.google.com/forum/#!forum/openblas-users).
 
 Please provide the following information: CPU, OS, compiler, and OpenBLAS compiling flags (Makefile.rule). In addition, please describe how to reproduce this bug.
 
