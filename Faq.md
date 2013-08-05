@@ -10,7 +10,7 @@
 <hr noshade="noshade">
 
 ### General questions
-+ **[What is OpenBLAS? Why did you create this project?](#pookie)**
++ **[What is OpenBLAS? Why did you create this project?](#what)**
 + **[What's the difference between OpenBLAS and GotoBLAS?](#gotoblas)** 
 + **[How can I report a bug?](#reportbug)** 
 + **[How to reference OpenBLAS.](#publication)** 
