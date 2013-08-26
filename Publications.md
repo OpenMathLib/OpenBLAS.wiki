@@ -11,7 +11,7 @@
 
 ### 2013
 
-* Wang Qian, Zhang Xianyi, Zhang Yunquan, Qing Yi, Liu Fangfang, **AUGEM: Automatically Generate High Performance Dense Linear Algebra Kernels on x86 CPUs**, IEEE/ACM SC13 Conference, Denver CO, November 2013. (accepted)
+* Wang Qian, Zhang Xianyi, Zhang Yunquan, Qing Yi,  **AUGEM: Automatically Generate High Performance Dense Linear Algebra Kernels on x86 CPUs**, In the International Conference for High Performance Computing, Networking, Storage and Analysis (SC'13), Denver CO, November 2013. [[pdf](http://xianyi.github.io/paper/augem_SC13.pdf)]
 
 ### 2012
 
