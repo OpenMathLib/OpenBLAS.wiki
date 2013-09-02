@@ -10,10 +10,14 @@
 </center>
 <hr noshade="noshade">
 
+You can read OpenBLAS statement of receipts and disbursement and cash balance on [google doc](https://docs.google.com/spreadsheet/ccc?key=0AghkTjXe2lDndE1UZml0dGpaUzJmZGhvenBZd1F2R1E&usp=sharing).
+
 ## Fundraiser
 
-https://docs.google.com/spreadsheet/ccc?key=0AghkTjXe2lDndE1UZml0dGpaUzJmZGhvenBZd1F2R1E&usp=sharing
+* [2013.8] [Testbed for OpenBLAS project](https://www.bountysource.com/fundraisers/443-testbed-for-openblas-project)
 
-### 2013.8 
+ * completed.
 
 ## For Hardware vendors
+
+We welcome the hardware donation, including the lastest CPU and boards.
