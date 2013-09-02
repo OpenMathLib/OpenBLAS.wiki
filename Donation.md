@@ -22,7 +22,7 @@ You can read OpenBLAS statement of receipts and disbursement and cash balance on
 
 ## For Personal Donation
 
-You can create a bounty for an issue on [bountysource.com](https://www.bountysource.com/trackers/69691-openblas). This may encourage developers to submit quality pull requests more frequently by creating bounties on existing issues.
+You can create a bounty for an issue on [bountysource.com](https://www.bountysource.com/trackers/69691-openblas). 
 
 ## For Hardware Vendors
 
