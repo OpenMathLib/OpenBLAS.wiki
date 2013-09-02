@@ -10,6 +10,8 @@
 </center>
 <hr noshade="noshade">
 
+Thank you for the support.
+
 You can read OpenBLAS statement of receipts and disbursement and cash balance on [google doc](https://docs.google.com/spreadsheet/ccc?key=0AghkTjXe2lDndE1UZml0dGpaUzJmZGhvenBZd1F2R1E&usp=sharing).
 
 ## Fundraiser
@@ -18,6 +20,10 @@ You can read OpenBLAS statement of receipts and disbursement and cash balance on
 
  * completed.
 
-## For Hardware vendors
+## For Personal Donation
 
-We welcome the hardware donation, including the lastest CPU and boards.
+You can create a bounty for an issue on [bountysource.com](https://www.bountysource.com/trackers/69691-openblas). This may encourage developers to submit quality pull requests more frequently by creating bounties on existing issues.
+
+## For Hardware Vendors
+
+We welcome the hardware donation, including the latest CPU and boards.
