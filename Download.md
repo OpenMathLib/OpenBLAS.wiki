@@ -6,6 +6,7 @@
 <a href="publications"> [Publications]</a>
 <a href="download"> [Download]</a>
 <a href="Mailing-List">[Mailing List]</a>
+<a href="Donation">[Donation]</a>
 </center>
 <hr noshade="noshade">
 
