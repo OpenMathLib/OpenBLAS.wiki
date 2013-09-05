@@ -20,6 +20,8 @@ You can read OpenBLAS statement of receipts and disbursement and cash balance on
 
  * completed.
 
+Here is [Backer list](https://github.com/xianyi/OpenBLAS/blob/develop/BACKERS.md).
+
 ## For Personal Donation
 
 You can create a bounty for an issue on [bountysource.com](https://www.bountysource.com/trackers/69691-openblas). 
