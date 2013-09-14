@@ -8,7 +8,6 @@
 <a href="wiki/publications"> [Publications]</a>
 <a href="wiki/download"> [Download]</a>
 <a href="wiki/Mailing-List">[Mailing List]</a>
-<a href="wiki/Mailing-List">[Mailing List]</a>
 <a href="wiki/Donation">[Donation]</a>
 </center>
 <hr noshade="noshade">
