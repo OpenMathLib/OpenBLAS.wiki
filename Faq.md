@@ -21,7 +21,7 @@
 
 ### OS and Compiler
 + **[How can I call an OpenBLAS function in Microsoft Visual Studio?](#MSVC)**
-+ **[How can I use CBLAS without C99 complex number support (e.g. in Visual Studio)?](#C99_complex_number)**
++ **[How can I use CBLAS and LAPACKE without C99 complex number support (e.g. in Visual Studio)?](#C99_complex_number)**
 + **[I get a SEGFAULT with multi-threading on Linux. What's wrong?](#Linux_SEGFAULT)**
 + **[When I make the library, there is no such instruction: `xgetbv' error. What's wrong?](#xgetbv)** 
 + **[My build fails due to the linker error "multiple definition of `dlamc3_'". What is the problem?](#patch_missing)**
@@ -87,9 +87,11 @@ Here is the result of the DGEMM subroutine's performance on Intel Core i5-2500K 
 
 Please read [this page](How-to-use-OpenBLAS-in-Microsoft-Visual-Studio).
 
-+ <a id="C99_complex_number"></a>**How can I use CBLAS without C99 complex number support (e.g. in Visual Studio)?**
++ <a id="C99_complex_number"></a>**How can I use CBLAS and LAPACKE without C99 complex number support (e.g. in Visual Studio)?**
 
 Zaheer has fixed this bug. You can now use the structure instead of C99 complex numbers. Please read [this issue page](http://github.com/xianyi/OpenBLAS/issues/95) for details.
+
+[This issue](https://github.com/xianyi/OpenBLAS/issues/305) is for using LAPACKE in Visual Studio.
 
 + <a id="Linux_SEGFAULT"></a>**I get a SEGFAULT with multi-threading on Linux. What's wrong?**
 
