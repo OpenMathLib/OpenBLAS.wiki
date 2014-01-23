@@ -19,7 +19,7 @@ OpenBLAS is an optimized BLAS library based on [GotoBLAS2](http://www.tacc.utexa
 
 ### License
 
-Copyright (c) 2011-2014,                      The OpenBLAS Project
+Copyright (c) 2011-2014,                      The OpenBLAS Project  
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without                                                     
