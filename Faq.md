@@ -26,6 +26,7 @@
 + **[When I make the library, there is no such instruction: `xgetbv' error. What's wrong?](#xgetbv)** 
 + **[My build fails due to the linker error "multiple definition of `dlamc3_'". What is the problem?](#patch_missing)**
 + **[How could I disable OpenBLAS threading affinity on runtime?](#no_affinity)**
++ **[How to solve undefined reference errors when statically linking against libopenblas.a](#static_link)**
 
 <hr noshade="noshade">
 ### General questions
@@ -123,3 +124,40 @@ export OPENBLAS_MAIN_FREE=1
 ```
 
 Alternatively, you can disable affinity feature with enabling NO_AFFINITY=1 in Makefile.rule.
+
++ <a id="static_link"></a>**How to solve undefined reference errors when statically linking against libopenblas.a**
+
+On Linux, if OpenBLAS was compiled with threading support (`USE_THREAD=1` by default), custom programs statically linked against `libopenblas.a` should also link to the pthread library e.g.:
+
+```
+gcc -static -I/opt/OpenBLAS/include -L/opt/OpenBLAS/lib -o my_program my_program.c -lopenblas -lpthread
+```
+
+Failing to add the `-lpthread` flag will cause errors such as:
+
+```
+/opt/OpenBLAS/libopenblas.a(memory.o): In function `_touch_memory':
+memory.c:(.text+0x15): undefined reference to `pthread_mutex_lock'
+memory.c:(.text+0x41): undefined reference to `pthread_mutex_unlock'
+/opt/OpenBLAS/libopenblas.a(memory.o): In function `openblas_fork_handler':
+memory.c:(.text+0x440): undefined reference to `pthread_atfork'
+/opt/OpenBLAS/libopenblas.a(memory.o): In function `blas_memory_alloc':
+memory.c:(.text+0x7a5): undefined reference to `pthread_mutex_lock'
+memory.c:(.text+0x825): undefined reference to `pthread_mutex_unlock'
+/opt/OpenBLAS/libopenblas.a(memory.o): In function `blas_shutdown':
+memory.c:(.text+0x9e1): undefined reference to `pthread_mutex_lock'
+memory.c:(.text+0xa6e): undefined reference to `pthread_mutex_unlock'
+/opt/OpenBLAS/libopenblas.a(blas_server.o): In function `blas_thread_server':
+blas_server.c:(.text+0x273): undefined reference to `pthread_mutex_lock'
+blas_server.c:(.text+0x287): undefined reference to `pthread_mutex_unlock'
+blas_server.c:(.text+0x33f): undefined reference to `pthread_cond_wait'
+/opt/OpenBLAS/libopenblas.a(blas_server.o): In function `blas_thread_init':
+blas_server.c:(.text+0x416): undefined reference to `pthread_mutex_lock'
+blas_server.c:(.text+0x4be): undefined reference to `pthread_mutex_init'
+blas_server.c:(.text+0x4ca): undefined reference to `pthread_cond_init'
+blas_server.c:(.text+0x4e0): undefined reference to `pthread_create'
+blas_server.c:(.text+0x50f): undefined reference to `pthread_mutex_unlock'
+...
+```
+
+The `-lpthread` is not required when linking dynamically against `libopenblas.so.0`.
