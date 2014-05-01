@@ -30,11 +30,11 @@
 
 <hr noshade="noshade">
 ### General questions
-+ <a id="what"></a>**What is OpenBLAS? Why did you create this project?**
++ <a name="what"></a>**What is OpenBLAS? Why did you create this project?**
 
 OpenBLAS is an open source BLAS library forked from the GotoBLAS2-1.13 BSD version. Since Mr. Kazushige Goto left TACC, GotoBLAS is no longer being maintained. Thus, we created this project to continue developing OpenBLAS/GotoBLAS.
 
-+ <a id="gotoblas"></a>**What's the difference between OpenBLAS and GotoBLAS?** 
++ <a name="gotoblas"></a>**What's the difference between OpenBLAS and GotoBLAS?** 
 
 In OpenBLAS 0.2.0, we optimized level 3 BLAS on the Intel Sandy Bridge 64-bit OS. We obtained a performance comparable with that Intel MKL.  
 
@@ -46,17 +46,17 @@ We also added some minor features, e.g. supporting "make install", compiling wit
 
 You can find the full list of modifications in Changelog.txt.
 
-+ <a id="reportbug"></a>**How can I report a bug?** 
++ <a name="reportbug"></a>**How can I report a bug?** 
 
 Please file an issue at this [issue page](https://github.com/xianyi/OpenBLAS/issues) or send mail to the [OpenBLAS mailing list](https://groups.google.com/forum/#!forum/openblas-users).
 
 Please provide the following information: CPU, OS, compiler, and OpenBLAS compiling flags (Makefile.rule). In addition, please describe how to reproduce this bug.
 
-+ <a id="publication"></a>**How to reference OpenBLAS.** 
++ <a name="publication"></a>**How to reference OpenBLAS.** 
 
 You can reference our papers in [this page](Publications). Alternatively, you can cite the OpenBLAS homepage  http://xianyi.github.com/OpenBLAS.
 
-+ <a id="multi-threaded"></a>**How can I use OpenBLAS in multi-threaded applications?** 
++ <a name="multi-threaded"></a>**How can I use OpenBLAS in multi-threaded applications?** 
 
 If your application is already multi-threaded, it will conflict with OpenBLAS multi-threading. Thus, you must set OpenBLAS to use single thread as following.
 
@@ -68,14 +68,14 @@ Or
 
 If the application is parallelized by OpenMP, please build OpenBLAS with USE_OPENMP=1
 
-+ <a id="sandybridge"></a>**What's the plan for Intel Sandy Bridge, Haswell, AMD Bulldozer, Piledriver?** 
++ <a name="sandybridge"></a>**What's the plan for Intel Sandy Bridge, Haswell, AMD Bulldozer, Piledriver?** 
 
  * We already completed the BLAS3 tuning of Sandy Bridge on x86-64 OS.  
  * For AMD Interlagos/Bulldozer, Werner Saar already contributed the patch on x86-64 OS. 
  * For AMD Piledriver, we already have some preliminary results for DGEMM, DGEMV, and DAXPY. However, we didn't merge these codes yet.  
  * For Intel Haswell, we didn't have the platform.
 
-+ <a id="sandybridge_perf"></a>**How about the level 3 BLAS performance on Intel Sandy Bridge?** 
++ <a name="sandybridge_perf"></a>**How about the level 3 BLAS performance on Intel Sandy Bridge?** 
 
 We obtained a performance comparable with Intel MKL that actually outperformed Intel MKL in some cases.
 Here is the result of the DGEMM subroutine's performance on Intel Core i5-2500K Windows 7 SP1 64-bit:
@@ -84,17 +84,17 @@ Here is the result of the DGEMM subroutine's performance on Intel Core i5-2500K 
 <hr noshade="noshade">
 ### OS and Compiler
 
-+ <a id="MSVC"></a>**How can I call an OpenBLAS function in Microsoft Visual Studio?** 
++ <a name="MSVC"></a>**How can I call an OpenBLAS function in Microsoft Visual Studio?** 
 
 Please read [this page](How-to-use-OpenBLAS-in-Microsoft-Visual-Studio).
 
-+ <a id="C99_complex_number"></a>**How can I use CBLAS and LAPACKE without C99 complex number support (e.g. in Visual Studio)?**
++ <a name="C99_complex_number"></a>**How can I use CBLAS and LAPACKE without C99 complex number support (e.g. in Visual Studio)?**
 
 Zaheer has fixed this bug. You can now use the structure instead of C99 complex numbers. Please read [this issue page](http://github.com/xianyi/OpenBLAS/issues/95) for details.
 
 [This issue](https://github.com/xianyi/OpenBLAS/issues/305) is for using LAPACKE in Visual Studio.
 
-+ <a id="Linux_SEGFAULT"></a>**I get a SEGFAULT with multi-threading on Linux. What's wrong?**
++ <a name="Linux_SEGFAULT"></a>**I get a SEGFAULT with multi-threading on Linux. What's wrong?**
 
 This may be related to a bug in the Linux kernel 2.6.32 (?). Try applying the patch segaults.patch to disable mbind using
 
@@ -102,7 +102,7 @@ This may be related to a bug in the Linux kernel 2.6.32 (?). Try applying the pa
 
 and see if the crashes persist. Note that this patch will lead to many compiler warnings.
 
-+ <a id="xgetbv"></a>**When I make the library, there is no such instruction: `xgetbv' error. What's wrong?**
++ <a name="xgetbv"></a>**When I make the library, there is no such instruction: `xgetbv' error. What's wrong?**
 
 Please use GCC 4.4 and later version. This version supports xgetbv instruction. If you use the library for Sandy Bridge with AVX instructions, you should use GCC 4.6 and later version.
 
@@ -110,13 +110,13 @@ On Mac OS X, please use Clang 3.1 and later version. For example, make CC=clang
 
 For the compatibility with old compilers (GCC < 4.4), you can enable NO_AVX flag. For example, make NO_AVX=1
 
-+ <a id="patch_missing"></a>**My build fails due to the linker error "multiple definition of `dlamc3_'". What is the problem?**
++ <a name="patch_missing"></a>**My build fails due to the linker error "multiple definition of `dlamc3_'". What is the problem?**
 
 This linker error occurs if GNU patch is missing or if our patch for LAPACK fails to apply.
 
 Background: OpenBLAS implements optimized versions of some LAPACK functions, so we need to disable the reference versions.  If this process fails we end with duplicated implementations of the same function.
 
-+ <a id="no_affinity"></a>**How could I disable OpenBLAS threading affinity on runtime?**
++ <a name="no_affinity"></a>**How could I disable OpenBLAS threading affinity on runtime?**
 
 You can define the OPENBLAS_MAIN_FREE or GOTOBLAS_MAIN_FREE environment variable to disable threading affinity on runtime. For example, before the running,
 ```
@@ -125,7 +125,7 @@ export OPENBLAS_MAIN_FREE=1
 
 Alternatively, you can disable affinity feature with enabling NO_AFFINITY=1 in Makefile.rule.
 
-+ <a id="static_link"></a>**How to solve undefined reference errors when statically linking against libopenblas.a**
++ <a name="static_link"></a>**How to solve undefined reference errors when statically linking against libopenblas.a**
 
 On Linux, if OpenBLAS was compiled with threading support (`USE_THREAD=1` by default), custom programs statically linked against `libopenblas.a` should also link to the pthread library e.g.:
 
