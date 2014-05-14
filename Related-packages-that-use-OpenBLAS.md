@@ -1,1 +1,2 @@
-<a href='http://www.ceemple.com'>Ceemple - Rapid C++ technical computing environment, with built-in OpenBLAS support</a>
+<a href='http://julialang.org/'>Julia - a high-level, high-performance dynamic programming language for technical computing</a>
+<a href='http://www.ceemple.com'>Ceemple - Rapid C++ technical computing environment</a>
