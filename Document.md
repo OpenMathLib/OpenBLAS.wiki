@@ -15,3 +15,5 @@
 [Use OpenBLAS in MS Visual Studio](How-to-use-OpenBLAS-in-Microsoft-Visual-Studio)
 
 [Generate import library for MingW](How-to-generate-import-library-for-MingW)
+
+[Related packages that use OpenBLAS](Related-packages-that-use-OpenBLAS)
