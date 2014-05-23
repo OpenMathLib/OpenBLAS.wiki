@@ -1,4 +1,4 @@
-Werner found a lot of bugs about lapack testing. In 0.2.9 version, we used a walk around,e.g. fallback to the old kernel, replacing the optimized kernel with reference kernel. We must fix them in future release.
+Werner found a lot of bugs about lapack testing. In 0.2.9 version, we used a work-around,e.g. fallback to the old kernel, replacing the optimized kernel with reference kernel. We must fix them in future release.
 
 * Nehalem dgemm kernel. Fallback to core2 kernel.
 * Sandy bridge sgemm, cgemm kernels. Fallback to  Nehalem kernels.
