@@ -5,7 +5,7 @@ Werner found a lot of bugs about lapack testing. In 0.2.9 version, we used a wor
 * Sandy bridge cgemm kernel. Fallback to  Nehalem kernels.
 * sbmv, zsbmv, smp bug (interface/sbmv.c zsbmv.c). Now, it is only sequential.
 * zhbmv, smp bug. 
-* scal, zscal x86/x86_64 kernels. Fallback to C implementation.
+* ~~scal, zscal x86/x86_64 kernels. Fallback to C implementation.~~
 * ~~potri, zpotri. Fallback to LAPACK reference implementation.~~
 * ~~lauu2, zlauu2.  Fallback to LAPACK reference implementation.~~
 * ~~trtri, ztrtri. Fallback to LAPACK reference implementation.~~
