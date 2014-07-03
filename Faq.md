@@ -27,6 +27,7 @@
 + **[My build fails due to the linker error "multiple definition of `dlamc3_'". What is the problem?](#patch_missing)**
 + **[How could I disable OpenBLAS threading affinity on runtime?](#no_affinity)**
 + **[How to solve undefined reference errors when statically linking against libopenblas.a](#static_link)**
++ **[Building OpenBLAS for Haswell or Dynamic Arch on RHEL-6, CentOS-6, Rocks-6.1](#binutils)**
 
 <hr noshade="noshade">
 ### General questions
@@ -161,3 +162,13 @@ blas_server.c:(.text+0x50f): undefined reference to `pthread_mutex_unlock'
 ```
 
 The `-lpthread` is not required when linking dynamically against `libopenblas.so.0`.
+
++ <a name="binutils"></a>**Building OpenBLAS for Haswell or Dynamic Arch on RHEL-6, CentOS-6, Rocks-6.1**
+
+The binutils package from RHEL6 does not know the instruction vpermpd. You can download a newer
+binutils package from http://sourceforge.net/projects/slurm-roll/files/addons/6.1.1/rpms/pb-binutils224-2.24-1.x86_64.rpm and install it with the command yum localinstall pb-binutils224-2.24-1.x86_64.rpm. This package, which is installed in the directory /opt/pb/binutils-2.24
+does not overwrite or replace the default binutils package.
+To use the newer binutils, you simply have to prepend the path like PATH=/opt/pb/binutils-2.24/bin:$PATH
+or module load binutils/binutils-2.24, if the package environment-modules is installed
+
+
