@@ -15,6 +15,7 @@ Due to incompatibilities between the calling conventions of MinGW and Visual Stu
 
 **Notice. We suggest using official MingWin or MingWin-w64 compilers. A user reported that s/he met `Unhandled exception` by other compiler suite. https://groups.google.com/forum/#!topic/openblas-users/me2S4LkE55w
 
+
 ### Generate import library (before 0.2.10 version)
 
 1. First, you will need to have the `lib.exe` tool in the Visual Studio command prompt. 
