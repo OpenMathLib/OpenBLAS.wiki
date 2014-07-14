@@ -1,4 +1,4 @@
-As of OpenBLAS v0.2.7, it is currently only possible on Windows to build OpenBLAS with MinGW.  The resulting library can be used in Visual Studio, but it can only be linked dynamically.  This configuration has not been thoroughly tested and should be considered experimental.
+As of OpenBLAS v0.2.10, it is currently only possible on Windows to build OpenBLAS with MinGW.  The resulting library can be used in Visual Studio, but it can only be linked dynamically.  This configuration has not been thoroughly tested and should be considered experimental.
 
 ### Incompatible x86 calling conventions
 
@@ -13,15 +13,20 @@ Due to incompatibilities between the calling conventions of MinGW and Visual Stu
 1. Build OpenBLAS in the MSYS shell. Usually, you can just type "make". OpenBLAS will detect the compiler and CPU automatically. 
 1. After the build is complete, OpenBLAS will generate the static library "libopenblas.a" and the shared dll library "libopenblas.dll" in the folder. You can type "make PREFIX=/your/installation/path install" to install the library to a certain location.
 
-### Generate import library
+**Notice. We suggest using official MingWin or MingWin-w64 compilers. A user reported that s/he met `Unhandled exception` by other compiler suite. https://groups.google.com/forum/#!topic/openblas-users/me2S4LkE55w
+
+### Generate import library (before 0.2.10 version)
 
 1. First, you will need to have the `lib.exe` tool in the Visual Studio command prompt. 
 1. Open the command prompt and type `cd OPENBLAS_TOP_DIR/exports`, where OPENBLAS_TOP_DIR is the main folder of your OpenBLAS installation.
 1. For a 32-bit library, type `lib /machine:i386 /def:libopenblas.def`. For 64-bit, type `lib /machine:X64 /def:libopenblas.def`.
 1. This will generate the import library "libopenblas.lib" and the export library "libopenblas.exp" in OPENBLAS_TOP_DIR/exports. Although these two files have the same name, they are totally different.
 
+### Generate import library (0.2.10 and after version)
+1. OpenBLAS already generated the import library "libopenblas.dll.a" for "libopenblas.dll".
+
 ### Use OpenBLAS .dll library in Visual Studio
-1. Copy the import library "OPENBLAS_TOP_DIR/exports/libopenblas.lib" and .dll library "libopenblas.dll" into the same folder.
+1. Copy the import library (before 0.2.10: "OPENBLAS_TOP_DIR/exports/libopenblas.lib", 0.2.10 and after: "OPENBLAS_TOP_DIR/libopenblas.dll.a") and .dll library "libopenblas.dll" into the same folder.
 1. Please follow the documentation about using third-party .dll libraries in MS Visual Studio 2008 or 2010.  Make sure to link against a library for the correct architecture.  For example, you may receive an error such as "The application was unable to start correctly (0xc00007b)" which typically indicates a mismatch between 32/64-bit libraries.
 
 **Notice. If you need CBLAS, you should include cblas.h in /your/installation/path/include in Visual Studio.  Please read [this page](http://github.com/xianyi/OpenBLAS/issues/95).**
