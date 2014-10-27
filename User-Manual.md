@@ -37,6 +37,8 @@ Example:
 
 The default directory is /opt/OpenBLAS
 
+For more information, please read [Installation Guide](Installation-Guide).
+
 <a name="link"/>
 ## Link the library
 
