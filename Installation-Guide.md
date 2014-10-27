@@ -1,5 +1,9 @@
 ## Quick Installation
 
+### Linux
+
+Just type `make` to compile the library.
+
 ### Windows
 
 In order to build OpenBLAS on Windows you will need:
