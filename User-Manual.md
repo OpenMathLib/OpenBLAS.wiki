@@ -1,3 +1,11 @@
+##### Table of Contents  
+[Compile the library](#compile)  
+[Link the library](#link)  
+[Code examples](#examples)  
+[Troubleshooting](#trouble)  
+[BLAS reference manual](#blasref)  
+ 
+<a name="compile"/>
 ## Compile the library
 ### Normal compile
   * type `make` to detect the CPU automatically.
@@ -29,7 +37,8 @@ Example:
 
 The default directory is /opt/OpenBLAS
 
-## Link OpenBLAS library
+<a name="link"/>
+## Link the library
 
 Link shared library
 
@@ -41,6 +50,7 @@ Link static library
 
 `gcc -o test test.c /your/path/libopenblas.a`
 
+<a name="examples"/>
 ## Code examples
 
 ### Call CBLAS interface
@@ -139,6 +149,7 @@ int main(int argc, char* argv[])
 
 ` ./time_dgemm <m> <n> <k> `
 
+<a name="trouble"/>
 ## Troubleshooting
 * Please read [Faq](https://github.com/xianyi/OpenBLAS/wiki/Faq) at first.
 * Please use gcc version 4.6 and above to compile Sandy Bridge AVX kernels on Linux/MingW/BSD.
@@ -147,5 +158,6 @@ int main(int argc, char* argv[])
 * OpenBLAS does not set processor affinity by default. On Linux, you can enable processor affinity by commenting the line NO_AFFINITY=1 in Makefile.rule. But this may cause [the conflict with R parallel](https://stat.ethz.ch/pipermail/r-sig-hpc/2012-April/001348.html).
 * On Loongson 3A. make test would be failed because of pthread_create error. The error code is EAGAIN. However, it will be OK when you run the same testcase on shell.
 
+<a name="blasref"/>
 ## BLAS reference manual
 If you want to understand every BLAS function and definition, please read [Intel MKL reference manual](https://software.intel.com/sites/products/documentation/doclib/iss/2013/mkl/mklman/GUID-F7ED9FB8-6663-4F44-A62B-61B63C4F0491.htm) or [netlib.org](http://netlib.org/blas/)
