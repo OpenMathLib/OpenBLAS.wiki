@@ -1,5 +1,46 @@
 ## Compile the library
+### Normal compile
+  * type `make` to detect the CPU automatically.
+  or
+  * type `make TARGET=xxx` to set target CPU, e.g. `make TARGET=NEHALEM`. The full target list is in file TargetList.txt.
+
+### Cross compile
+Please set `CC` and `FC` with the cross toolchains. Then, set `HOSTCC` with your host C compiler. At last, set `TARGET` explicitly.
+
+Examples:
+
+On X86 box, compile this library for loongson3a CPU.
+
+    `make BINARY=64 CC=mips64el-unknown-linux-gnu-gcc FC=mips64el-unknown-linux-gnu-gfortran HOSTCC=gcc TARGET=LOONGSON3A`
+
+On X86 box, compile this library for loongson3a CPU with loongcc (based on Open64) compiler.
+
+    `make CC=loongcc FC=loongf95 HOSTCC=gcc TARGET=LOONGSON3A CROSS=1 CROSS_SUFFIX=mips64el-st-linux-gnu-   NO_LAPACKE=1 NO_SHARED=1 BINARY=32`
+
+### Debug version
+
+    `make DEBUG=1`
+
+### Install to the directory (optional)
+
+Example:
+
+    `make install PREFIX=your_installation_directory`
+
+The default directory is /opt/OpenBLAS
+
 ## Link OpenBLAS library
+
+Link shared library
+
+`gcc -o test test.c -I /your_path/OpenBLAS/include/ -L/your_path/OpenBLAS/lib -lopenblas`
+
+If the library is multithreaded, please add `-lpthread`. If the library contains LAPACK functions, please add `-lgfortran` or other Fortran libs.
+
+Link static library
+
+`gcc -o test test.c /your/path/libopenblas.a`
+
 ## Code examples
 
 ### Call CBLAS interface
@@ -95,6 +136,7 @@ int main(int argc, char* argv[])
 ```
 
 ` gcc -o time_dgemm time_dgemm.c /your/path/libopenblas.a`
+
 ` ./time_dgemm <m> <n> <k> `
 
 ## Troubleshooting
@@ -104,3 +146,6 @@ int main(int argc, char* argv[])
 * The number of CPUs/Cores should less than or equal to 256. On Linux x86_64(amd64), there is experimental support for up to 1024 CPUs/Cores and 128 numa nodes if you build the library with BIGNUMA=1.
 * OpenBLAS does not set processor affinity by default. On Linux, you can enable processor affinity by commenting the line NO_AFFINITY=1 in Makefile.rule. But this may cause [the conflict with R parallel](https://stat.ethz.ch/pipermail/r-sig-hpc/2012-April/001348.html).
 * On Loongson 3A. make test would be failed because of pthread_create error. The error code is EAGAIN. However, it will be OK when you run the same testcase on shell.
+
+## BLAS reference manual
+If you want to understand every BLAS function and definition, please read [Intel MKL reference manual](https://software.intel.com/sites/products/documentation/doclib/iss/2013/mkl/mklman/GUID-F7ED9FB8-6663-4F44-A62B-61B63C4F0491.htm) or [netlib.org](http://netlib.org/blas/)
