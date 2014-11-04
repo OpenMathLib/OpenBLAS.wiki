@@ -1,2 +1,2 @@
-<a href='http://julialang.org/'>Julia - a high-level, high-performance dynamic programming language for technical computing</a><br />
-Ceemple v0.6.9 (C++ technical computing environment) now includes latest OpenBLAS. Available from <a href='http://www.ceemple.com'>Ceemple web site</a>
+* <a href='http://julialang.org/'>Julia - a high-level, high-performance dynamic programming language for technical computing</a><br />
+* Ceemple v1.0.3 (C++ technical computing environment), including OpenBLAS, Qt, Boost, OpenCV and others. The only solution with immediate-recompilation of C++ code. Available from <a href='http://www.ceemple.com'>Ceemple C++ Technical Computing</a>.
