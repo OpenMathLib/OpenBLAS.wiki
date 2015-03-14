@@ -28,6 +28,7 @@
 + **[How could I disable OpenBLAS threading affinity on runtime?](#no_affinity)**
 + **[How to solve undefined reference errors when statically linking against libopenblas.a](#static_link)**
 + **[Building OpenBLAS for Haswell or Dynamic Arch on RHEL-6, CentOS-6, Rocks-6.1](#binutils)**
++ **[Building OpenBLAS in QEMU/KVM](#qemu)**
 
 <hr noshade="noshade">
 ### General questions
@@ -169,3 +170,6 @@ To use the newer binutils, you simply have to prepend the path like PATH=/opt/pb
 or module load binutils/binutils-2.24, if the package environment-modules is installed
 
 
++ <a name="qemu"></a>**Building OpenBLAS in QEMU/KVM**
+
+By default, QEMU reports the CPU as "QEMU Virtual CPU version 2.2.0", which OpenBLAS recognizes as PENTIUM2. Depending on the exact combination of CPU features the hypervisor choses to expose, this may not correspond to any CPU that exists, and OpenBLAS will error when trying to build. To fix this, pass `-cpu host` to QEMU, or another CPU model.
