@@ -56,7 +56,7 @@ Please provide the following information: CPU, OS, compiler, and OpenBLAS compil
 
 + <a name="publication"></a>**How to reference OpenBLAS.** 
 
-You can reference our papers in [this page](Publications). Alternatively, you can cite the OpenBLAS homepage  http://xianyi.github.com/OpenBLAS.
+You can reference our papers in [this page](Publications). Alternatively, you can cite the OpenBLAS homepage  http://www.openblas.net.
 
 + <a name="multi-threaded"></a>**How can I use OpenBLAS in multi-threaded applications?** 
 
