@@ -30,6 +30,9 @@
 + **[Building OpenBLAS for Haswell or Dynamic Arch on RHEL-6, CentOS-6, Rocks-6.1](#binutils)**
 + **[Building OpenBLAS in QEMU/KVM](#qemu)**
 
+### Usage
++ **[Program is Terminated. Because you tried to allocate too many memory regions](#allocmorebuffers)**
+
 <hr noshade="noshade">
 ### General questions
 + <a name="what"></a>**What is OpenBLAS? Why did you create this project?**
@@ -163,13 +166,26 @@ The `-lpthread` is not required when linking dynamically against `libopenblas.so
 
 + <a name="binutils"></a>**Building OpenBLAS for Haswell or Dynamic Arch on RHEL-6, CentOS-6, Rocks-6.1**
 
-The binutils package from RHEL6 does not know the instruction vpermpd. You can download a newer
-binutils package from http://sourceforge.net/projects/slurm-roll/files/addons/6.1.1/rpms/pb-binutils224-2.24-1.x86_64.rpm and install it with the command yum localinstall pb-binutils224-2.24-1.x86_64.rpm. This package, which is installed in the directory /opt/pb/binutils-2.24
-does not overwrite or replace the default binutils package.
-To use the newer binutils, you simply have to prepend the path like PATH=/opt/pb/binutils-2.24/bin:$PATH
-or module load binutils/binutils-2.24, if the package environment-modules is installed
+The `binutils` package from RHEL6 does not know the instruction `vpermpd`. You can download a newer
+`binutils` package from http://sourceforge.net/projects/slurm-roll/files/addons/6.1.1/rpms/pb-binutils224-2.24-1.x86_64.rpm and install it with the command `yum localinstall pb-binutils224-2.24-1.x86_64.rpm`. This package, which is installed in the directory `/opt/pb/binutils-2.24`
+does not overwrite or replace the default `binutils` package.
+To use the newer `binutils`, you simply have to prepend the path like `PATH=/opt/pb/binutils-2.24/bin:$PATH`
+or module load `binutils/binutils-2.24`, if the package environment-modules is installed
 
 
 + <a name="qemu"></a>**Building OpenBLAS in QEMU/KVM**
 
 By default, QEMU reports the CPU as "QEMU Virtual CPU version 2.2.0", which OpenBLAS recognizes as PENTIUM2. Depending on the exact combination of CPU features the hypervisor choses to expose, this may not correspond to any CPU that exists, and OpenBLAS will error when trying to build. To fix this, pass `-cpu host` to QEMU, or another CPU model.
+
+<hr noshade="noshade">
+### Usage
+
++ <a name="allocmorebuffers"></a>**Program is Terminated. Because you tried to allocate too many memory regions**
+In OpenBLAS, we mange a pool of memory buffers and allocate the number of buffers as the following.
+`
+#define NUM_BUFFERS (MAX_CPU_NUMBER * 2)
+`
+This error indicates that the program exceeded the number of buffers.
+
+Please build OpenBLAS with larger `NUM_THREADS`. For example, `make NUM_THREADS=32` or `make NUM_THREADS=64`
+In `Makefile.system`, we will set `MAX_CPU_NUMBER=NUM_THREADS`.
