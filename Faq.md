@@ -181,6 +181,7 @@ By default, QEMU reports the CPU as "QEMU Virtual CPU version 2.2.0", which Open
 ### Usage
 
 + <a name="allocmorebuffers"></a>**Program is Terminated. Because you tried to allocate too many memory regions**
+
 In OpenBLAS, we mange a pool of memory buffers and allocate the number of buffers as the following.
 `
 #define NUM_BUFFERS (MAX_CPU_NUMBER * 2)
