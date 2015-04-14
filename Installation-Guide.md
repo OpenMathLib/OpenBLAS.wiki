@@ -4,6 +4,9 @@
 
 Just type `make` to compile the library.
 
+Note
+* OpenBLAS doesn't support g77. Please use gfortran or other Fortran compilers. e.g. `make FC=gfortran`.
+
 ### Windows
 
 In order to build OpenBLAS on Windows you will need:
