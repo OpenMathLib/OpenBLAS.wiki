@@ -32,6 +32,7 @@
 
 ### Usage
 + **[Program is Terminated. Because you tried to allocate too many memory regions](#allocmorebuffers)**
++ **[How to choose TARGET manually at runtime when compiled with DYNAMIC_ARCH](#choose_target_dynamic)**
 
 <hr noshade="noshade">
 ### General questions
@@ -188,5 +189,10 @@ In OpenBLAS, we mange a pool of memory buffers and allocate the number of buffer
 ```
 This error indicates that the program exceeded the number of buffers.
 
-Please build OpenBLAS with larger `NUM_THREADS`. For example, `make NUM_THREADS=32` or `make NUM_THREADS=64`
+Please build OpenBLAS with larger `NUM_THREADS`. For example, `make NUM_THREADS=32` or `make NUM_THREADS=64`.
 In `Makefile.system`, we will set `MAX_CPU_NUMBER=NUM_THREADS`.
+
++ <a name="choose_target_dynamic"></a>**How to choose TARGET manually at runtime when compiled with DYNAMIC_ARCH**
+
+The environment variable which control the kernel selection is `OPENBLAS_CORETYPE` (see `driver/others/dynamic.c`)
+e.g. `export OPENBLAS_CORETYPE=Haswell`. And the function `char* openblas_get_corename()` returns the used target.
