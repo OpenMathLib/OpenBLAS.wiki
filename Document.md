@@ -18,6 +18,8 @@
 
 [Generate import library for MingW](How-to-generate-import-library-for-MingW)
 
+[OpenBLAS Extensions](OpenBLAS-Extensions)
+
 [Related packages that use OpenBLAS](Related-packages-that-use-OpenBLAS)
 
 [Machine List](Machine-List)
