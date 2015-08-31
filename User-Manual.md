@@ -42,15 +42,17 @@ For more information, please read [Installation Guide](Installation-Guide).
 <a name="link"/>
 ## Link the library
 
-Link shared library
+* Link shared library
 
 `gcc -o test test.c -I /your_path/OpenBLAS/include/ -L/your_path/OpenBLAS/lib -lopenblas`
 
 If the library is multithreaded, please add `-lpthread`. If the library contains LAPACK functions, please add `-lgfortran` or other Fortran libs.
 
-Link static library
+* Link static library
 
 `gcc -o test test.c /your/path/libopenblas.a`
+
+You can download `test.c` frome https://gist.github.com/xianyi/5780018 
 
 <a name="examples"/>
 ## Code examples
