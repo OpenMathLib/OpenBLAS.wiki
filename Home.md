@@ -15,7 +15,7 @@
 [![Build Status](https://travis-ci.org/xianyi/OpenBLAS.png?branch=develop)](https://travis-ci.org/xianyi/OpenBLAS)
 
 ### Introduction
-OpenBLAS is an optimized BLAS library based on [GotoBLAS2](http://www.tacc.utexas.edu/tacc-projects/gotoblas2) 1.13 BSD version.
+OpenBLAS is an optimized BLAS library based on [GotoBLAS2](https://www.tacc.utexas.edu/research-development/tacc-software/gotoblas2) 1.13 BSD version.
 
 ### License
 
