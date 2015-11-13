@@ -1,4 +1,8 @@
-As of OpenBLAS v0.2.10, it is currently only possible on Windows to build OpenBLAS with MinGW.  The resulting library can be used in Visual Studio, but it can only be linked dynamically.  This configuration has not been thoroughly tested and should be considered experimental.
+As of OpenBLAS v0.2.15, we support MinGW and Visual Studio (using CMake to generate visual studio solution files) to build OpenBLAS on Windows.  
+
+##1. MinGW
+
+The resulting library can be used in Visual Studio, but it can only be linked dynamically. This configuration has not been thoroughly tested and should be considered experimental.
 
 ### Incompatible x86 calling conventions
 
@@ -13,7 +17,7 @@ Due to incompatibilities between the calling conventions of MinGW and Visual Stu
 1. Build OpenBLAS in the MSYS shell. Usually, you can just type "make". OpenBLAS will detect the compiler and CPU automatically. 
 1. After the build is complete, OpenBLAS will generate the static library "libopenblas.a" and the shared dll library "libopenblas.dll" in the folder. You can type "make PREFIX=/your/installation/path install" to install the library to a certain location.
 
-**Notice. We suggest using official MingWin or MingWin-w64 compilers. A user reported that s/he met `Unhandled exception` by other compiler suite. https://groups.google.com/forum/#!topic/openblas-users/me2S4LkE55w
+**[Notice]** We suggest using official MingWin or MingWin-w64 compilers. A user reported that s/he met `Unhandled exception` by other compiler suite. https://groups.google.com/forum/#!topic/openblas-users/me2S4LkE55w
 
 
 ### Generate import library (before 0.2.10 version)
@@ -30,8 +34,18 @@ Due to incompatibilities between the calling conventions of MinGW and Visual Stu
 1. Copy the import library (before 0.2.10: "OPENBLAS_TOP_DIR/exports/libopenblas.lib", 0.2.10 and after: "OPENBLAS_TOP_DIR/libopenblas.dll.a") and .dll library "libopenblas.dll" into the same folder(The folder of your project that is going to use the BLAS library. You may need to add the libopenblas.dll.a to the linker input list: properties->Linker->Input).
 1. Please follow the documentation about using third-party .dll libraries in MS Visual Studio 2008 or 2010.  Make sure to link against a library for the correct architecture.  For example, you may receive an error such as "The application was unable to start correctly (0xc00007b)" which typically indicates a mismatch between 32/64-bit libraries.
 
-**Notice. If you need CBLAS, you should include cblas.h in /your/installation/path/include in Visual Studio.  Please read [this page](http://github.com/xianyi/OpenBLAS/issues/95).**
+**[Notice]** If you need CBLAS, you should include cblas.h in /your/installation/path/include in Visual Studio.  Please read [this page](http://github.com/xianyi/OpenBLAS/issues/95).
 
 ### Limitations
 * Both static and dynamic linking are supported with MinGW.  With Visual Studio, however, only dynamic linking is supported and so you should use the import library.
 * Debugging from Visual Studio does not work because MinGW and Visual Studio have incompatible formats for debug information (PDB vs. DWARF/STABS).  You should either debug with GDB on the command-line or with a visual frontend, for instance [Eclipse](http://www.eclipse.org/cdt/) or [Qt Creator](http://qt.nokia.com/products/developer-tools/).
+
+##2. CMake and Visual Studio
+
+Since OpenBLAS 0.2.15 version, we support CMake experimentally. The user can use CMake at Windows, Linux, or Mac OSX. For Windows, we tested the library with Visual Studio 2012 and 2013.
+
+**[Notice]** Because Visual Studio cannot recognize AT&T assembly language, OpenBLAS only uses the C kernels for Visual Studio native build. Thus, the performance is not good compared to MinGW build.
+
+* Install CMake at Windows
+* Use CMake to generate Visual Studio solution files
+* Build the solution at Visual Studio
