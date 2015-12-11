@@ -52,7 +52,7 @@ If the library is multithreaded, please add `-lpthread`. If the library contains
 
 `gcc -o test test.c /your/path/libopenblas.a`
 
-You can download `test.c` frome https://gist.github.com/xianyi/5780018 
+You can download `test.c` from https://gist.github.com/xianyi/5780018 
 
 <a name="examples"/>
 ## Code examples
