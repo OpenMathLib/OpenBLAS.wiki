@@ -11,7 +11,7 @@
 <hr noshade="noshade">
 
 ### General questions
-+ **[What is BLAS? Why does it important?](#whatblas)**
++ **[What is BLAS? Why is it important?](#whatblas)**
 + **[What is OpenBLAS? Why did you create this project?](#what)**
 + **[What's the difference between OpenBLAS and GotoBLAS?](#gotoblas)** 
 + **[How can I report a bug?](#reportbug)** 
@@ -37,7 +37,7 @@
 
 <hr noshade="noshade">
 ### General questions
-+ <a name="whatblas"></a>**What is BLAS? Why does it important?**
++ <a name="whatblas"></a>**What is BLAS? Why is it important?**
 
 [BLAS](https://en.wikipedia.org/wiki/Basic_Linear_Algebra_Subprograms) stands for Basic Linear Algebra Subprograms. BLAS provides standard interfaces for [linear algebra](https://en.wikipedia.org/wiki/Linear_algebra), including BLAS1 (vector-vector operations), BLAS2 (matrix-vector operations), and BLAS3 (matrix-matrix operations). In general, BLAS is the computational kernel ("the bottom of the food chain") in linear algebra or scientific applications. Thus, if BLAS implementation is highly optimized, the whole application can get substantial benefit.
 
