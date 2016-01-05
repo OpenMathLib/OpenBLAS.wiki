@@ -1,4 +1,4 @@
-### Run OpenBLAS Test <a name="blastest"></a>
+### Run OpenBLAS Test
 
 We use netlib blas test, cblas test, and LAPACK test. Meanwhile, we use [BLAS-Tester](https://github.com/xianyi/BLAS-Tester), a modified test tool from ATLAS.
 
