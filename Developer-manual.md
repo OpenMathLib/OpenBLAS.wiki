@@ -86,3 +86,5 @@ We use netlib blas test, cblas test, and LAPACK test. Meanwhile, we use [BLAS-Te
 * Run regression test `utest` at OpenBLAS.
 * Run LAPACK test. e.g. `make lapack-test`.
 * Clone [BLAS-Tester](https://github.com/xianyi/BLAS-Tester), which can compare the OpenBLAS result with netlib reference BLAS.
+
+We also setup buildbot at http://build.openblas.net
