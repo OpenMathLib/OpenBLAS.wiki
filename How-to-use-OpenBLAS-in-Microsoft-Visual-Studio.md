@@ -46,6 +46,16 @@ Since OpenBLAS 0.2.15 version, we support CMake experimentally. The user can use
 
 **[Notice]** Because Visual Studio cannot recognize AT&T assembly language, OpenBLAS only uses the C kernels for Visual Studio native build. Thus, the performance is not good compared to MinGW build.
 
-* Install CMake at Windows
-* Use CMake to generate Visual Studio solution files
-* Build the solution at Visual Studio
+##1. Install CMake at Windows
+##2. Use CMake to generate Visual Studio solution files
+
+```
+# do this from powershell so cmake can find visual studio
+cmake -G "Visual Studio 14 Win64" .
+```
+
+##3. Build the solution at Visual Studio
+
+Note that this step depends on perl, so you'll need to install perl for windows, and put perl on your path so VS can start perl (http://stackoverflow.com/questions/3051049/active-perl-installation-on-windows-operating-system).
+
+Step 2 will build the OpenBLAS solution, open it in VS, and build the projects. Note that the dependencies do not seem to be automatically configured: if you try to build libopenblas directly, it will fail with a message saying that some .obj files aren't found, but if you build the solutions before libopenblas before building libopenblas, the build will succeed.
