@@ -170,15 +170,27 @@ blas_server.c:(.text+0x50f): undefined reference to `pthread_mutex_unlock'
 
 The `-lpthread` is not required when linking dynamically against `libopenblas.so.0`.
 
-+ <a name="binutils"></a>**Building OpenBLAS for Haswell or Dynamic Arch on RHEL-6, CentOS-6, Rocks-6.1**
++ <a name="binutils"></a>**Building OpenBLAS for Haswell or Dynamic Arch on RHEL-6, CentOS-6, Rocks-6.1,Scientific Linux 6**
 
-The `binutils` package from RHEL6 does not know the instruction `vpermpd`. You can download a newer
-`binutils` package from http://sourceforge.net/projects/slurm-roll/files/addons/6.1.1/rpms/pb-binutils224-2.24-1.x86_64.rpm and install it with the command `yum localinstall pb-binutils224-2.24-1.x86_64.rpm`. This package, which is installed in the directory `/opt/pb/binutils-2.24`
-does not overwrite or replace the default `binutils` package.
-To use the newer `binutils`, you simply have to prepend the path like `PATH=/opt/pb/binutils-2.24/bin:$PATH`
-or module load `binutils/binutils-2.24`, if the package environment-modules is installed
+Minimum requirement to actually run AVX2-enabled software like OpenBLAS is kernel-2.6.32-358, shipped with EL6U4 in 2013
 
-
+The `binutils` package from RHEL6 does not know the instruction `vpermpd` or any other AVX2 instruction. You can download a newer `binutils` package from Enterprise Linux software collections, following instructions here: <br>
+https://www.softwarecollections.org/en/scls/rhscl/devtoolset-3/ <br>
+After configuring repository you need to install devtoolset-?-binutils to get later usable binutils package
+```
+$ yum search devtoolset-\?-binutils
+$ sudo yum install devtoolset-4-binutils
+```
+once packages are installed check the correct name for SCL redirection set to enable new version
+```
+$ scl --list
+devtoolset-4
+rh-python35
+```
+Now just prefix your build commands with respective redirection: 
+```
+$ scl enable devtoolset-4 -- make DYNAMIC_ARCH=1
+```
 + <a name="qemu"></a>**Building OpenBLAS in QEMU/KVM**
 
 By default, QEMU reports the CPU as "QEMU Virtual CPU version 2.2.0", which OpenBLAS recognizes as PENTIUM2. Depending on the exact combination of CPU features the hypervisor choses to expose, this may not correspond to any CPU that exists, and OpenBLAS will error when trying to build. To fix this, pass `-cpu host` to QEMU, or another CPU model.
