@@ -36,7 +36,7 @@ make TARGET=ARMV8 BINARY=64 HOSTCC=gcc CC=aarch64-linux-android-gcc
 If you are using `ndk-build`, you need to set the ABI to hard floating points in your Application.mk:
 ```
 APP_ABI := armeabi-v7a-hard
-``̀
+```
 
 This will set the appropriate flags for you. If you are not using `ndk-build`, you will want to add the following flags:
 ```
