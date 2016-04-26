@@ -1,27 +1,45 @@
-***Building OpenBLAS for ARMV7***
+## Building OpenBLAS without LAPACK
 
-Note that if you've build the standalone toolchain, you should export the path to the bin directory of the toolchain:
+The prebuilt Android NDK toolchains do not include Fortran, hence LAPACK cannot be built. You can still build OpenBLAS without it. For instructions on how to build OpenBLAS with LAPACK, see the [next section](#building-openblas-with-lapack).
+
+To use easily the prebuilt toolchains, follow [building a standalone toolchain](http://developer.android.com/ndk/guides/standalone_toolchain.html) for your desired architecture.
+This would be `arm-linux-androideabi-gcc-4.9` for ARMv7 and `aarch64-linux-android-gcc-4.9` for ARMv8.
+
+You can build OpenBLAS with:
 ```
-export PATH=/tmp/my-android-toolchain/bin:$PATH
-make HOSTCC=gcc CC=arm-linux-androideabi-gcc NO_LAPACK=1 TARGET=ARMV7
+# Add the toolchain to your path
+export PATH=/path/to/standalone-toolchain/bin:$PATH
+
+# Build without LAPACK for ARMv7
+make TARGET=ARMV7 HOSTCC=gcc CC=arm-linux-androideabi-gcc NO_LAPACK=1
+# Build without LAPACK for ARMv8
+make TARGET=ARMV8 BINARY=64 HOSTCC=gcc CC=aarch64-linux-android-gcc NO_LAPACK=1
 ```
 
-***Linking OpenBLAS for ARMV7***
+## Building OpenBLAS with LAPACK
 
-In Android NDK, use the armeabi-v7a-hard ABI.
-If you are using the Android.mk file, set the following flags:
+Instructions on how to build the GNU toolchains with Fortran can be found [here](https://github.com/buffer51/android-gfortran). The [Releases section](https://github.com/buffer51/android-gfortran/releases) provides prebuilt versions, use the standalone one.
+
+You can build OpenBLAS with:
 ```
-TARGET_CFLAGS += -mhard-float -D_NDK_MATH_NO_SOFTFP=1
-TARGET_LDFLAGS += -Wl,--no-warn-mismatch -lm_hard
+# Add the toolchain to your path
+export PATH=/path/to/standalone-toolchain-with-fortran/bin:$PATH
+
+# Build with LAPACK for ARMv7
+make TARGET=ARMV7 HOSTCC=gcc CC=arm-linux-androideabi-gcc
+# Build with LAPACK for ARMv8
+make TARGET=ARMV8 BINARY=64 HOSTCC=gcc CC=aarch64-linux-android-gcc
 ```
 
-If you are using the standalone toolchain to build a standard (or non-standard) make/scons/whatever system, make sure the above C (compile) and LD (link) flags are set in the appropriate places.
+## Linking OpenBLAS for ARMv7
 
-For more information, please check hard-float example at
-android_ndk/tests/device/hard-float/jni/.
+If you are using `ndk-build`, you need to set the ABI to hard floating points in your Application.mk:
+```
+APP_ABI := armeabi-v7a-hard
+``̀
 
-***LAPACK issues***
-
-The standard OpenBLAS compiles lapack, so you'd have access to function such as 'stptri_' if you linked with libopenblas.a. However, the android version does not compile these libraries. You can try building the libs from this link: https://github.com/simonlynen/android_libs, if you need to use those functions.
-
-(Todo)
+This will set the appropriate flags for you. If you are not using `ndk-build`, you will want to add the following flags:
+```
+CFLAGS += -mhard-float -D_NDK_MATH_NO_SOFTFP=1
+LDFLAGS += -Wl,--no-warn-mismatch -lm_hard
+```
