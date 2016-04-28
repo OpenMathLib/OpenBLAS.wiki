@@ -1,6 +1,6 @@
-## Building OpenBLAS without LAPACK
+## Building OpenBLAS without Fortran
 
-The prebuilt Android NDK toolchains do not include Fortran, hence LAPACK cannot be built. You can still build OpenBLAS without it. For instructions on how to build OpenBLAS with LAPACK, see the [next section](#building-openblas-with-lapack).
+The prebuilt Android NDK toolchains do not include Fortran, hence parts like LAPACK cannot be built. You can still build OpenBLAS without it. For instructions on how to build OpenBLAS with Fortran, see the [next section](#building-openblas-with-fortran).
 
 To use easily the prebuilt toolchains, follow [building a standalone toolchain](http://developer.android.com/ndk/guides/standalone_toolchain.html) for your desired architecture.
 This would be `arm-linux-androideabi-gcc-4.9` for ARMV7 and `aarch64-linux-android-gcc-4.9` for ARMV8.
@@ -10,13 +10,13 @@ You can build OpenBLAS with:
 # Add the toolchain to your path
 export PATH=/path/to/standalone-toolchain/bin:$PATH
 
-# Build without LAPACK for ARMV7
-make TARGET=ARMV7 HOSTCC=gcc CC=arm-linux-androideabi-gcc NO_LAPACK=1
-# Build without LAPACK for ARMV8
-make TARGET=ARMV8 BINARY=64 HOSTCC=gcc CC=aarch64-linux-android-gcc NO_LAPACK=1
+# Build without Fortran for ARMV7
+make TARGET=ARMV7 HOSTCC=gcc CC=arm-linux-androideabi-gcc NOFORTRAN=1
+# Build without Fortran for ARMV8
+make TARGET=ARMV8 BINARY=64 HOSTCC=gcc CC=aarch64-linux-android-gcc NOFORTRAN=1
 ```
 
-## Building OpenBLAS with LAPACK
+## Building OpenBLAS with Fortran
 
 Instructions on how to build the GNU toolchains with Fortran can be found [here](https://github.com/buffer51/android-gfortran). The [Releases section](https://github.com/buffer51/android-gfortran/releases) provides prebuilt versions, use the standalone one.
 
@@ -25,7 +25,7 @@ You can build OpenBLAS with:
 # Add the toolchain to your path
 export PATH=/path/to/standalone-toolchain-with-fortran/bin:$PATH
 
-# Build with LAPACK for ARMV7
+# Build with Fortran for ARMV7
 make TARGET=ARMV7 HOSTCC=gcc CC=arm-linux-androideabi-gcc
 # Build with LAPACK for ARMV8
 make TARGET=ARMV8 BINARY=64 HOSTCC=gcc CC=aarch64-linux-android-gcc
