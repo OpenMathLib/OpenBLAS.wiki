@@ -164,6 +164,6 @@ int main(int argc, char* argv[])
 
 <a name="blasref"/>
 ## BLAS reference manual
-If you want to understand every BLAS function and definition, please read [Intel MKL reference manual](https://software.intel.com/sites/products/documentation/doclib/iss/2013/mkl/mklman/GUID-F7ED9FB8-6663-4F44-A62B-61B63C4F0491.htm) or [netlib.org](http://netlib.org/blas/)
+If you want to understand every BLAS function and definition, please read [Intel MKL reference manual](https://software.intel.com/en-us/intel-mkl/documentation) or [netlib.org](http://netlib.org/blas/)
 
 Here are [OpenBLAS extension functions](OpenBLAS-Extensions)
