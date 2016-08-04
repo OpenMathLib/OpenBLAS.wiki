@@ -17,13 +17,20 @@ Please set `CC` and `FC` with the cross toolchains. Then, set `HOSTCC` with your
 
 Examples:
 
-On X86 box, compile this library for loongson3a CPU.
+* On x86 box, compile the library for ARM Cortex-A9 linux.
+
+Install only gnueabihf versions. Please check https://github.com/xianyi/OpenBLAS/issues/936#issuecomment-237596847
+
+    make CC=arm-linux-gnueabihf-gcc FC=arm-linux-gnueabihf-gfortran HOSTCC=gcc TARGET=CORTEXA9
+
+* On X86 box, compile this library for loongson3a CPU.
 
     `make BINARY=64 CC=mips64el-unknown-linux-gnu-gcc FC=mips64el-unknown-linux-gnu-gfortran HOSTCC=gcc TARGET=LOONGSON3A`
 
-On X86 box, compile this library for loongson3a CPU with loongcc (based on Open64) compiler.
+* On X86 box, compile this library for loongson3a CPU with loongcc (based on Open64) compiler.
 
     `make CC=loongcc FC=loongf95 HOSTCC=gcc TARGET=LOONGSON3A CROSS=1 CROSS_SUFFIX=mips64el-st-linux-gnu-   NO_LAPACKE=1 NO_SHARED=1 BINARY=32`
+
 
 ### Debug version
 
