@@ -40,6 +40,6 @@ APP_ABI := armeabi-v7a-hard
 
 This will set the appropriate flags for you. If you are not using `ndk-build`, you will want to add the following flags:
 ```
-CFLAGS += -mhard-float -D_NDK_MATH_NO_SOFTFP=1
-LDFLAGS += -Wl,--no-warn-mismatch -lm_hard
+TARGET_CFLAGS += -mhard-float -D_NDK_MATH_NO_SOFTFP=1
+TARGET_LDFLAGS += -Wl,--no-warn-mismatch -lm_hard
 ```
