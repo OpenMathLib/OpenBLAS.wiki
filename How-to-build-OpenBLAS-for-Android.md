@@ -16,7 +16,7 @@ make TARGET=ARMV7 HOSTCC=gcc CC=arm-linux-androideabi-gcc NOFORTRAN=1 libs
 make TARGET=ARMV8 BINARY=64 HOSTCC=gcc CC=aarch64-linux-android-gcc NOFORTRAN=1 libs
 ```
 
-Since we are cross-compiling, we make the `libs` and `netlib` recipes, not `all`.
+Since we are cross-compiling, we make the `libs` recipe, not `all`.
 Otherwise you will get errors when trying to link/run tests.
 
 When you are done, install OpenBLAS into the desired directory:
@@ -34,9 +34,9 @@ You can build OpenBLAS with:
 export PATH=/path/to/standalone-toolchain-with-fortran/bin:$PATH
 
 # Build with Fortran for ARMV7
-make TARGET=ARMV7 HOSTCC=gcc CC=arm-linux-androideabi-gcc FC=arm-linux-androideabi-gfortran libs netlib
+make TARGET=ARMV7 HOSTCC=gcc CC=arm-linux-androideabi-gcc FC=arm-linux-androideabi-gfortran libs
 # Build with LAPACK for ARMV8
-make TARGET=ARMV8 BINARY=64 HOSTCC=gcc CC=aarch64-linux-android-gcc FC=aarch64-linux-android-gfortran libs netlib
+make TARGET=ARMV8 BINARY=64 HOSTCC=gcc CC=aarch64-linux-android-gcc FC=aarch64-linux-android-gfortran libs
 ```
 
 ## Linking OpenBLAS for ARMV7
