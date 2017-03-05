@@ -35,6 +35,7 @@
 ### Usage
 + **[Program is Terminated. Because you tried to allocate too many memory regions](#allocmorebuffers)**
 + **[How to choose TARGET manually at runtime when compiled with DYNAMIC_ARCH](#choose_target_dynamic)**
++ **[After updating the installed OpenBLAS, a program complains about "undefined symbol gotoblas"](#missgoto)**
 
 <hr noshade="noshade">
 ### General questions
@@ -251,3 +252,7 @@ In `Makefile.system`, we will set `MAX_CPU_NUMBER=NUM_THREADS`.
 
 The environment variable which control the kernel selection is `OPENBLAS_CORETYPE` (see `driver/others/dynamic.c`)
 e.g. `export OPENBLAS_CORETYPE=Haswell`. And the function `char* openblas_get_corename()` returns the used target.
+
++ <a name="missgoto"></a>**After updating the installed OpenBLAS, a program complains about "undefined symbol gotoblas"**
+
+This symbol gets defined only when OpenBLAS is built with "make DYNAMIC_ARCH=1" (which is what distributors will choose to ensure support for more than just one CPU type).
