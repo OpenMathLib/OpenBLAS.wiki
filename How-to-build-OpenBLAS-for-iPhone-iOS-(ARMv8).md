@@ -29,3 +29,6 @@ Next, create a file with the following content:
 (again adjust the TOOLCHAIN_PATH and SYSROOT_PATH as necessary for your installation, e.g. change the version number
 of the SDK to what you have installed)
 and execute this file to build the library.
+
+Note that ARMV8 is a generic implementation that should work on most arm64 hardware, for best performance try
+compiling with TARGET=CORTEXA57 or equivalent cpu-specific entry from TargetList.txt as appropriate for your hardware.
