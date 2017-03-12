@@ -32,3 +32,4 @@ and execute this file to build the library.
 
 Note that ARMV8 is a generic implementation that should work on most arm64 hardware, for best performance try
 compiling with TARGET=CORTEXA57 or equivalent cpu-specific entry from TargetList.txt as appropriate for your hardware.
+Unfortunately it is unclear at the moment whether the Xcode assembler will accept the dialect used in the assembly files.
