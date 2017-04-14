@@ -31,6 +31,7 @@
 + **[Building OpenBLAS for Haswell or Dynamic Arch on RHEL-6, CentOS-6, Rocks-6.1](#binutils)**
 + **[Building OpenBLAS in QEMU/KVM](#qemu)**
 + **[Building OpenBLAS for MIPS](#mips)**
++ **[Replacing system BLAS in Ubuntu/Debian](#debianlts)**
 
 ### Usage
 + **[Program is Terminated. Because you tried to allocate too many memory regions](#allocmorebuffers)**
@@ -233,6 +234,32 @@ You can use following commandlines for builds
 
     make BINARY=32 BINARY32=1 CC=$MTI_TOOLCHAIN-gcc AR=$MTI_TOOLCHAIN-ar FC="$MTI_TOOLCHAIN-gfortran -EL"    RANLIB=$MTI_TOOLCHAIN-ranlib HOSTCC=gcc CFLAGS="-EL" FFLAGS=$CFLAGS LDFLAGS=$CFLAGS TARGET=P5600
 
++ <a name="debianlts"></a>**Replacing system BLAS/updating APT OpenBLAS in Ubuntu/Debian**
+
+Debian and Ubuntu LTS versions provide OpenBLAS package which is not updated after initial release, and under circumstances one might want to use more recent version of OpenBLAS e.g. to get support for newer CPUs
+
+Ubuntu and Debian provides 'alternatives' mechanism to comfortably replace BLAS and LAPACK libraries systemwide.
+
+After successful build of OpenBLAS (with DYNAMIC_ARCH set to 1)
+
+```
+$ make DYNAMIC_ARCH=1
+$ sudo make DYNAMIC_ARCH=1 install
+```
+One can redirect BLAS and LAPACK alternatives to point to source-built OpenBLAS
+First you have to install NetLib LAPACK reference implementation (to have alternatives to replace):
+```
+$ sudo apt-install libblas-dev liblapack-dev
+```
+Then we can set alternative to our freshly-built library:
+```
+$ sudo update-alternatives --add /usr/lib/libblas.so.3 libblas.so.3 /opt/OpenBLAS/lib/libopenblas.so.0 41 \
+   --slave /usr/lib/liblapack.so.3 liblapack.so.3 /opt/OpenBLAS/lib/libopenblas.so.0
+```
+Or remove redirection and switch back to APT-provided BLAS implementation order:
+```
+$ sudo update-alternatives --remove libblas.so.3 /opt/OpenBLAS/lib/libopenblas.so.0
+```
 
 <hr noshade="noshade">
 ### Usage
