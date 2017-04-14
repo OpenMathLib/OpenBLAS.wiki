@@ -249,7 +249,7 @@ $ sudo make DYNAMIC_ARCH=1 install
 One can redirect BLAS and LAPACK alternatives to point to source-built OpenBLAS
 First you have to install NetLib LAPACK reference implementation (to have alternatives to replace):
 ```
-$ sudo apt-install libblas-dev liblapack-dev
+$ sudo apt install libblas-dev liblapack-dev
 ```
 Then we can set alternative to our freshly-built library:
 ```
