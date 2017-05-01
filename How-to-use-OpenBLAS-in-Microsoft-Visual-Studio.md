@@ -47,6 +47,7 @@ Since OpenBLAS 0.2.15 version, we support CMake experimentally. The user can use
 **[Notice]** Because Visual Studio cannot recognize AT&T assembly language, OpenBLAS only uses the C kernels for Visual Studio native build. Thus, the performance is not good compared to MinGW build.
 
 ##1. Install CMake at Windows
+
 ##2. Use CMake to generate Visual Studio solution files
 
 ```
