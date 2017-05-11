@@ -1,11 +1,11 @@
 ##### Table of Contents  
-[Compile the library](#compile)  
-[Link the library](#link)  
-[Code examples](#examples)  
-[Troubleshooting](#trouble)  
-[BLAS reference manual](#blasref)  
+[Compile the library](#compile-the-library)  
+[Link the library](#link-the-library)  
+[Code examples](#code-examples)  
+[Troubleshooting](#troubleshooting)  
+[BLAS reference manual](#blas-reference-manual)  
  
-<a name="compile"/>
+
 ## Compile the library
 ### Normal compile
   * type `make` to detect the CPU automatically.
@@ -46,7 +46,6 @@ The default directory is /opt/OpenBLAS
 
 For more information, please read [Installation Guide](Installation-Guide).
 
-<a name="link"/>
 ## Link the library
 
 * Link shared library
@@ -61,7 +60,6 @@ If the library is multithreaded, please add `-lpthread`. If the library contains
 
 You can download `test.c` from https://gist.github.com/xianyi/5780018 
 
-<a name="examples"/>
 ## Code examples
 
 ### Call CBLAS interface
@@ -160,8 +158,8 @@ int main(int argc, char* argv[])
 
 ` ./time_dgemm <m> <n> <k> `
 
-<a name="trouble"/>
 ## Troubleshooting
+
 * Please read [Faq](https://github.com/xianyi/OpenBLAS/wiki/Faq) at first.
 * Please use gcc version 4.6 and above to compile Sandy Bridge AVX kernels on Linux/MingW/BSD.
 * Please use Clang version 3.1 and above to compile the library on Sandy Bridge microarchitecture. The Clang 3.0 will generate the wrong AVX binary code.
@@ -169,8 +167,8 @@ int main(int argc, char* argv[])
 * OpenBLAS does not set processor affinity by default. On Linux, you can enable processor affinity by commenting the line NO_AFFINITY=1 in Makefile.rule. But this may cause [the conflict with R parallel](https://stat.ethz.ch/pipermail/r-sig-hpc/2012-April/001348.html).
 * On Loongson 3A. make test would be failed because of pthread_create error. The error code is EAGAIN. However, it will be OK when you run the same testcase on shell.
 
-<a name="blasref"/>
 ## BLAS reference manual
+
 If you want to understand every BLAS function and definition, please read [Intel MKL reference manual](https://software.intel.com/en-us/intel-mkl/documentation) or [netlib.org](http://netlib.org/blas/)
 
 Here are [OpenBLAS extension functions](OpenBLAS-Extensions)
