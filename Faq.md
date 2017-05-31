@@ -243,6 +243,7 @@ Ubuntu and Debian provides 'alternatives' mechanism to comfortably replace BLAS 
 After successful build of OpenBLAS (with DYNAMIC_ARCH set to 1)
 
 ```
+$ make clean
 $ make DYNAMIC_ARCH=1
 $ sudo make DYNAMIC_ARCH=1 install
 ```
