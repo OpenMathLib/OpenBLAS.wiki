@@ -22,7 +22,7 @@ Simply download, unzip, add to the PATH environment variable.
 
 Alternatively, you can install
 * MSYS2 from https://msys2.github.io/ which includes the package manager `pacman` and use 
- * `pacman -S make gcc gcc-fortran` to install the tools and compilers (see https://sourceforge.net/p/msys2/wiki/MSYS2%20introduction/ for details)
+ * `pacman -S perl make gcc gcc-fortran` to install the tools and compilers (see https://sourceforge.net/p/msys2/wiki/MSYS2%20introduction/ for details)
 
 Then run `make` (or execute the provided `quickbuild.win32` or `quickbuild.win64` script files as appropriate) in
 the base folder of the OpenBLAS sources.
