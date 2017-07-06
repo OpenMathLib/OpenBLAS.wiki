@@ -13,7 +13,8 @@
 ### General questions
 + **[What is BLAS? Why is it important?](#whatblas)**
 + **[What is OpenBLAS? Why did you create this project?](#what)**
-+ **[What's the difference between OpenBLAS and GotoBLAS?](#gotoblas)** 
++ **[What's the difference between OpenBLAS and GotoBLAS?](#gotoblas)**
++ **[Where do parameters GEMM_P, GEMM_Q, GEMM_R come from?](#gemmpqr)** 
 + **[How can I report a bug?](#reportbug)** 
 + **[How to reference OpenBLAS.](#publication)** 
 + **[How can I use OpenBLAS in multi-threaded applications?](#multi-threaded)** 
@@ -61,6 +62,13 @@ We fixed some GotoBLAS bugs including a SEGFAULT bug on the new Linux kernel, Mi
 We also added some minor features, e.g. supporting "make install", compiling without LAPACK and upgrading the LAPACK version to 3.4.2.
 
 You can find the full list of modifications in Changelog.txt.
+
++ <a name="gemmpqr"></a>**Where do parameters GEMM_P, GEMM_Q, GEMM_R come from?**
+
+The detailed explanation is probably in the original publication authored by Kazushige Goto - Goto, Kazushige; van de Geijn, Robert A; Anatomy of high-performance matrix multiplication. ACM Transactions on Mathematical Software (TOMS). Volume 34 Issue 3, May 2008
+While this article is paywalled and too old for preprints to be available on arxiv.org, more recent
+publications like https://arxiv.org/pdf/1609.00076 contain at least a brief description of the algorithm.
+In practice, the values are derived by experimentation to yield the block sizes that give the highest performance. A general rule of thumb for selecting a starting point seems to be that PxQ is about half the size of L2 cache.
 
 + <a name="reportbug"></a>**How can I report a bug?** 
 
