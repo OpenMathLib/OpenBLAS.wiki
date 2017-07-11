@@ -63,7 +63,7 @@ Step 2 will build the OpenBLAS solution, open it in VS, and build the projects. 
 
 ### Build OpenBLAS for Universal Windows Platform
 
-OpenBLAS can be built for use on the Universal Windows Platform using a two step process since commit [c66b842](https://github.com/xianyi/OpenBLAS/commit/c66b842d66c5516e52804bf5a0544d18b1da1b44).
+OpenBLAS can be built for use on the [Universl Windows Platform](https://en.wikipedia.org/wiki/Universal_Windows_Platform) using a two step process since commit [c66b842](https://github.com/xianyi/OpenBLAS/commit/c66b842d66c5516e52804bf5a0544d18b1da1b44).
 
 ##1. Follow steps 1 and 2 above to build the Visual Studio solution files for Windows. This builds the helper executables which are required when building the OpenBLAS Visual Studio solution files for UWP in step 2.
 
