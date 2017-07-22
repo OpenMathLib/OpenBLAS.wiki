@@ -69,4 +69,4 @@ In that case, also make sure that all your dependencies are compiled with -mfloa
 "hard" and "soft" floating point ABIs in a program will make it crash.
 
 # Building with an NDK that does not support gcc
-Most recent Android NDKs stopped supporting gcc, so you would substitute the version of `clang` that comes with the NDK for the `CC=arm-linux-androideabi-gcc` on the build lines above.
+Most recent Android NDKs stopped supporting gcc, so you would substitute the version of `clang` that comes with the NDK for the `CC=arm-linux-androideabi-gcc` on the `make` command lines above. (clang is supported from 0.2.20 on)
