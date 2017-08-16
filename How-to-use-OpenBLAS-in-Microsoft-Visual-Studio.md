@@ -46,16 +46,16 @@ Since OpenBLAS 0.2.15 version, we support CMake experimentally. The user can use
 
 **[Notice]** Because Visual Studio cannot recognize AT&T assembly language, OpenBLAS only uses the C kernels for Visual Studio native build. Thus, the performance is not good compared to MinGW build.
 
-## 1. Install CMake at Windows
+#### 1. Install CMake at Windows
 
-## 2. Use CMake to generate Visual Studio solution files
+#### 2. Use CMake to generate Visual Studio solution files
 
 ```
 # do this from powershell so cmake can find visual studio
 cmake -G "Visual Studio 14 Win64" .
 ```
 
-## 3. Build the solution at Visual Studio
+### 3. Build the solution at Visual Studio
 
 Note that this step depends on perl, so you'll need to install perl for windows, and put perl on your path so VS can start perl (http://stackoverflow.com/questions/3051049/active-perl-installation-on-windows-operating-system).
 
@@ -65,15 +65,46 @@ Step 2 will build the OpenBLAS solution, open it in VS, and build the projects. 
 
 OpenBLAS can be built for use on the [Universal Windows Platform](https://en.wikipedia.org/wiki/Universal_Windows_Platform) using a two step process since commit [c66b842](https://github.com/xianyi/OpenBLAS/commit/c66b842d66c5516e52804bf5a0544d18b1da1b44).
 
-## 1. Follow steps 1 and 2 above to build the Visual Studio solution files for Windows. This builds the helper executables which are required when building the OpenBLAS Visual Studio solution files for UWP in step 2.
+#### 1. Follow steps 1 and 2 above to build the Visual Studio solution files for Windows. This builds the helper executables which are required when building the OpenBLAS Visual Studio solution files for UWP in step 2.
 
-## 2. Remove the generated CMakeCache.txt and CMakeFiles directory from the OpenBLAS source directory and re-run CMake with the following options:
+#### 2. Remove the generated CMakeCache.txt and CMakeFiles directory from the OpenBLAS source directory and re-run CMake with the following options:
 
 ```
 # do this to build UWP compatible solution files
 cmake -G "Visual Studio 14 Win64" -DCMAKE_SYSTEM_NAME=WindowsStore -DCMAKE_SYSTEM_VERSION="10.0" -DCMAKE_SYSTEM_PROCESSOR=AMD64 -DVS_WINRT_COMPONENT=TRUE .
 ```
 
-## 3. Build the solution with Visual Studio
+#### 3. Build the solution with Visual Studio
 
 This will build the OpenBLAS binaries with the required settings for use with UWP.
+
+
+## 3. CMake and Clang on Windows
+
+Clang can build the optimized kernels and target MSVC runtime dlls. 
+
+#### 1. Activate the environment
+
+    call "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat" amd64
+
+The path depends on the location of the visual studio installation.
+
+#### 2. Configure using CMake
+
+Make sure that `clang-cl` is in your `PATH`.
+
+You can use Ninja generator (if Ninja is installed),
+
+    cmake -G "Ninja" -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl .
+
+or NMake generator
+
+    cmake -G "NMake Makefiles" -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl .
+
+#### 3. Build using CMake
+
+    cmake --build . --config Release
+
+#### 3. Install using CMake
+
+    cmake --build . --config Release --target install
