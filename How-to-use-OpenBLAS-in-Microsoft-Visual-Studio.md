@@ -81,7 +81,7 @@ This will build the OpenBLAS binaries with the required settings for use with UW
 
 ## 3. CMake and Clang on Windows
 
-Clang can build the optimized kernels and target MSVC runtime dlls. 
+Clang can build the optimized BLAS (not LAPACK) kernels and target MSVC runtime dlls. 
 
 #### 1. Activate the environment
 
