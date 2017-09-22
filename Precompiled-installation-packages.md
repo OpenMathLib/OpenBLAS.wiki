@@ -6,8 +6,13 @@ _note this list is not comprehensive, is not meant to validate nor endorse a par
 
  see https://www.freebsd.org/ports/index.html
 ## Linux
-### Debian
- https://packages.qa.debian.org/o/openblas.html
+### Debian/Ubuntu/Mint
+ OpenBLAS package is available in default repositories using following command:
+
+  `$ sudo apt install libopenblas-dev` 
+
+ Alternatively, if distributor's package proves unsatisfactory, you may try latest version of OpenBLAS, [Following guide in OpenBLAS FAQ](https://github.com/xianyi/OpenBLAS/wiki/faq#debianlts)
+ 
 ### openSuSE/SLE: 
 https://software.opensuse.org/download.html?project=science&package=openblas
 ### CentOS/Fedora EPEL
