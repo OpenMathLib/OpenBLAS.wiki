@@ -49,7 +49,7 @@ No alternatives mechanism is provided for BLAS, and packages in system repositor
 
 ### Mageia
 in base repo + alternatives
-### Arch/Manjaro
+### Arch/Manjaro/Antergos
 ???
 
 ## Solaris (via pkgsrc)
