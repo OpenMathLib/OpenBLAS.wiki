@@ -30,8 +30,24 @@ Example installation commands:
 ``` 
 Should you be using older OpenSUSE that provides old OpenBLAS, or SLE, you can attach science OBS repository as a new package source to acquire recent build of OpenBLAS following [instructions on OBS site](https://software.opensuse.org/download.html?project=science&package=openblas)
 
-### CentOS/Fedora EPEL
-https://admin.fedoraproject.org/pkgdb/package/rpms/openblas/
+### Fedora/CentOS/RHEL
+Fedora provides OpenBLAS in default installation repositories.
+
+To install it try following:
+```
+  $ dnf search openblas
+  $ dnf install openblas-devel
+```
+For CentOS/RHEL/Scientific Linux packages are provided via [Fedora EPEL repository](https://fedoraproject.org/wiki/EPEL)
+
+After adding repository and repository keys installation is pretty straightforward:
+```
+  $ yum search openblas
+  $ yum install openblas-devel
+```
+No alternatives mechanism is provided for BLAS, and packages in system repositories are linked against NetLib BLAS or ATLAS BLAS libraries. You may wish to re-package RPMs to use OpenBLAS instead [as described here](https://fedoraproject.org/wiki/How_to_create_an_RPM_package)
+
+
 ## OSX
 https://www.macports.org/ports.php?by=name&substr=openblas
 
