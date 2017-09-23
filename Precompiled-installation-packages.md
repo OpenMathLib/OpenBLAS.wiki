@@ -6,7 +6,7 @@ _note this list is not comprehensive, is not meant to validate nor endorse a par
 
  see https://www.freebsd.org/ports/index.html
 ## Linux
-### Debian/Ubuntu/Mint
+### Debian/Ubuntu/Mint/Kali
  OpenBLAS package is available in default repositories and can act as default BLAS in system
 
 Example installation commands:
@@ -46,6 +46,13 @@ After adding repository and repository keys installation is pretty straightforwa
   $ yum install openblas-devel
 ```
 No alternatives mechanism is provided for BLAS, and packages in system repositories are linked against NetLib BLAS or ATLAS BLAS libraries. You may wish to re-package RPMs to use OpenBLAS instead [as described here](https://fedoraproject.org/wiki/How_to_create_an_RPM_package)
+
+### Mageia
+in base repo + alternatives
+### Arch/Manjaro
+???
+
+## Solaris (via pkgsrc)
 
 
 ## OSX
