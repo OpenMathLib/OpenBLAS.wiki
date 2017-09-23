@@ -9,12 +9,25 @@ _note this list is not comprehensive, is not meant to validate nor endorse a par
 ### Debian/Ubuntu/Mint
  OpenBLAS package is available in default repositories using following command:
 
-  `$ sudo apt install libopenblas-dev` 
-
+```
+  $ sudo apt update
+  $ apt search openblas
+  $ sudo apt install libopenblas-dev` 
+```
  Alternatively, if distributor's package proves unsatisfactory, you may try latest version of OpenBLAS, [Following guide in OpenBLAS FAQ](https://github.com/xianyi/OpenBLAS/wiki/faq#debianlts)
  
 ### openSuSE/SLE: 
+ Recent OpenSUSE versions include OpenBLAS in default repositories and also permit OpenBLAS to act as replacement of system-wide BLAS.
+ Example installation commands:
+```
+  $ sudo zypper ref
+  $ zypper se openblas
+  $ sudo zypper in openblas-devel
+  $ update-alternatives --config libblas.so.3
+``` 
+Should you be using older OpenSUSE that provides old OpenBLAS, or SLE, you can attach science OBS repository as a new package source following instructions on OBS site:
 https://software.opensuse.org/download.html?project=science&package=openblas
+
 ### CentOS/Fedora EPEL
 https://admin.fedoraproject.org/pkgdb/package/rpms/openblas/
 ## OSX
