@@ -29,6 +29,9 @@ make TARGET=ARMV7 ARM_SOFTFP_ABI=1 HOSTCC=gcc CC=arm-linux-androideabi-gcc NOFOR
 # Build without Fortran for ARMV8
 make TARGET=ARMV8 BINARY=64 HOSTCC=gcc CC=aarch64-linux-android-gcc NOFORTRAN=1
 ```
+
+If you get an error about stdio.h not being found, you need to specify your sysroot in the CFLAGS argument to `make` like
+```CFLAGS=--sysroot=$NDK/platforms/android-16/arch-arm```
 When you are done, install OpenBLAS into the desired directory. Be sure to also use all command line options
 here that you specified for building, otherwise errors may occur as it tries to install things you did not build:
 ```
