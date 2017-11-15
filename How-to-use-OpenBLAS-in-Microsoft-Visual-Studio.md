@@ -81,7 +81,8 @@ This will build the OpenBLAS binaries with the required settings for use with UW
 
 ## 3. CMake and Clang on Windows
 
-Clang can build the optimized BLAS (not LAPACK) kernels and target MSVC runtime dlls. 
+Clang can build the optimized BLAS (not LAPACK) kernels and target MSVC runtime dlls. See the Flang section
+for building OpenBLAS with LAPACK kernels.
 
 #### 1. Activate the environment
 
@@ -100,6 +101,33 @@ You can use Ninja generator (if Ninja is installed),
 or NMake generator
 
     cmake -G "NMake Makefiles" -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl .
+
+#### 3. Build using CMake
+
+    cmake --build . --config Release
+
+#### 3. Install using CMake
+
+    cmake --build . --config Release --target install
+
+### Flang on Windows
+
+Flang can be used for building the fortran components of OpenBLAS and target Visual Studio runtime dlls.
+
+#### 1. Activate the environment
+
+    call "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat" amd64
+    set LIB="/path/to/flang/dll;%LIB%"
+
+The path depends on the location of the visual studio installation and the path to flang.dll
+
+#### 2. Configure using CMake
+
+Make sure that `clang-cl` and `flang` is in your `PATH`.
+
+Use the NMake generator
+
+    cmake -G "NMake Makefiles" -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl  -DCMAKE_C_COMPILER=flang -DBUILD_WITHOUT_LAPACK=0 -DNOFORTRAN=0 .
 
 #### 3. Build using CMake
 
