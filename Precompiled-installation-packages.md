@@ -61,6 +61,8 @@ TODO: populate /usr/lib64 /usr/include accurately to replicate netlib with updat
 ## OSX
 https://www.macports.org/ports.php?by=name&substr=openblas
 
+`brew install homebrew/science/openblas`
+
 ## Windows
 http://sourceforge.net/projects/openblas/files
 
