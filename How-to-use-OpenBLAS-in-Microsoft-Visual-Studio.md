@@ -47,7 +47,7 @@ To build OpenBLAS for the 32-bit architecture, you'll need to use the builtin Vi
 cmake -G "Visual Studio 14 Win64" .
 ```
 
-### 3. Build the solution at Visual Studio
+### Build the solution at Visual Studio
 
 Note that this step depends on perl, so you'll need to install perl for windows, and put perl on your path so VS can start perl (http://stackoverflow.com/questions/3051049/active-perl-installation-on-windows-operating-system).
 
