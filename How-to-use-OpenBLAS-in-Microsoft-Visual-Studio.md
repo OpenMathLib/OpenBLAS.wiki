@@ -32,7 +32,7 @@ cmake .. -G "Ninja" -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl -D
 cmake --build . --config Release
 ```
 
-### 2. CMake and Visual Studio
+### CMake and Visual Studio
 
 To build OpenBLAS for the 32-bit architecture, you'll need to use the builtin Visual Studio compilers.
 
