@@ -66,7 +66,7 @@ OpenBLAS can be built for use on the [Universal Windows Platform](https://en.wik
 cmake -G "Visual Studio 14 Win64" -DCMAKE_SYSTEM_NAME=WindowsStore -DCMAKE_SYSTEM_VERSION="10.0" -DCMAKE_SYSTEM_PROCESSOR=AMD64 -DVS_WINRT_COMPONENT=TRUE .
 ```
 
-#### 3. Build the solution with Visual Studio
+#### Build the solution with Visual Studio
 
 This will build the OpenBLAS binaries with the required settings for use with UWP.
 
