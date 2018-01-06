@@ -13,21 +13,7 @@ Notes
 
 ### Windows
 
-In order to build OpenBLAS on Windows you will need:
-* MSYS (a collection of Unix tools, including "`make`").  We recommend this distribution: http://sourceforge.net/projects/mingwbuilds/files/external-binary-packages/
-* MinGW-w64 (GCC for Windows).  Either of these work well: (1) [mingw-builds](http://sourceforge.net/projects/mingwbuilds/) or (2) its successor [mingw-w64](https://sourceforge.net/projects/mingw-w64/).
-(It is unclear if the earlier set of rubenvb's Personal Builds of (2): [32-bit](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/rubenvb/
-) or [64-bit](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/rubenvb/) that used to be recommended here are still maintained).
-
-Simply download, unzip, add to the PATH environment variable.
-
-Alternatively, you can install
-* MSYS2 from https://msys2.github.io/ which includes the package manager `pacman` and use 
- * `pacman -S perl make gcc gcc-fortran` to install the tools and compilers (see https://sourceforge.net/p/msys2/wiki/MSYS2%20introduction/ for details)
-
-Then run `make` (or execute the provided `quickbuild.win32` or `quickbuild.win64` script files as appropriate) in
-the base folder of the OpenBLAS sources.
-Note: don't be alarmed if you see the `lib` command fail.  This is optional and only needed if you would like to dynamically link OpenBLAS from within Visual Studio.  For further details see [this page](https://github.com/xianyi/OpenBLAS/wiki/How-to-use-OpenBLAS-in-Microsoft-Visual-Studio).
+See [this page](https://github.com/xianyi/OpenBLAS/wiki/How-to-use-OpenBLAS-in-Microsoft-Visual-Studio).
 
 ### Mac OSX
 
@@ -51,7 +37,7 @@ Note that you need to build with GNU make and manually specify the compiler, oth
 [1]: [Removal of Fortran from the FreeBSD base system](http://www.bsdunix.ch/serendipity/index.php?/archives/345-Removal-of-Fortran-from-the-FreeBSD-base-system.html)
 
 ### Android 
-See https://github.com/xianyi/OpenBLAS/wiki/How-to-build-OpenBLAS-for-Android
+See [this page](https://github.com/xianyi/OpenBLAS/wiki/How-to-build-OpenBLAS-for-Android)
 
 ### MIPS
-See https://github.com/xianyi/OpenBLAS/wiki/Faq#mips
+See [this page](https://github.com/xianyi/OpenBLAS/wiki/Faq#mips)
