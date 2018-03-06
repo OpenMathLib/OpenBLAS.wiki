@@ -23,7 +23,7 @@ set "LIB=%CONDA_INSTALL_LOCN%\Library\lib;%LIB%"
 set "CPATH=%CONDA_INSTALL_LOCN%\Library\include;%CPATH%
 mkdir build
 cd build
-cmake .. -G "Ninja" -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl -DCMAKE_Fortran_COMPILER=flang -DBUILD_WITHOUT_LAPACK=no -DNOFORTRAN=0 -DDYNAMIC_ARCH=ON
+cmake .. -G "Ninja" -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl -DCMAKE_Fortran_COMPILER=flang -DBUILD_WITHOUT_LAPACK=no -DNOFORTRAN=0 -DDYNAMIC_ARCH=ON -DCMAKE_BUILD_TYPE=Release
 ```
 
 7. Build the project:
@@ -44,7 +44,7 @@ To build OpenBLAS for the 32-bit architecture, you'll need to use the builtin Vi
 
 ```
 # do this from powershell so cmake can find visual studio
-cmake -G "Visual Studio 14 Win64" .
+cmake -G "Visual Studio 14 Win64" -DCMAKE_BUILD_TYPE=Release .
 ```
 
 ### Build the solution at Visual Studio
@@ -63,7 +63,7 @@ OpenBLAS can be built for use on the [Universal Windows Platform](https://en.wik
 
 ```
 # do this to build UWP compatible solution files
-cmake -G "Visual Studio 14 Win64" -DCMAKE_SYSTEM_NAME=WindowsStore -DCMAKE_SYSTEM_VERSION="10.0" -DCMAKE_SYSTEM_PROCESSOR=AMD64 -DVS_WINRT_COMPONENT=TRUE .
+cmake -G "Visual Studio 14 Win64" -DCMAKE_SYSTEM_NAME=WindowsStore -DCMAKE_SYSTEM_VERSION="10.0" -DCMAKE_SYSTEM_PROCESSOR=AMD64 -DVS_WINRT_COMPONENT=TRUE -DCMAKE_BUILD_TYPE=Release .
 ```
 
 #### Build the solution with Visual Studio
