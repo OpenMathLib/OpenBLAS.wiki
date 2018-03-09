@@ -74,6 +74,7 @@ In that case, also make sure that all your dependencies are compiled with -mfloa
 
 # Building with android NDK using clang compiler
 Most recent Android NDKs stopped supporting gcc, so you would need to use clang to compile OpenBLAS. clang is supported from OpenBLAS 0.2.20 version onwards. See below sections on how to build with clang for ARMV7 and ARMV8 targets.
+Note that you still need to build a standalone toolchain first, following [building a standalone toolchain](http://developer.android.com/ndk/guides/standalone_toolchain.html) for your desired architecture.
 
 ## Build ARMV7 with clang
 ```
