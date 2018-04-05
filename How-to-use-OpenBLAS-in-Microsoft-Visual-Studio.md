@@ -87,15 +87,6 @@ Due to incompatibilities between the calling conventions of MinGW and Visual Stu
 1. Build OpenBLAS in the MSYS shell. Usually, you can just type "make". OpenBLAS will detect the compiler and CPU automatically. 
 1. After the build is complete, OpenBLAS will generate the static library "libopenblas.a" and the shared dll library "libopenblas.dll" in the folder. You can type "make PREFIX=/your/installation/path install" to install the library to a certain location.
 
-If your build terminates with an error message like 
-> <command-line>:0:4: error: expected identifier or '(' before numeric constant
-
-make sure that you have up-to-date versions of msys2 itself, make, gcc-gfortran and perl installed. The process of updating is described in the installation instructions of msys2, basically you need to run 
-```
-pacman -S make 
-pacman -S gcc-gfortran
-pacman -S perl
-```
 **[Notice]** We suggest using official MingWin or MingWin-w64 compilers. A user reported that s/he met `Unhandled exception` by other compiler suite. https://groups.google.com/forum/#!topic/openblas-users/me2S4LkE55w
 
 
