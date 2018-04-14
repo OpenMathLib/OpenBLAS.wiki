@@ -15,7 +15,12 @@ conda install -y cmake flang clangdev perl
 conda install -y -c isuruf kitware-ninja
 ```
 
-5. Activate the MSVC environment for 64 bits with `vcvarsall x64`. Search on the web for the particular steps for your version of MSVC. Confirm that the environment is active by typing `link`.
+5. Activate the MSVC environment for 64 bits with `vcvarsall x64`. Search on the web for the particular steps for your version of MSVC. On Windows 10 with Visual Studio 2017, this would be
+```
+/c/Program\ Files\ \(x86\)/Microsoft\ Visual\ Studio/2017/Community/VC/Auxiliary/Build/vcvars64.bat
+```
+
+ Confirm that the environment is active by typing `link`.
 6. Now configure the project with CMake. Starting in the project directory, execute the following. In addition, execute any additional configuration commands to build static or shared libraries or to further customize the build.
 
 ```
