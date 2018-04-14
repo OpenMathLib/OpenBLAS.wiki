@@ -10,6 +10,7 @@ A fully-optimized OpenBLAS that can be statically or dynamically linked to your 
 4. Now install all of the tools we need:
 
 ```
+conda update -n base conda
 conda config --add channels conda-forge
 conda install -y cmake flang clangdev perl
 conda install -y -c isuruf kitware-ninja
@@ -21,6 +22,7 @@ conda install -y -c isuruf kitware-ninja
 ```
 
  Confirm that the environment is active by typing `link`.
+
 6. Now configure the project with CMake. Starting in the project directory, execute the following. In addition, execute any additional configuration commands to build static or shared libraries or to further customize the build.
 
 ```
