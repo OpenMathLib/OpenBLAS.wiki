@@ -99,7 +99,13 @@ Note also that the alternative builds of mingw-w64 available through http://www.
 ```
 <command-line>:0:4: error: expected identifier or '(' before numeric constant
 ```
-Please see https://github.com/xianyi/OpenBLAS/issues/1503 for a workaround, or install the mingw-w64-gcc from sourceforge rather than the one (from pacman) that msys2 suggests.
+Please see https://github.com/xianyi/OpenBLAS/issues/1503 for a workaround, or install the mingw-w64-gcc from sourceforge rather than the one (from pacman) that msys2 suggests. Reportedly downgrading the gcc packages obtained from pacman/msys2 will also work, to try this download the crt-git, headers-git and tools-git packages named below from http://repo.msys2.org and use pacman -U to install them:
+```
+pacman -U mingw-w64-x86_64-crt-git-6.0.0.5100.739199f8-1-any.pkg.tar.xz
+pacman -U mingw-w64-x86_64-headers-git-6.0.0.5102.2f16a8c7-1-any.pkg.tar.xz
+pacman -U mingw-w64-x86_64-tools-git-6.0.0.5079.3b7a42fd-1-any.pkg.tar.xz
+```
+
 
 ### Generate import library (before 0.2.10 version)
 
