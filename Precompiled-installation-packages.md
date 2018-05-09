@@ -54,7 +54,7 @@ TODO: populate /usr/lib64 /usr/include accurately to replicate netlib with updat
 
 ### Arch/Manjaro/Antergos
 ```
-  $ sudo pacman -S openbas
+  $ sudo pacman -S openblas
 ```
 
 ## Solaris (via pkgsrc)
