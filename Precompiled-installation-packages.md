@@ -53,7 +53,9 @@ You can build your own OpenBLAS replacement, and once installed in /opt
 TODO: populate /usr/lib64 /usr/include accurately to replicate netlib with update-alternatives
 
 ### Arch/Manjaro/Antergos
-???
+```
+  $ sudo pacman -S openbas
+```
 
 ## Solaris (via pkgsrc)
 
