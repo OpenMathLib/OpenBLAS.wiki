@@ -38,6 +38,7 @@
 + **[Program is Terminated. Because you tried to allocate too many memory regions](#allocmorebuffers)**
 + **[How to choose TARGET manually at runtime when compiled with DYNAMIC_ARCH](#choose_target_dynamic)**
 + **[After updating the installed OpenBLAS, a program complains about "undefined symbol gotoblas"](#missgoto)**
++ **[How can I find out at runtime what options the library was built wih ?](#buildoptions)**
 
 <hr noshade="noshade">
 
@@ -294,3 +295,11 @@ e.g. `export OPENBLAS_CORETYPE=Haswell`. And the function `char* openblas_get_co
 + <a name="missgoto"></a>**After updating the installed OpenBLAS, a program complains about "undefined symbol gotoblas"**
 
 This symbol gets defined only when OpenBLAS is built with "make DYNAMIC_ARCH=1" (which is what distributors will choose to ensure support for more than just one CPU type).
+
++ <a name="buildoptions"></a>**How can I find out at runtime what options the library was built with ?**
+
+OpenBLAS has two utility functions that may come in here:
+
+openblas_get_parallel() will return 0 for a single-threaded library, 1 if multithreading without OpenMP, 2 if built with USE_OPENMP=1
+
+openblas_get_config() will return a string containing settings such as USE64BITINT or DYNAMIC_ARCH that were active at build time, as well as the target cpu (or in case of a dynamic_arch build, the currently detected one).
