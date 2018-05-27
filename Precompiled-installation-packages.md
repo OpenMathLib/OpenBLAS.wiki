@@ -28,7 +28,7 @@ Example installation commands:
   $ sudo zypper in openblas-devel
   $ sudo update-alternatives --config libblas.so.3
 ``` 
-Should you be using older OpenSUSE that provides old OpenBLAS, or SLE, you can attach science OBS repository as a new package source to acquire recent build of OpenBLAS following [instructions on OBS site](https://software.opensuse.org/download.html?project=science&package=openblas)
+Should you be using older OpenSUSE or SLE that provides no OpenBLAS, you can attach optional or experimental openSUSE repository as a new package source to acquire recent build of OpenBLAS following [instructions on openSUSE software site](https://software.opensuse.org/package/openblas)
 
 ### Fedora/CentOS/RHEL
 Fedora provides OpenBLAS in default installation repositories.
