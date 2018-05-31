@@ -1,6 +1,12 @@
 # Precompiled installation packages
 _note this list is not comprehensive, is not meant to validate nor endorse a particular third-party build over others and may not always lead to the newest version_
 
+## Multiple operating systems
+Binaries designed to be compatible with [Julia](https://github.com/JuliaLang/julia) are regularly provided in
+https://github.com/staticfloat/OpenBLASBuilder/releases
+
+the [Conda-Forge](https://github.com/conda-forge) project maintains packages for the conda package manager at
+https://github.com/conda-forge/openblas-feedstock  
 ## FreeBSD
  > pkg install openblas
 
