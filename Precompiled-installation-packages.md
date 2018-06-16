@@ -4,7 +4,7 @@ _note this list is not comprehensive, is not meant to validate nor endorse a par
 ## Multiple operating systems
 Binaries designed to be compatible with [Julia](https://github.com/JuliaLang/julia) are regularly provided in
 https://github.com/staticfloat/OpenBLASBuilder/releases . Note that their 64bit builds with INTERFACE64=1 have
-_64 appended to the function symbol names, so your code needs to refer to e.g. gemm_64_ rather than gemm_
+`_64` appended to the function symbol names, so your code needs to refer to e.g. gemm_64_ rather than gemm_
 
 the [Conda-Forge](https://github.com/conda-forge) project maintains packages for the conda package manager at
 https://github.com/conda-forge/openblas-feedstock  
