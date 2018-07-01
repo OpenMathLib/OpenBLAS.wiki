@@ -27,6 +27,7 @@
 + **[I get a SEGFAULT with multi-threading on Linux. What's wrong?](#Linux_SEGFAULT)**
 + **[When I make the library, there is no such instruction: `xgetbv' error. What's wrong?](#xgetbv)** 
 + **[My build fails due to the linker error "multiple definition of `dlamc3_'". What is the problem?](#patch_missing)**
++ **[My build worked fine and passed all tests, but running `make lapack-test` ends with segfaults](#xeigtst)**
 + **[How could I disable OpenBLAS threading affinity on runtime?](#no_affinity)**
 + **[How to solve undefined reference errors when statically linking against libopenblas.a](#static_link)**
 + **[Building OpenBLAS for Haswell or Dynamic Arch on RHEL-6, CentOS-6, Rocks-6.1](#binutils)**
@@ -104,6 +105,7 @@ Here is the result of the DGEMM subroutine's performance on Intel Core i5-2500K 
 ![Single Thread DGEMM Performance on Intel Desktop Sandy Bridge](http://xianyi.github.com/OpenBLAS/dgemm_snb_1thread.png)
 
 <hr noshade="noshade">
+
 ### OS and Compiler
 
 + <a name="MSVC"></a>**How can I call an OpenBLAS function in Microsoft Visual Studio?** 
@@ -137,6 +139,11 @@ For the compatibility with old compilers (GCC < 4.4), you can enable NO_AVX flag
 This linker error occurs if GNU patch is missing or if our patch for LAPACK fails to apply.
 
 Background: OpenBLAS implements optimized versions of some LAPACK functions, so we need to disable the reference versions.  If this process fails we end with duplicated implementations of the same function.
+
++ <a name="xeigtst"></a>**My build worked fine and passed all tests, but running `make lapack-test` ends with segfaults**
+
+Some of the LAPACK tests, notably in xeigtstz, try to allocate around 10MB on the stack. You may need to use
+`ulimit -s` to change the default limits on your system to allow this.
 
 + <a name="no_affinity"></a>**How could I disable OpenBLAS threading affinity on runtime?**
 
@@ -274,6 +281,7 @@ $ sudo update-alternatives --remove libblas.so.3 /opt/OpenBLAS/lib/libopenblas.s
 ```
 
 <hr noshade="noshade">
+
 ### Usage
 
 + <a name="allocmorebuffers"></a>**Program is Terminated. Because you tried to allocate too many memory regions**
