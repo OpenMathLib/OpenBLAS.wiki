@@ -33,6 +33,7 @@
 + **[Building OpenBLAS for Haswell or Dynamic Arch on RHEL-6, CentOS-6, Rocks-6.1](#binutils)**
 + **[Building OpenBLAS in QEMU/KVM](#qemu)**
 + **[Building OpenBLAS for MIPS](#mips)**
++ **[Building OpenBLAS on POWER fails with the IBM XL compiler](#ppcxl)**
 + **[Replacing system BLAS in Ubuntu/Debian](#debianlts)**
 
 ### Usage
@@ -251,6 +252,12 @@ You can use following commandlines for builds
     P5600 Build:
 
     make BINARY=32 BINARY32=1 CC=$MTI_TOOLCHAIN-gcc AR=$MTI_TOOLCHAIN-ar FC="$MTI_TOOLCHAIN-gfortran -EL"    RANLIB=$MTI_TOOLCHAIN-ranlib HOSTCC=gcc CFLAGS="-EL" FFLAGS=$CFLAGS LDFLAGS=$CFLAGS TARGET=P5600
+
++ <a name="ppcxl"></a>**Building OpenBLAS on POWER fails with IBM XL**
+
+    Trying to compile OpenBLAS with IBM XL ends with error messages about unknown register names
+like "vs32". Working around these by using known alternate names for the vector registers only leads to another assembler error about unsupported constraints. This is a known deficiency in the IBM compiler at least up to and including 16.1.0 (and in the POWER version of clang, from which it is derived) - use gcc instead. (See issues #1078
+and #1699 for related discussions)
 
 + <a name="debianlts"></a>**Replacing system BLAS/updating APT OpenBLAS in Ubuntu/Debian**
 
