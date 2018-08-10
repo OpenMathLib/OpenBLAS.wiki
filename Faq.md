@@ -18,7 +18,7 @@
 + **[How can I report a bug?](#reportbug)** 
 + **[How to reference OpenBLAS.](#publication)** 
 + **[How can I use OpenBLAS in multi-threaded applications?](#multi-threaded)** 
-+ **[What's the plan for Intel Sandy Bridge, Haswell, AMD Bulldozer, Piledriver?](#sandybridge)** 
++ **[What support is there for recent PC hardware ? What about GPU ?](#recent_hardware)** 
 + **[How about the level 3 BLAS performance on Intel Sandy Bridge?](#sandybridge_perf)**
 
 ### OS and Compiler
@@ -95,9 +95,13 @@ Or
 
 If the application is parallelized by OpenMP, please build OpenBLAS with USE_OPENMP=1
 
-+ <a name="sandybridge"></a>**What's the plan for Intel Sandy Bridge, Haswell, AMD Bulldozer, Piledriver?** 
++ <a name="recent_hardware"></a>**What support is there for recent PC hardware ? What about GPU ?** 
 
- * We already completed the BLAS3 tuning of these architectures on x86-64 OS.  
+ * As OpenBLAS is a volunteer project, it can take some time for the combination of a capable developer,
+free time, and particular hardware to come along, even for relatively common processors. Starting from 0.3.1, support
+is being added for AVX 512 (TARGET=SKYLAKEX), requiring a compiler that is capable of handling avx512 intrinsics.
+While AMD Zen processors should be autodetected by the build system, as of 0.3.2 they are still handled exactly 
+like Intel Haswell. There once was an effort to build an OpenCL implementation that one can still find at https://github.com/xianyi/clOpenBLAS , but work on this stopped in 2015.
 
 + <a name="sandybridge_perf"></a>**How about the level 3 BLAS performance on Intel Sandy Bridge?** 
 
