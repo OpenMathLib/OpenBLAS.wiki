@@ -324,7 +324,7 @@ openblas_get_parallel() will return 0 for a single-threaded library, 1 if multit
 
 openblas_get_config() will return a string containing settings such as USE64BITINT or DYNAMIC_ARCH that were active at build time, as well as the target cpu (or in case of a dynamic_arch build, the currently detected one).
 
-+ <a name="wronglibrary"></a>After making OpenBLAS, I find that the static library is multithreaded, but the dynamic one is not ?**
++ <a name="wronglibrary"></a>**After making OpenBLAS, I find that the static library is multithreaded, but the dynamic one is not ?**
 
 The shared OpenBLAS library you built is probably working fine as well, but your program may be picking up a different (probably single-threaded) version from one of the standard system paths like /usr/lib on startup.
 Running `ldd /path/to/your/program` will tell you which library the linkage loader will actually use.
