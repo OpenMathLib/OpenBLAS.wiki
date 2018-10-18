@@ -1,3 +1,8 @@
+## Prerequisites
+
+In addition to the Android NDK, you will need both Perl and a C compiler on the build host as these are currently
+required by the OpenBLAS build environment.
+
 ## Building OpenBLAS without Fortran
 _see below for building with clang as required by recent ndks_
 
