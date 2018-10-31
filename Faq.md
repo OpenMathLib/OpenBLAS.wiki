@@ -206,18 +206,20 @@ https://www.softwarecollections.org/en/scls/rhscl/devtoolset-3/ <br>
 After configuring repository you need to install devtoolset-?-binutils to get later usable binutils package
 ```
 $ yum search devtoolset-\?-binutils
-$ sudo yum install devtoolset-4-binutils
+$ sudo yum install devtoolset-3-binutils
 ```
 once packages are installed check the correct name for SCL redirection set to enable new version
 ```
 $ scl --list
-devtoolset-4
+devtoolset-3
 rh-python35
 ```
 Now just prefix your build commands with respective redirection: 
 ```
-$ scl enable devtoolset-4 -- make DYNAMIC_ARCH=1
+$ scl enable devtoolset-3 -- make DYNAMIC_ARCH=1
 ```
+AVX-512 (SKYLAKEX) support requires binutils, gcc and gcc-fortran from devtoolset-4 or later and kernel 2.6.32-696 aka 6U9 or 3.10.0-327 aka 7U2 or later to run. In absence of abovementioned toolset OpenBLAS will fall back to AVX2 in place of AVX2 sacrificing some performance on SKYLAKE-X platform
+
 + <a name="qemu"></a>**Building OpenBLAS in QEMU/KVM**
 
 By default, QEMU reports the CPU as "QEMU Virtual CPU version 2.2.0", which OpenBLAS recognizes as PENTIUM2. Depending on the exact combination of CPU features the hypervisor choses to expose, this may not correspond to any CPU that exists, and OpenBLAS will error when trying to build. To fix this, pass `-cpu host` to QEMU, or another CPU model.
