@@ -218,7 +218,7 @@ Now just prefix your build commands with respective redirection:
 ```
 $ scl enable devtoolset-3 -- make DYNAMIC_ARCH=1
 ```
-AVX-512 (SKYLAKEX) support requires binutils, gcc and gcc-fortran from devtoolset-4 or later and kernel 2.6.32-696 aka 6U9 or 3.10.0-327 aka 7U2 or later to run. In absence of abovementioned toolset OpenBLAS will fall back to AVX2 in place of AVX2 sacrificing some performance on SKYLAKE-X platform
+AVX-512 (SKYLAKEX) support requires binutils, gcc and gcc-fortran from devtoolset-4 or later and kernel 2.6.32-696 aka 6U9 or 3.10.0-327 aka 7U2 or later to run. In absence of abovementioned toolset OpenBLAS will fall back to AVX2 instructions in place of AVX512 sacrificing some performance on SKYLAKE-X platform
 
 + <a name="qemu"></a>**Building OpenBLAS in QEMU/KVM**
 
