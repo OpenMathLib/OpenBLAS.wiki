@@ -11,6 +11,6 @@
 * Utility functions
   * openblas_get_num_threads
   * openblas_set_num_threads
-  * openblas_get_num_procs
-  * openblas_get_parallel
-  * openblas_get_config
+  * `int openblas_get_num_procs(void)` returns the number of processors available on the system (may include "hyperthreading cores")
+  * `int openblas_get_parallel(void)` returns 0 for sequential use, 1 for platform-based threading and 2 for OpenMP-based threading
+  * `char * openblas_get_config()` returns something like 'NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY Haswell'
