@@ -12,7 +12,7 @@ A fully-optimized OpenBLAS that can be statically or dynamically linked to your 
 ```
 conda update -n base conda
 conda config --add channels conda-forge
-conda install -y cmake flang clangdev perl
+conda install -y cmake flang clangdev perl libflang
 conda install -y -c isuruf kitware-ninja
 ```
 
