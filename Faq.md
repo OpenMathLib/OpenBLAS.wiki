@@ -12,6 +12,7 @@
 
 ### General questions
 + **[What is BLAS? Why is it important?](#whatblas)**
++ **[What functions are there and how can I call them from my C code?](#whatsinblas)**
 + **[What is OpenBLAS? Why did you create this project?](#what)**
 + **[What's the difference between OpenBLAS and GotoBLAS?](#gotoblas)**
 + **[Where do parameters GEMM_P, GEMM_Q, GEMM_R come from?](#gemmpqr)** 
@@ -50,6 +51,18 @@
 + <a name="whatblas"></a>**What is BLAS? Why is it important?**
 
 [BLAS](https://en.wikipedia.org/wiki/Basic_Linear_Algebra_Subprograms) stands for Basic Linear Algebra Subprograms. BLAS provides standard interfaces for [linear algebra](https://en.wikipedia.org/wiki/Linear_algebra), including BLAS1 (vector-vector operations), BLAS2 (matrix-vector operations), and BLAS3 (matrix-matrix operations). In general, BLAS is the computational kernel ("the bottom of the food chain") in linear algebra or scientific applications. Thus, if BLAS implementation is highly optimized, the whole application can get substantial benefit.
+
++ <a name="whatsinblas"></a>**What functions are there and how can I call them from my C code?**
+
+As BLAS is a standardized interface, you can refer to the documentation of its reference implementation at [netlib.org](http://netlib.org/blas/index.html#_blas_routines). Calls from C go through its CBLAS interface,
+so your code will need to include the provided cblas.h in addition to linking with -lopenblas. 
+A single-precision matrix multiplication will look like
+```
+#include <cblas.h>
+...
+cblas_sgemm(CblasRowMajor, CblasNoTrans, CblasNoTrans, M, N, K, 1.0, A, K, B, N, 0.0, result, N);
+```
+where M,N,K are the dimensions of your data - see https://petewarden.files.wordpress.com/2015/04/gemm_corrected.png
 
 + <a name="what"></a>**What is OpenBLAS? Why did you create this project?**
 
