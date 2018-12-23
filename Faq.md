@@ -63,6 +63,8 @@ A single-precision matrix multiplication will look like
 cblas_sgemm(CblasRowMajor, CblasNoTrans, CblasNoTrans, M, N, K, 1.0, A, K, B, N, 0.0, result, N);
 ```
 where M,N,K are the dimensions of your data - see https://petewarden.files.wordpress.com/2015/04/gemm_corrected.png
+ (This image is part of an article on GEMM in the context of deep learning that is well worth reading in full -
+https://petewarden.com/2015/04/20/why-gemm-is-at-the-heart-of-deep-learning/)
 
 + <a name="what"></a>**What is OpenBLAS? Why did you create this project?**
 
