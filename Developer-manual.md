@@ -78,7 +78,10 @@ The `driver/level3/level3.c` is the implementation of Goto's algorithm. Meanwhil
 Then,
 * Write optimized assembly kernels. consider instruction pipeline, available registers, memory/cache accessing
 * Tuning cache block size, `Mc`, `Kc`, and `Nc` 
-* Done
+
+Note that not all of the cpu-specific parameters in param.h are actively used in algorithms. DNUMOPT only appears as a scale factor in profiling output of the level3 syrk interface code, while its counterpart SNUMOPT (aliased as NUMOPT in common.h) is not used anywhere at all. 
+SYMV_P is only used in the generic kernels for the symv and chemv/zhemv functions - at least some of those are usually overridden by cpu-specific implementations, so if you start by cloning the existing implementation for a related cpu you need to check its KERNEL file to see if tuning SYMV_P would have any effect at all. 
+GEMV_UNROLL is only used by some older x86_64 kernels, so not all sections in param.h define it. 
 
 ## Run OpenBLAS Test
 
