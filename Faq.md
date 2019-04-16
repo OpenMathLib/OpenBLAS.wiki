@@ -281,7 +281,7 @@ You can use following commandlines for builds
 like "vs32". Working around these by using known alternate names for the vector registers only leads to another assembler error about unsupported constraints. This is a known deficiency in the IBM compiler at least up to and including 16.1.0 (and in the POWER version of clang, from which it is derived) - use gcc instead. (See issues #1078
 and #1699 for related discussions)
 
-+ <a name="debianlts"></a>**Replacing system BLAS/updating APT OpenBLAS in Ubuntu/Debian**
++ <a name="debianlts"></a>**Replacing system BLAS/updating APT OpenBLAS in Mint/Ubuntu/Debian**
 
 Debian and Ubuntu LTS versions provide OpenBLAS package which is not updated after initial release, and under circumstances one might want to use more recent version of OpenBLAS e.g. to get support for newer CPUs
 
@@ -301,7 +301,7 @@ $ sudo apt install libblas-dev liblapack-dev
 ```
 Then we can set alternative to our freshly-built library:
 ```
-$ sudo update-alternatives --add /usr/lib/libblas.so.3 libblas.so.3 /opt/OpenBLAS/lib/libopenblas.so.0 41 \
+$ sudo update-alternatives --install /usr/lib/libblas.so.3 libblas.so.3 /opt/OpenBLAS/lib/libopenblas.so.0 41 \
    --slave /usr/lib/liblapack.so.3 liblapack.so.3 /opt/OpenBLAS/lib/libopenblas.so.0
 ```
 Or remove redirection and switch back to APT-provided BLAS implementation order:
