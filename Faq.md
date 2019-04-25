@@ -308,7 +308,8 @@ Or remove redirection and switch back to APT-provided BLAS implementation order:
 ```
 $ sudo update-alternatives --remove libblas.so.3 /opt/OpenBLAS/lib/libopenblas.so.0
 ```
-
+In recent versions of the distributions, the installation path for the libraries has been changed to include the name of the host architecture, like /usr/lib/x86_64-linux-gnu/blas/libblas.so.3 or libblas.so.3.x86_64-linux-gnu. Use ```$ update-alternatives --display libblas.so.3```
+to find out what layout your system has.
 <hr noshade="noshade">
 
 ### Usage
