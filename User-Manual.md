@@ -71,7 +71,7 @@ You can download `test.c` from https://gist.github.com/xianyi/5780018
 
 ### Call CBLAS interface
 This example shows calling cblas_dgemm in C. https://gist.github.com/xianyi/6930656
-```
+```c
 #include <cblas.h>
 #include <stdio.h>
 
@@ -97,7 +97,7 @@ gcc -o test_cblas_open test_cblas_dgemm.c -I /your_path/OpenBLAS/include/ -L/you
 
 This example shows calling dgemm Fortran interface in C. https://gist.github.com/xianyi/5780018
 
-```
+```c
 #include "stdio.h"
 #include "stdlib.h"
 #include "sys/time.h"
