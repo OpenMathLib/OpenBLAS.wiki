@@ -34,13 +34,13 @@ Install only gnueabihf versions. Please check https://github.com/xianyi/OpenBLAS
 
 ### Debug version
 
-    `make DEBUG=1`
+    make DEBUG=1
 
 ### Install to the directory (optional)
 
 Example:
 
-    `make install PREFIX=your_installation_directory`
+    make install PREFIX=your_installation_directory
 
 The default directory is /opt/OpenBLAS
 
@@ -50,13 +50,17 @@ For more information, please read [Installation Guide](Installation-Guide).
 
 * Link shared library
 
-`gcc -o test test.c -I /your_path/OpenBLAS/include/ -L/your_path/OpenBLAS/lib -lopenblas`
+```
+gcc -o test test.c -I /your_path/OpenBLAS/include/ -L/your_path/OpenBLAS/lib -lopenblas
+```
 
 If the library is multithreaded, please add `-lpthread`. If the library contains LAPACK functions, please add `-lgfortran` or other Fortran libs.
 
 * Link static library
 
-`gcc -o test test.c /your/path/libopenblas.a`
+```
+gcc -o test test.c /your/path/libopenblas.a
+```
 
 You can download `test.c` from https://gist.github.com/xianyi/5780018 
 
@@ -81,7 +85,10 @@ void main()
   printf("\n");
 }
 ```
-`gcc -o test_cblas_open test_cblas_dgemm.c -I /your_path/OpenBLAS/include/ -L/your_path/OpenBLAS/lib -lopenblas -lpthread -lgfortran`
+
+```
+gcc -o test_cblas_open test_cblas_dgemm.c -I /your_path/OpenBLAS/include/ -L/your_path/OpenBLAS/lib -lopenblas -lpthread -lgfortran
+```
 
 ### Call BLAS Fortran interface
 
@@ -154,9 +161,10 @@ int main(int argc, char* argv[])
 }
 ```
 
-` gcc -o time_dgemm time_dgemm.c /your/path/libopenblas.a`
-
-` ./time_dgemm <m> <n> <k> `
+```
+gcc -o time_dgemm time_dgemm.c /your/path/libopenblas.a
+./time_dgemm <m> <n> <k>
+```
 
 ## Troubleshooting
 
