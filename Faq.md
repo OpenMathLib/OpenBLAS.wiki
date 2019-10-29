@@ -108,9 +108,12 @@ If your application is already multi-threaded, it will conflict with OpenBLAS mu
 Or
    * Call openblas_set_num_threads(1) in the application on runtime.
 Or
-   * Build OpenBLAS single thread version, e.g. make USE_THREAD=0
+   * Build OpenBLAS single thread version, e.g. make USE_THREAD=0 USE_LOCKING=1 (see comment below)
 
 If the application is parallelized by OpenMP, please build OpenBLAS with USE_OPENMP=1
+
+With the increased availability of fast multicore hardware it has unfortunately become clear that the thread management provided by OpenMP is not sufficient to prevent race conditions when OpenBLAS was built single-threaded by USE_THREAD=0 and there are concurrent calls from multiple threads to OpenBLAS functions. In this case,
+it is vital to also specify USE_LOCKING=1 (introduced with OpenBLAS 0.3.7). 
 
 + <a name="recent_hardware"></a>**What support is there for recent PC hardware ? What about GPU ?** 
 
