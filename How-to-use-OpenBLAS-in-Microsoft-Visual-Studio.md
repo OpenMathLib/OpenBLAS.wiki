@@ -4,9 +4,9 @@ As of OpenBLAS v0.2.15, we support MinGW and Visual Studio (using CMake to gener
 
 A fully-optimized OpenBLAS that can be statically or dynamically linked to your application can currently be built for the 64-bit architecture with the LLVM compiler infrastructure. We're going to use Miniconda3 to grab all of the tools we need, since some of them are in an experimental status. Before you begin, you'll need to have Microsoft Visual Studio 2015 or newer installed.
 
-1. Install Miniconda3 for 64 bits. It should be easily found in your preferred search engine's results.
+1. Install Miniconda3 for 64 bits. It should be easily found on docs.conda.io .
 2. Open the "Anaconda Command Prompt," which should be available in the start menu.
-3. Change to a good directory to build
+3. In that command prompt window, use `cd` to change to the directory where you want to build OpenBLAS
 4. Now install all of the tools we need:
 
 ```
@@ -16,14 +16,15 @@ conda install -y cmake flang clangdev perl libflang
 conda install -y -c isuruf kitware-ninja
 ```
 
-5. Activate the MSVC environment for 64 bits with `vcvarsall x64`. Search on the web for the particular steps for your version of MSVC. On Windows 10 with Visual Studio 2017, this would be
+5. Still in the Anaconda Command Prompt window, activate the MSVC environment for 64 bits with `vcvarsall x64`. On Windows 10 with Visual Studio 2017, this would be done by invoking
 ```
-/c/Program\ Files\ \(x86\)/Microsoft\ Visual\ Studio/2017/Community/VC/Auxiliary/Build/vcvars64.bat
+"c:/Program Files (x86)/Microsoft Visual Studio/2017/Community/VC/Auxiliary/Build/vcvars64.bat"
 ```
+With VS2019, it should be the same - except for the year number obviously. For other/older versions of MSVC,
+the VS documentation or a quick search on the web should turn up the exact wording you need.
+ Confirm that the environment is active by typing `link` - this should return a long list of possible options for the `link` command. If it just returns "command not found" or similar, review and retype the call to vcvars64.bat.
 
- Confirm that the environment is active by typing `link`.
-
-6. Now configure the project with CMake. Starting in the project directory, execute the following. In addition, execute any additional configuration commands to build static or shared libraries or to further customize the build.
+6. Now configure the project with CMake. Starting in the project directory, execute the following:
 
 ```
 set "LIB=%CONDA_INSTALL_LOCN%\Library\lib;%LIB%"
@@ -32,6 +33,10 @@ mkdir build
 cd build
 cmake .. -G "Ninja" -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl -DCMAKE_Fortran_COMPILER=flang -DBUILD_WITHOUT_LAPACK=no -DNOFORTRAN=0 -DDYNAMIC_ARCH=ON -DCMAKE_BUILD_TYPE=Release
 ```
+
+You may want to add further options in the `cmake` command here - for instance, the default only produces a static .lib version of the library. If you would rather have a DLL, add -DBUILD_SHARED_LIBS=ON above. Note that this step
+only creates some command files and directories, the actual build happens next.
+
 
 7. Build the project:
 
@@ -93,19 +98,13 @@ Due to incompatibilities between the calling conventions of MinGW and Visual Stu
 1. Build OpenBLAS in the MSYS shell. Usually, you can just type "make". OpenBLAS will detect the compiler and CPU automatically. 
 1. After the build is complete, OpenBLAS will generate the static library "libopenblas.a" and the shared dll library "libopenblas.dll" in the folder. You can type "make PREFIX=/your/installation/path install" to install the library to a certain location.
 
-**[Notice]** We suggest using official MingWin or MingWin-w64 compilers. A user reported that s/he met `Unhandled exception` by other compiler suite. https://groups.google.com/forum/#!topic/openblas-users/me2S4LkE55w
+**[Notice]** We suggest using official MinGW or MinGW-w64 compilers. A user reported that s/he met `Unhandled exception` by other compiler suite. https://groups.google.com/forum/#!topic/openblas-users/me2S4LkE55w
 
-Note also that the alternative builds of mingw-w64 available through http://www.msys2.org currently appear to contain a defect that leads to a compilation failure accompanied by the error message
+Note also that older versions of the alternative builds of mingw-w64 available through http://www.msys2.org may contain a defect that leads to a compilation failure accompanied by the error message
 ```
 <command-line>:0:4: error: expected identifier or '(' before numeric constant
 ```
-Please see https://github.com/xianyi/OpenBLAS/issues/1503 for a workaround, or install the mingw-w64-gcc from sourceforge rather than the one (from pacman) that msys2 suggests. Reportedly downgrading the gcc packages obtained from pacman/msys2 will also work, to try this download the crt-git, headers-git and tools-git packages named below from http://repo.msys2.org and use pacman -U to install them:
-```
-pacman -U mingw-w64-x86_64-crt-git-6.0.0.5100.739199f8-1-any.pkg.tar.xz
-pacman -U mingw-w64-x86_64-headers-git-6.0.0.5102.2f16a8c7-1-any.pkg.tar.xz
-pacman -U mingw-w64-x86_64-tools-git-6.0.0.5079.3b7a42fd-1-any.pkg.tar.xz
-```
-
+If you encounter this, please upgrade your msys2 setup or see https://github.com/xianyi/OpenBLAS/issues/1503 for a workaround.
 
 ### Generate import library (before 0.2.10 version)
 
