@@ -43,6 +43,17 @@ only creates some command files and directories, the actual build happens next.
 ```
 cmake --build . --config Release
 ```
+This step will create the OpenBLAS library in the "lib" directory, and various build-time tests in the test,ctest and openblas_utest directories. However it will not separate the header files you might need for building your own programs from those used internally. To put all relevant files in a more convenient arrangement, run the next step.
+
+8. Install all relevant files created by the build
+
+```
+cmake --install . --prefix c:\opt -v
+```
+This will copy all files that are needed for building and running your own programs with OpenBLAS to the given location, creating appropriate subdirectories for the individual kinds of files. In the case of "C:\opt" as given above, this would be C:\opt\include\openblas for the header files, C:\opt\bin for the libopenblas.dll and
+C:\opt\lib for the static library. C:\opt\share holds various support files that enable other cmake-based build scripts to find OpenBLAS automatically.
+
+
 
 ### CMake and Visual Studio
 
