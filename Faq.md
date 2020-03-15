@@ -36,6 +36,7 @@
 + **[Building OpenBLAS for MIPS](#mips)**
 + **[Building OpenBLAS on POWER fails with the IBM XL compiler](#ppcxl)**
 + **[Replacing system BLAS in Ubuntu/Debian](#debianlts)**
++ **[I built OpenBLAS for use with some other software, but that software cannot find it](#findblas)**
 
 ### Usage
 + **[Program is Terminated. Because you tried to allocate too many memory regions](#allocmorebuffers)**
@@ -315,6 +316,11 @@ $ sudo update-alternatives --remove libblas.so.3 /opt/OpenBLAS/lib/libopenblas.s
 In recent versions of the distributions, the installation path for the libraries has been changed to include the name of the host architecture, like /usr/lib/x86_64-linux-gnu/blas/libblas.so.3 or libblas.so.3.x86_64-linux-gnu. Use ```$ update-alternatives --display libblas.so.3```
 to find out what layout your system has.
 <hr noshade="noshade">
+
++ <a name="findblas"></a>**I built OpenBLAS for use with some other software, but that software cannot find it**
+
+Openblas installs as a single library named libopenblas.so, while some programs may be searching for a separate libblas.so and liblapack.so so you may need to create appropriate symbolic links (`ln -s libopenblas.so libblas.so;
+ln -s libopenblas.so liblapack.so`) or copies. Also make sure that the installation location (usually /opt/OpenBLAS/lib or /usr/local/lib) is among the library search paths of your system.
 
 ### Usage
 
