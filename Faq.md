@@ -45,6 +45,7 @@
 + **[How can I find out at runtime what options the library was built wih ?](#buildoptions)**
 + **[After making OpenBLAS, I find that the static library is multithreaded, but the dynamic one is not ?](#wronglibrary)**
 + **[I want to use OpenBLAS with CUDA in the HPL 2.3 benchmark code but it keeps looking for Intel MKL](#cudahpl)**
++ **[Multithreaded OpenBLAS runs no faster or is even slower than singlethreaded on my ARMV7 board](#cpusoffline)**
 
 <hr noshade="noshade">
 
@@ -362,3 +363,7 @@ Specifying the "correct" library location with the `-L` flag (like `-L /opt/Open
 + <a name="cudahpl"></a>**I want to use OpenBLAS with CUDA in the HPL 2.3 benchmark code but it keeps looking for Intel MKL**
 
 You need to edit file src/cuda/cuda_dgemm.c in the NVIDIA version of HPL, change the "handle2" and "handle" dlopen calls to use libopenblas.so instead of libmkl_intel_lp64.so, and add an trailing underscore in the dlsym lines for dgemm_mkl and dtrsm_mkl (like  `dgemm_mkl = (void(*)())dlsym(handle, “dgemm_”);`)
+
++ <a name="cpusoffline"></a>**Multithreaded OpenBLAS runs no faster or is even slower than singlethreaded on my ARMV7 board**
+
+The power saving mechanisms of your board may have shut down some cores, making them invisible to OpenBLAS in its startup phase. Try bringing them online before starting your calculation.
