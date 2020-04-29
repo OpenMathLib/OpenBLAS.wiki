@@ -366,4 +366,4 @@ You need to edit file src/cuda/cuda_dgemm.c in the NVIDIA version of HPL, change
 
 + <a name="cpusoffline"></a>**Multithreaded OpenBLAS runs no faster or is even slower than singlethreaded on my ARMV7 board**
 
-The power saving mechanisms of your board may have shut down some cores, making them invisible to OpenBLAS in its startup phase. Try bringing them online before starting your calculation.
+The power saving mechanisms of your board may have shut down some cores, making them invisible to OpenBLAS in its startup phase. Try bringing them online before starting your calculation. If speed varies wildly between runs, it could also be that the SoC combines fast and slow cpus and threads can end up on either. In that case, binding the process to specific cores e.g. by setting OMP_PLACES=cores may help.
