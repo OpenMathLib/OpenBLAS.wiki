@@ -46,6 +46,7 @@
 + **[After making OpenBLAS, I find that the static library is multithreaded, but the dynamic one is not ?](#wronglibrary)**
 + **[I want to use OpenBLAS with CUDA in the HPL 2.3 benchmark code but it keeps looking for Intel MKL](#cudahpl)**
 + **[Multithreaded OpenBLAS runs no faster or is even slower than singlethreaded on my ARMV7 board](#cpusoffline)**
++ **[Speed varies wildly between individual runs on a typical ARMV8 smartphone processor](#biglittle)** 
 
 <hr noshade="noshade">
 
@@ -366,4 +367,9 @@ You need to edit file src/cuda/cuda_dgemm.c in the NVIDIA version of HPL, change
 
 + <a name="cpusoffline"></a>**Multithreaded OpenBLAS runs no faster or is even slower than singlethreaded on my ARMV7 board**
 
-The power saving mechanisms of your board may have shut down some cores, making them invisible to OpenBLAS in its startup phase. Try bringing them online before starting your calculation. If speed varies wildly between runs, it could also be that the SoC combines fast and slow cpus and threads can end up on either. In that case, binding the process to specific cores e.g. by setting OMP_PLACES=cores may help.
+The power saving mechanisms of your board may have shut down some cores, making them invisible to OpenBLAS in its startup phase. Try bringing them online before starting your calculation.
+
++ <a name="biglittle"></a>**Speed varies wildly between individual runs on a typical ARMV8 smartphone processor**
+
+Check the technical specifications, it could be that the SoC combines fast and slow cpus and threads can end up on either. In that case, binding the process to specific cores e.g. by setting `OMP_PLACES=cores` may help. (You may need to experiment with OpenMP options, it has been reported that using `OMP_NUM_THREADS=2 OMP_PLACES=cores` caused
+a huge drop in performance on a 4+4 core chip while `OMP_NUM_THREADS=2 OMP_PLACES=cores(2)` worked as intended - as did OMP_PLACES=cores with 4 threads)
