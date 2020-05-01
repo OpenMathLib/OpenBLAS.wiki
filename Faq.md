@@ -37,6 +37,7 @@
 + **[Building OpenBLAS on POWER fails with the IBM XL compiler](#ppcxl)**
 + **[Replacing system BLAS in Ubuntu/Debian](#debianlts)**
 + **[I built OpenBLAS for use with some other software, but that software cannot find it](#findblas)**
++ **[I included cblas.h in my program, but the compiler complains about a missing common.h or functions from it](#installincludes)**
 
 ### Usage
 + **[Program is Terminated. Because you tried to allocate too many memory regions](#allocmorebuffers)**
@@ -323,6 +324,12 @@ to find out what layout your system has.
 
 Openblas installs as a single library named libopenblas.so, while some programs may be searching for a separate libblas.so and liblapack.so so you may need to create appropriate symbolic links (`ln -s libopenblas.so libblas.so;
 ln -s libopenblas.so liblapack.so`) or copies. Also make sure that the installation location (usually /opt/OpenBLAS/lib or /usr/local/lib) is among the library search paths of your system.
+
++ <a name="installincludes"></a>**I included cblas.h in my program, but the compiler complains about a missing common.h or functions from it**
+
+You probably tried to include a cblas.h that you simply copied from the OpenBLAS source, instead you need to run
+`make install` after building OpenBLAS and then use the modified cblas.h that this step builds in the installation
+path (usually either /usr/local/include, /opt/OpenBLAS/include or whatever you specified as PREFIX= on the `make install`) 
 
 ### Usage
 
