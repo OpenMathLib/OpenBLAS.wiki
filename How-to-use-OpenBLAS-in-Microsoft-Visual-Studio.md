@@ -28,7 +28,7 @@ the VS documentation or a quick search on the web should turn up the exact wordi
 
 ```
 set "LIB=%CONDA_INSTALL_LOCN%\Library\lib;%LIB%"
-set "CPATH=%CONDA_INSTALL_LOCN%\Library\include;%CPATH%
+set "CPATH=%CONDA_INSTALL_LOCN%\Library\include;%CPATH%"
 mkdir build
 cd build
 cmake .. -G "Ninja" -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl -DCMAKE_Fortran_COMPILER=flang -DBUILD_WITHOUT_LAPACK=no -DNOFORTRAN=0 -DDYNAMIC_ARCH=ON -DCMAKE_BUILD_TYPE=Release
