@@ -27,8 +27,8 @@ the VS documentation or a quick search on the web should turn up the exact wordi
 6. Now configure the project with CMake. Starting in the project directory, execute the following:
 
 ```
-set "LIB=%CONDA_INSTALL_LOCN%\Library\lib;%LIB%"
-set "CPATH=%CONDA_INSTALL_LOCN%\Library\include;%CPATH%"
+set "LIB=%CONDA_PREFIX%\Library\lib;%LIB%"
+set "CPATH=%CONDA_PREFIX%\Library\include;%CPATH%"
 mkdir build
 cd build
 cmake .. -G "Ninja" -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl -DCMAKE_Fortran_COMPILER=flang -DBUILD_WITHOUT_LAPACK=no -DNOFORTRAN=0 -DDYNAMIC_ARCH=ON -DCMAKE_BUILD_TYPE=Release
