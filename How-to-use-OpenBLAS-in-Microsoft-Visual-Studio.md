@@ -23,6 +23,7 @@ conda install -y -c isuruf kitware-ninja
 With VS2019, it should be the same - except for the year number obviously. For other/older versions of MSVC,
 the VS documentation or a quick search on the web should turn up the exact wording you need.
  Confirm that the environment is active by typing `link` - this should return a long list of possible options for the `link` command. If it just returns "command not found" or similar, review and retype the call to vcvars64.bat.
+**NOTE:** if you are working from a Visual Studio Command prompt window instead (so that you do not have to do the vcvars call), you need to invoke `conda activate` so that CONDA_PREFIX etc. get set up correctly before proceding to step 6. Failing to do so will lead to link errors like libflangmain.lib not getting found later in the build.
 
 6. Now configure the project with CMake. Starting in the project directory, execute the following:
 
