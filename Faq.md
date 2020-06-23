@@ -38,6 +38,7 @@
 + **[Replacing system BLAS in Ubuntu/Debian](#debianlts)**
 + **[I built OpenBLAS for use with some other software, but that software cannot find it](#findblas)**
 + **[I included cblas.h in my program, but the compiler complains about a missing common.h or functions from it](#installincludes)**
++ **[Compiling OpenBLAS with gcc's -fbounds-check actually triggers aborts in programs](#boundscheck)**
 
 ### Usage
 + **[Program is Terminated. Because you tried to allocate too many memory regions](#allocmorebuffers)**
@@ -318,7 +319,6 @@ $ sudo update-alternatives --remove libblas.so.3 /opt/OpenBLAS/lib/libopenblas.s
 ```
 In recent versions of the distributions, the installation path for the libraries has been changed to include the name of the host architecture, like /usr/lib/x86_64-linux-gnu/blas/libblas.so.3 or libblas.so.3.x86_64-linux-gnu. Use ```$ update-alternatives --display libblas.so.3```
 to find out what layout your system has.
-<hr noshade="noshade">
 
 + <a name="findblas"></a>**I built OpenBLAS for use with some other software, but that software cannot find it**
 
@@ -330,6 +330,13 @@ ln -s libopenblas.so liblapack.so`) or copies. Also make sure that the installat
 You probably tried to include a cblas.h that you simply copied from the OpenBLAS source, instead you need to run
 `make install` after building OpenBLAS and then use the modified cblas.h that this step builds in the installation
 path (usually either /usr/local/include, /opt/OpenBLAS/include or whatever you specified as PREFIX= on the `make install`) 
+
++ <a name="boundscheck"></a>**Compiling OpenBLAS with gcc's -fbounds-check actually triggers aborts in programs**
+
+This is due to different interpretations of the (informal) standard for passing characters as arguments between C and FORTRAN functions. As the method for storing text differs in the two languages, when C calls Fortran the text length is passed as an "invisible" additional parameter.
+Historically, this has not been required when the text is just a single character, so older code like the Reference-LAPACK bundled with OpenBLAS
+does not do it. Recently gcc's checking has changed to require it, but there is no consensus yet if and how the existing LAPACK (and many other codebases) should adapt. (And for actual compilation, gcc has mostly backtracked and provided compatibility options - hence the default build settings in the OpenBLAS Makefiles add -fno-optimize-sibling-calls to the gfortran options to prevent miscompilation with "affected" versions. See ticket 2154 in the issue tracker for more details and links) 
+<hr noshade="noshade">
 
 ### Usage
 
