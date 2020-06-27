@@ -49,6 +49,7 @@
 + **[I want to use OpenBLAS with CUDA in the HPL 2.3 benchmark code but it keeps looking for Intel MKL](#cudahpl)**
 + **[Multithreaded OpenBLAS runs no faster or is even slower than singlethreaded on my ARMV7 board](#cpusoffline)**
 + **[Speed varies wildly between individual runs on a typical ARMV8 smartphone processor](#biglittle)** 
++ **[I cannot get OpenBLAS to use more than a small subset of available cores on a big system](#numthreads)** 
 
 <hr noshade="noshade">
 
@@ -387,3 +388,8 @@ The power saving mechanisms of your board may have shut down some cores, making 
 
 Check the technical specifications, it could be that the SoC combines fast and slow cpus and threads can end up on either. In that case, binding the process to specific cores e.g. by setting `OMP_PLACES=cores` may help. (You may need to experiment with OpenMP options, it has been reported that using `OMP_NUM_THREADS=2 OMP_PLACES=cores` caused
 a huge drop in performance on a 4+4 core chip while `OMP_NUM_THREADS=2 OMP_PLACES=cores(2)` worked as intended - as did OMP_PLACES=cores with 4 threads)
+
++ <a name="numthreads"></a>**I cannot get OpenBLAS to use more than a small subset of available cores on a big system**
+
+Multithreading support in OpenBLAS requires the use of internal buffers for sharing partial results, the number and size of which is defined at compile time. Unless you specify NUM_THREADS in your make or cmake command, the build scripts try to autodetect the number of cores available in your build host to size the library to match. This unfortunately means that if you move the resulting binary from a small "front-end node" to a larger "compute node" later, it will still be limited to the hardware capabilities of the original system. The solution is to set NUM_THREADS to a number big enough to encompass the biggest systems you expect to run the binary on - at runtime, it will scale down the maximum number of threads
+it uses to match the number of cores physically available.
