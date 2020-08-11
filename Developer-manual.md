@@ -5,7 +5,7 @@ OpenBLAS/
 ├── benchmark                  Benchmark codes for BLAS
 ├── cmake                      CMakefiles
 ├── ctest                      Test codes for CBLAS interfaces
-├── driver                     Implement in C
+├── driver                     Implemented in C
 │   ├── level2
 │   ├── level3
 │   ├── mapper
@@ -18,14 +18,16 @@ OpenBLAS/
 │   ├── alpha
 │   ├── arm
 │   ├── arm64
-│   ├── generic                General kernel codes by C.
+│   ├── generic                General kernel codes written in plain C.
 │   ├── ia64
+│   ├── mips
 │   ├── mips64
 │   ├── power
 │   ├── sparc
 │   ├── x86
-│   └── x86_64
-├── lapack                      Optimized LAPACK codes
+│   ├── x86_64
+│   └── zarch   
+├── lapack                      Optimized LAPACK codes (replacing those in regular LAPACK)
 │   ├── getf2
 │   ├── getrf
 │   ├── getrs
@@ -35,9 +37,11 @@ OpenBLAS/
 │   ├── potf2
 │   ├── potrf
 │   ├── trti2
-│   └── trtri
-├── lapack-netlib               LAPACK codes from netlib
-├── reference                   BLAS Fortran reference implementation
+│   ├── trtri
+│   └── trtrs
+├── lapack-netlib               LAPACK codes from netlib reference implementation
+├── reference                   BLAS Fortran reference implementation (unused)
+├── relapack                    Elmar Peise's recursive LAPACK (implemented on top of regular LAPACK)
 ├── test                        Test codes for BLAS
 └── utest                       Regression test
 
@@ -81,7 +85,8 @@ Then,
 
 Note that not all of the cpu-specific parameters in param.h are actively used in algorithms. DNUMOPT only appears as a scale factor in profiling output of the level3 syrk interface code, while its counterpart SNUMOPT (aliased as NUMOPT in common.h) is not used anywhere at all. 
 SYMV_P is only used in the generic kernels for the symv and chemv/zhemv functions - at least some of those are usually overridden by cpu-specific implementations, so if you start by cloning the existing implementation for a related cpu you need to check its KERNEL file to see if tuning SYMV_P would have any effect at all. 
-GEMV_UNROLL is only used by some older x86_64 kernels, so not all sections in param.h define it. 
+GEMV_UNROLL is only used by some older x86_64 kernels, so not all sections in param.h define it.
+Similarly, not all of the cpu parameters like L2 or L3 cache sizes are necessarily used in current kernels for a given model - by all indications the cpu identification code was imported from some other project originally.
 
 ## Run OpenBLAS Test
 
