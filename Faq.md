@@ -39,6 +39,7 @@
 + **[I built OpenBLAS for use with some other software, but that software cannot find it](#findblas)**
 + **[I included cblas.h in my program, but the compiler complains about a missing common.h or functions from it](#installincludes)**
 + **[Compiling OpenBLAS with gcc's -fbounds-check actually triggers aborts in programs](#boundscheck)**
++ **[Build fails with lots of errors about undefined ?GEMM_UNROLL_M](#newcpu)**
 
 ### Usage
 + **[Program is Terminated. Because you tried to allocate too many memory regions](#allocmorebuffers)**
@@ -339,6 +340,10 @@ Historically, this has not been required when the text is just a single characte
 does not do it. Recently gcc's checking has changed to require it, but there is no consensus yet if and how the existing LAPACK (and many other codebases) should adapt. (And for actual compilation, gcc has mostly backtracked and provided compatibility options - hence the default build settings in the OpenBLAS Makefiles add -fno-optimize-sibling-calls to the gfortran options to prevent miscompilation with "affected" versions. See ticket 2154 in the issue tracker for more details and links) 
 <hr noshade="noshade">
 
++ <a name="newcpu"></a>**Build fails with lots of errors about undefined ?GEMM_UNROLL_M**
+
+Your cpu is apparently too new to be recognized by the build scripts, so they failed to assign appropriate parameters for the block algorithm.
+Do a `make clean` and try again with TARGET set to one of the cpu models listed in `TargetList.txt` - for x86_64 this will usually be HASWELL. 
 ### Usage
 
 + <a name="allocmorebuffers"></a>**Program is Terminated. Because you tried to allocate too many memory regions**
