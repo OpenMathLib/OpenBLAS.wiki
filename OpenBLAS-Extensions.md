@@ -7,6 +7,9 @@
 | ?omatcopy     | s,d,c,z       | out-of-place transpositon/copying    |
 | ?geadd        | s,d,c,z       | matrix add   |
 
+* LAPACK-like extensions
+  * SHGEMM half-precision GEMM taking bfloat16 arguments
+   NOTE the SH... naming scheme has been agreed on with Jack Dongarra of netlib
 
 * Utility functions
   * openblas_get_num_threads
