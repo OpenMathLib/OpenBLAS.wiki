@@ -9,7 +9,8 @@
 
 * LAPACK-like extensions
   * SHGEMM half-precision GEMM taking bfloat16 arguments
-   NOTE the SH... naming scheme has been agreed on with Jack Dongarra of netlib
+
+   _NOTE the SH... naming scheme has been agreed on with Jack Dongarra of netlib_
 
 * Utility functions
   * openblas_get_num_threads
