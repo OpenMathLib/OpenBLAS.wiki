@@ -12,8 +12,7 @@ A fully-optimized OpenBLAS that can be statically or dynamically linked to your 
 ```
 conda update -n base conda
 conda config --add channels conda-forge
-conda install -y cmake flang clangdev perl libflang
-conda install -y -c isuruf kitware-ninja
+conda install -y cmake flang clangdev perl libflang ninja
 ```
 
 5. Still in the Anaconda Command Prompt window, activate the MSVC environment for 64 bits with `vcvarsall x64`. On Windows 10 with Visual Studio 2017, this would be done by invoking
