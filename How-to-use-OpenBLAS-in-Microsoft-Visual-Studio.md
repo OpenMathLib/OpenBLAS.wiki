@@ -59,7 +59,8 @@ C:\opt\lib for the static library. C:\opt\share holds various support files that
 
 To build OpenBLAS for the 32-bit architecture, you'll need to use the builtin Visual Studio compilers.
 
-**[Notice]** This method may produce binaries which demonstrate significantly lower performance than those built with the other methods. You may consider building for the 32-bit architecture using the GNU (MinGW) ABI.
+**[Notice]** This method may produce binaries which demonstrate significantly lower performance than those built with the other methods. (The Visual Studio compiler does not support the dialect of assembly used in the cpu-specific optimized files, so only the "generic" TARGET which is
+written in pure C will get built. For the same reason it is not possible (and not necessary) to use -DDYNAMIC_ARCH=ON in a Visual Studio build) You may consider building for the 32-bit architecture using the GNU (MinGW) ABI.
 
 #### 1. Install CMake at Windows
 
