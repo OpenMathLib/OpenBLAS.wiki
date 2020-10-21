@@ -3,15 +3,15 @@
 ### Makefile dep graph
 
 ```
-Makefile                                                        --  include makefile 
-|                                                               ~~  call make on subfolder
+Makefile                                                        
+|                                                               
 |-----  Makefile.system 
 |       |
 |       |=====  Makefile.prebuild # This is triggered (not included) by Makefile.system 
 |       |       |                 # and runs before any of the code is built.
 |       |       |
-|       |       -----  (Makefile.conf) [ either this or Makefile_kernel.conf is generated - Makefile.system#L243 ] 
-|       |       |
+|       |       -----  (Makefile.conf) [ either this or Makefile_kernel.conf is generated ] 
+|       |       |                            { Makefile.system#L243 }
 |       |       -----  (Makefile_kernel.conf) [ either this or Makefile.conf is generated ]
 |       |
 |       |-----  Makefile.rule
