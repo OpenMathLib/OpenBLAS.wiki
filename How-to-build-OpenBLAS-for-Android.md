@@ -52,6 +52,44 @@ make TARGET=ARMV8 ONLY_CBLAS=1 AR=ar CC="clang ${CLANG_FLAGS}" HOSTCC=gcc -j4
 ```
 Note: Using TARGET=CORTEXA57 in place of ARMV8 will pick up better optimized routines. Implementations for CORTEXA57 target is compatible with all other armv8 targets.
 
+## Alternative script which was tested on OSX with NDK(21.3.6528147)
+This script will build openblas for 3 architecture (ARMV7,ARMV8,X86) and put them with `sudo make install` to `/opt/OpenBLAS/lib`
+```
+export NDK=YOUR_PATH_TO_SDK/Android/sdk/ndk/21.3.6528147
+export TOOLCHAIN=$NDK/toolchains/llvm/prebuilt/darwin-x86_64
+
+make clean
+make \
+    TARGET=ARMV7 \
+    ONLY_CBLAS=1 \
+    CC="$TOOLCHAIN"/bin/armv7a-linux-androideabi21-clang \
+    AR="$TOOLCHAIN"/bin/arm-linux-androideabi-ar \
+    HOSTCC=gcc \
+    ARM_SOFTFP_ABI=1 \
+    -j4
+sudo make install
+
+make clean
+make \
+    TARGET=CORTEXA57 \
+    ONLY_CBLAS=1 \
+    CC=$TOOLCHAIN/bin/aarch64-linux-android21-clang \
+    AR=$TOOLCHAIN/bin/aarch64-linux-android-ar \
+    HOSTCC=gcc \
+    -j4
+sudo make install
+
+make clean
+make \
+    TARGET=ATOM \
+    ONLY_CBLAS=1 \
+    CC="$TOOLCHAIN"/bin/i686-linux-android21-clang \
+    AR="$TOOLCHAIN"/bin/i686-linux-android-ar \
+    HOSTCC=gcc \
+    ARM_SOFTFP_ABI=1 \
+    -j4
+sudo make install
+```
 
 ***
 anything below this line should be irrelevant nowadays unless you need to perform software archeology
