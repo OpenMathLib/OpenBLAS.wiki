@@ -90,6 +90,7 @@ make \
     -j4
 sudo make install
 ```
+Also you can find full list of target architectures in [TargetsList.txt](https://github.com/xianyi/OpenBLAS/blob/develop/TargetList.txt)
 
 ***
 anything below this line should be irrelevant nowadays unless you need to perform software archeology
