@@ -32,7 +32,7 @@ Makefile
 |
 |~~~~~ ${SUBDIRS}
 |
-|~~~~~ ${BLASDORS}
+|~~~~~ ${BLASDIRS}
 |
 |~~~~~ ${NETLIB_LAPACK_DIR}{,/timing,/testing/{EIG,LIN}}
 |
