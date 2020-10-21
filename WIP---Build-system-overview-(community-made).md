@@ -51,10 +51,12 @@ DYNAMIC_ARCH - For building library for multiple ARCHs (loses specific TARGET op
 
 #### Toolchain related
 ```
-CC -                 C compiler used for compilation (BUILD machine, can be cross)
-FC -                 Fortran compiler used for compilation (BUILD machine, can be cross)
-AR, AS, LD, RANLIB - helpers used for compilation (BUILD machine, can be cross)
-HOSTCC -             compiler of target architecture (¿¿why do we need this??)
+CC -                 C compiler used for compilation (BUILD machine, can be cross-toolchains)
+FC -                 Fortran compiler used for compilation (BUILD machine, can be cross-toolchains)
+AR, AS, LD, RANLIB - toolchain helpers used for compilation (BUILD machine, can be cross-toolchains)
+
+HOSTCC -             compiler of build machine, needed to create proper config files for target architecture
+HOST_CFLAGS -        flags for build machine compiler
 ```
 
 #### Library related
