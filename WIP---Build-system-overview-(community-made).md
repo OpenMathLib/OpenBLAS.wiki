@@ -8,13 +8,13 @@ Makefile                                                        --  include make
 |-----  Makefile.system 
 |       |
 |       |=====  Makefile.prebuild # This is triggered (not included) by Makefile.system 
-|       |                         # and runs before any of the code is built.
+|       |       |                 # and runs before any of the code is built.
+|       |       |
+|       |       -----  (Makefile.conf) [ generated - Makefile.system#L243 ]
+|       |       |
+|       |       -----  (Makefile_kernel.conf) [ generated ]
 |       |
 |       |-----  Makefile.rule
-|       |
-|       |-----  (Makefile.conf) [ generated - Makefile.system#L243 ]
-|       |
-|       |-----  (Makefile_kernel.conf) [ generated ]
 |       |
 |       |-----  Makefile.$(ARCH)
 |
@@ -48,7 +48,7 @@ Most of the variables are detected automatically in [Makefile.prebuild](https://
 ```
 ARCH -         Target architecture (eg. x86_64)
 TARGET -       Target CPU architecture (to get better tuning, eg. haswell)
-TARGET_CORE -  override TARGET (¿¿why do we need this??)
+TARGET_CORE -  TARGET_CORE will override TARGET which is used in DYNAMIC_ARCH=1 (¿¿why do we need this??)
 DYNAMIC_ARCH - For building library for multiple ARCHs (may lose some optimizations)
 ```
 
@@ -71,7 +71,7 @@ BUILD_STATIC    - Create static library
 
 QUAD_PRECISION  - Support for IEEE quad precision [ Experimental, don't use in production ]
 EXPRECISION     - 
-INT
+INTERFACE64     - Build with 64bit integer representations [ incompatible with standard API ]
 
 BUILD_SINGLE    - ??
 BUILD_DOUBLE    - ??
