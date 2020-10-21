@@ -10,9 +10,9 @@ Makefile                                                        --  include make
 |       |=====  Makefile.prebuild # This is triggered (not included) by Makefile.system 
 |       |       |                 # and runs before any of the code is built.
 |       |       |
-|       |       -----  (Makefile.conf) [ generated - Makefile.system#L243 ]
+|       |       -----  (Makefile.conf) [ either this or Makefile_kernel.conf is generated - Makefile.system#L243 ] 
 |       |       |
-|       |       -----  (Makefile_kernel.conf) [ generated ]
+|       |       -----  (Makefile_kernel.conf) [ either this or Makefile.conf is generated ]
 |       |
 |       |-----  Makefile.rule
 |       |
@@ -46,20 +46,20 @@ Most of the variables are detected automatically in [Makefile.prebuild](https://
 
 #### CPU related
 ```
-ARCH -         Target architecture (eg. x86_64)
-TARGET -       Target CPU architecture (to get better tuning, eg. haswell)
-TARGET_CORE -  TARGET_CORE will override TARGET which is used in DYNAMIC_ARCH=1 (¿¿why do we need this??)
+ARCH         - Target architecture (eg. x86_64)
+TARGET       - Target CPU architecture, for use in DYNAMIC_ARCH=1 (to get better tuning, eg. haswell)
+TARGET_CORE  - TARGET_CORE will override TARGET
 DYNAMIC_ARCH - For building library for multiple ARCHs (may lose some optimizations)
 ```
 
 #### Toolchain related
 ```
-CC -                 TARGET C compiler used for compilation (can be cross-toolchains)
-FC -                 TARGET Fortran compiler used for compilation (can be cross-toolchains)
+CC                 - TARGET C compiler used for compilation (can be cross-toolchains)
+FC                 - TARGET Fortran compiler used for compilation (can be cross-toolchains)
 AR, AS, LD, RANLIB - TARGET toolchain helpers used for compilation (can be cross-toolchains)
 
-HOSTCC -             compiler of build machine, needed to create proper config files for target architecture
-HOST_CFLAGS -        flags for build machine compiler
+HOSTCC             - compiler of build machine, needed to create proper config files for target architecture
+HOST_CFLAGS        - flags for build machine compiler
 ```
 
 #### Library related
