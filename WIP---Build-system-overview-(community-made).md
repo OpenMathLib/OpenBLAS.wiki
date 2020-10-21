@@ -41,19 +41,22 @@ Makefile                                                        --  include make
 
 ### Important Variables
 
+Most of the tunable variables are found in [Makefile.rule](https://github.com/xianyi/OpenBLAS/blob/develop/Makefile.rule), along with their detailed descriptions.<br/>
+Most of the variables are detected automatically in [Makefile.prebuild](https://github.com/xianyi/OpenBLAS/blob/develop/Makefile.prebuild), if they are not set in the environment.
+
 #### CPU related
 ```
 ARCH -         Target architecture (eg. x86_64)
 TARGET -       Target CPU architecture (to get better tuning, eg. haswell)
 TARGET_CORE -  override TARGET (¿¿why do we need this??)
-DYNAMIC_ARCH - For building library for multiple ARCHs (loses specific TARGET optimizations)
+DYNAMIC_ARCH - For building library for multiple ARCHs (may lose some optimizations)
 ```
 
 #### Toolchain related
 ```
-CC -                 C compiler used for compilation (BUILD machine, can be cross-toolchains)
-FC -                 Fortran compiler used for compilation (BUILD machine, can be cross-toolchains)
-AR, AS, LD, RANLIB - toolchain helpers used for compilation (BUILD machine, can be cross-toolchains)
+CC -                 TARGET C compiler used for compilation (can be cross-toolchains)
+FC -                 TARGET Fortran compiler used for compilation (can be cross-toolchains)
+AR, AS, LD, RANLIB - TARGET toolchain helpers used for compilation (can be cross-toolchains)
 
 HOSTCC -             compiler of build machine, needed to create proper config files for target architecture
 HOST_CFLAGS -        flags for build machine compiler
@@ -61,11 +64,15 @@ HOST_CFLAGS -        flags for build machine compiler
 
 #### Library related
 ```
+BINARY          - 32/64 bit library
+
 BUILD_SHARED    - Create shared library
 BUILD_STATIC    - Create static library
 
-QUAD_PRECISION  - ??
-EXPRECISION     - ??
+QUAD_PRECISION  - Support for IEEE quad precision [ Experimental, don't use in production ]
+EXPRECISION     - 
+INT
+
 BUILD_SINGLE    - ??
 BUILD_DOUBLE    - ??
 BUILD_COMPLEX   - ??
@@ -73,4 +80,5 @@ BUILD_COMPLEX16 - ??
 USE_THREAD      - Use a threading backend (default to pthread)
 USE_OPENMP      - Use OpenMP threading backend
 ```
+
 
