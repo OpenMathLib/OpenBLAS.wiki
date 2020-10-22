@@ -69,7 +69,7 @@ BINARY          - 32/64 bit library
 BUILD_SHARED    - Create shared library
 BUILD_STATIC    - Create static library
 
-QUAD_PRECISION  - Support for IEEE quad precision [ Experimental, don't use in production ]
+QUAD_PRECISION  - Support for IEEE quad precision [ Experimental and largely unimplemented, don't use in production ]
 EXPRECISION     - 
 INTERFACE64     - Build with 64bit integer representations [ incompatible with standard API ]
 
