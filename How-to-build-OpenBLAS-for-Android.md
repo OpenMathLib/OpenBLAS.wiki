@@ -89,6 +89,18 @@ make \
     ARM_SOFTFP_ABI=1 \
     -j4
 sudo make install
+
+# This will build for x86_64 
+make clean
+make \
+    TARGET=ATOM BINARY=64\
+    ONLY_CBLAS=1 \
+    CC="$TOOLCHAIN"/bin/x86_64-linux-android21-clang \
+    AR="$TOOLCHAIN"/bin/x86_64-linux-android-ar \
+    HOSTCC=gcc \
+    ARM_SOFTFP_ABI=1 \
+    -j4
+sudo make install
 ```
 Also you can find full list of target architectures in [TargetsList.txt](https://github.com/xianyi/OpenBLAS/blob/develop/TargetList.txt)
 
