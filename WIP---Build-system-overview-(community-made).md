@@ -47,7 +47,7 @@ Most of the variables are detected automatically in [Makefile.prebuild](https://
 #### CPU related
 ```
 ARCH         - Target architecture (eg. x86_64)
-TARGET       - Target CPU architecture, for use in DYNAMIC_ARCH=1 (to get better tuning, eg. haswell)
+TARGET       - Target CPU architecture, in case of DYNAMIC_ARCH=1 means library will not be usable on less capable CPUs
 TARGET_CORE  - TARGET_CORE will override TARGET
 DYNAMIC_ARCH - For building library for multiple ARCHs (does not lose any optimizations, but increases library size)
 ```
@@ -55,7 +55,7 @@ DYNAMIC_ARCH - For building library for multiple ARCHs (does not lose any optimi
 #### Toolchain related
 ```
 CC                 - TARGET C compiler used for compilation (can be cross-toolchains)
-FC                 - TARGET Fortran compiler used for compilation (can be cross-toolchains)
+FC                 - TARGET Fortran compiler used for compilation (can be cross-toolchains, set NOFORTRAN=1 if used cross-toolchain has no fortran compiler)
 AR, AS, LD, RANLIB - TARGET toolchain helpers used for compilation (can be cross-toolchains)
 
 HOSTCC             - compiler of build machine, needed to create proper config files for target architecture
@@ -70,7 +70,7 @@ BUILD_SHARED    - Create shared library
 BUILD_STATIC    - Create static library
 
 QUAD_PRECISION  - Support for IEEE quad precision [ Experimental and largely unimplemented, don't use in production ]
-EXPRECISION     - 
+EXPRECISION     - Obsolete option to use float80 of SSE on BSD-like systems
 INTERFACE64     - Build with 64bit integer representations [ incompatible with standard API ]
 
 BUILD_SINGLE    - ??
