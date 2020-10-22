@@ -49,7 +49,7 @@ Most of the variables are detected automatically in [Makefile.prebuild](https://
 ARCH         - Target architecture (eg. x86_64)
 TARGET       - Target CPU architecture, for use in DYNAMIC_ARCH=1 (to get better tuning, eg. haswell)
 TARGET_CORE  - TARGET_CORE will override TARGET
-DYNAMIC_ARCH - For building library for multiple ARCHs (may lose some optimizations)
+DYNAMIC_ARCH - For building library for multiple ARCHs (does not lose any optimizations, but increases library size)
 ```
 
 #### Toolchain related
