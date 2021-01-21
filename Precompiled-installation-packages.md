@@ -72,6 +72,12 @@ https://www.macports.org/ports.php?by=name&substr=openblas
 
 `brew install openblas`
 
+or using the conda package manager from
+https://github.com/conda-forge/miniforge#download
+(which also has packages for the new M1 cpu)
+
+ `conda install openblas`
+
 ## Windows
 http://sourceforge.net/projects/openblas/files
 
