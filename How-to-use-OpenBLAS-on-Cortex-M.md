@@ -24,15 +24,14 @@ set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
 In your embedded application, the following functions need to be provided for OpenBLAS to work correctly:
 
 ```C
-void free() {}
-void malloc() {}
-void puts() {}
-void printf() {}
-void getenv() {}
-void atoi() {}
+void free(void* ptr)
+void* malloc(size_t size)
 ```
 
 Note: if you are developing for an embedded platform, it is your responsibility to make sure that the device
-has sufficient memory for malloc calls.
+has sufficient memory for malloc calls. [Libmemory][1] provides one implementation of malloc for embedded
+platforms.
 
+
+[1]: https://github.com/embeddedartistry/libmemory
 
