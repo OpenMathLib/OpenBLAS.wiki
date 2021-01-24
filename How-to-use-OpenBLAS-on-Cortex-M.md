@@ -24,8 +24,8 @@ set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
 In your embedded application, the following functions need to be provided for OpenBLAS to work correctly:
 
 ```C
-void free(void* ptr)
-void* malloc(size_t size)
+void free(void* ptr);
+void* malloc(size_t size);
 ```
 
 Note: if you are developing for an embedded platform, it is your responsibility to make sure that the device
