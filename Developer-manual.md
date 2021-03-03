@@ -15,14 +15,16 @@ OpenBLAS/
 │   ├── lapack
 │   └── netlib
 ├── kernel                     Optimized assembly kernels for CPU architectures
-│   ├── alpha
-│   ├── arm
-│   ├── arm64
-│   ├── generic                General kernel codes written in plain C.
-│   ├── ia64
+│   ├── alpha                  Original GotoBLAS kernels for DEC Alpha
+│   ├── arm                    ARMV5,V6,V7 kernels (including generic C codes used by other architectures)
+│   ├── arm64                  ARMV8
+│   ├── generic                General kernel codes written in plain C, parts used by many architectures.
+│   ├── ia64                   Original GotoBLAS kernels for Intel Itanium
 │   ├── mips
 │   ├── mips64
 │   ├── power
+|   ├── riscv64
+|   ├── simd                   Common code for Universal Intrinsics, used by some x86_64 and arm64 kernels
 │   ├── sparc
 │   ├── x86
 │   ├── x86_64
@@ -98,6 +100,15 @@ We use netlib blas test, cblas test, and LAPACK test. Meanwhile, we use [BLAS-Te
 * Clone [BLAS-Tester](https://github.com/xianyi/BLAS-Tester), which can compare the OpenBLAS result with netlib reference BLAS.
 
 The project makes use of several Continuous Integration (CI) services conveniently interfaced with github to automatically check compilability on a number of platforms. We also set up a buildbot at http://build.openblas.net
+Lastly, the testsuites included with "numerically heavy" projects like Julia, NumPy, Octave or QuantumEspresso can be used for regression testing.
+
+## Benchmarking
+
+Several simple C benchmarks for performance testing individual BLAS functions are available in the `benchmark` folder, and its `scripts` subdirectory contains corresponding versions for Python, Octave and R.
+Other options include
+
+* https://github.com/RoyiAvital/MatlabJuliaMatrixOperationsBenchmark (various matrix operations in Julia and Matlab)
+* https://github.com/mmperf/mmperf/ (single-core matrix multiplication)
 
 ## Adding autodetection support for a new revision or variant of a supported cpu 
 
