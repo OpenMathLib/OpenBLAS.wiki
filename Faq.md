@@ -40,7 +40,7 @@
 + **[I included cblas.h in my program, but the compiler complains about a missing common.h or functions from it](#installincludes)**
 + **[Compiling OpenBLAS with gcc's -fbounds-check actually triggers aborts in programs](#boundscheck)**
 + **[Build fails with lots of errors about undefined ?GEMM_UNROLL_M](#newcpu)**
-
++ **[CMAKE/OSX: Build fails with 'argument list too long'](#cmakeosx)**
 ### Usage
 + **[Program is Terminated. Because you tried to allocate too many memory regions](#allocmorebuffers)**
 + **[How to choose TARGET manually at runtime when compiled with DYNAMIC_ARCH](#choose_target_dynamic)**
@@ -343,7 +343,12 @@ does not do it. Recently gcc's checking has changed to require it, but there is 
 + <a name="newcpu"></a>**Build fails with lots of errors about undefined ?GEMM_UNROLL_M**
 
 Your cpu is apparently too new to be recognized by the build scripts, so they failed to assign appropriate parameters for the block algorithm.
-Do a `make clean` and try again with TARGET set to one of the cpu models listed in `TargetList.txt` - for x86_64 this will usually be HASWELL. 
+Do a `make clean` and try again with TARGET set to one of the cpu models listed in `TargetList.txt` - for x86_64 this will usually be HASWELL.
+
++ <a name="cmakeosx"></a>**CMAKE/OSX: Build fails with 'argument list too long'**
+
+This is a limitation in the maximum length of a command on OSX, coupled with how CMAKE works. You should be able to work around this
+by adding the option `-DCMAKE_Fortran_USE_RESPONSE_FILE_FOR_OBJECTS=1` to your CMAKE arguments.
 ### Usage
 
 + <a name="allocmorebuffers"></a>**Program is Terminated. Because you tried to allocate too many memory regions**
