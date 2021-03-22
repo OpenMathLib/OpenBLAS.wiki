@@ -1,6 +1,4 @@
-Please read the document on MingW. http://www.mingw.org/wiki/CreateImportLibraries
-
-Usually, you don't need the import library in MingW.
+Microsoft Windows has this thing called "import libraries" (`*.lib`). You don't need it in MinGW because the `ld` linker from GNU Binutils is smart, but MSVC still needs it for linking.
 
 `cd OPENBLAS_TOP_DIR/exports`
 
