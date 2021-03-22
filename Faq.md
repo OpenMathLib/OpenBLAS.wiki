@@ -78,7 +78,7 @@ https://petewarden.com/2015/04/20/why-gemm-is-at-the-heart-of-deep-learning/)
 
 OpenBLAS is an open source BLAS library forked from the GotoBLAS2-1.13 BSD version. Since Mr. Kazushige Goto left TACC, GotoBLAS is no longer being maintained. Thus, we created this project to continue developing OpenBLAS/GotoBLAS.
 
-#### <a name="gotoblas"></a>What's the difference between OpenBLAS and GotoBLAS?** 
+#### <a name="gotoblas"></a>What's the difference between OpenBLAS and GotoBLAS?
 
 In OpenBLAS 0.2.0, we optimized level 3 BLAS on the Intel Sandy Bridge 64-bit OS. We obtained a performance comparable with that Intel MKL.  
 
@@ -97,17 +97,17 @@ While this article is paywalled and too old for preprints to be available on arx
 publications like https://arxiv.org/pdf/1609.00076 contain at least a brief description of the algorithm.
 In practice, the values are derived by experimentation to yield the block sizes that give the highest performance. A general rule of thumb for selecting a starting point seems to be that PxQ is about half the size of L2 cache.
 
-#### <a name="reportbug"></a>How can I report a bug?** 
+#### <a name="reportbug"></a>How can I report a bug?
 
 Please file an issue at this [issue page](https://github.com/xianyi/OpenBLAS/issues) or send mail to the [OpenBLAS mailing list](https://groups.google.com/forum/#!forum/openblas-users).
 
 Please provide the following information: CPU, OS, compiler, and OpenBLAS compiling flags (Makefile.rule). In addition, please describe how to reproduce this bug.
 
-#### <a name="publication"></a>How to reference OpenBLAS.** 
+#### <a name="publication"></a>How to reference OpenBLAS.
 
 You can reference our papers in [this page](Publications). Alternatively, you can cite the OpenBLAS homepage  http://www.openblas.net.
 
-#### <a name="multi-threaded"></a>How can I use OpenBLAS in multi-threaded applications?** 
+#### <a name="multi-threaded"></a>How can I use OpenBLAS in multi-threaded applications?
 
 If your application is already multi-threaded, it will conflict with OpenBLAS multi-threading. Thus, you must set OpenBLAS to use single thread as following.
 
@@ -122,7 +122,7 @@ If the application is parallelized by OpenMP, please build OpenBLAS with USE_OPE
 With the increased availability of fast multicore hardware it has unfortunately become clear that the thread management provided by OpenMP is not sufficient to prevent race conditions when OpenBLAS was built single-threaded by USE_THREAD=0 and there are concurrent calls from multiple threads to OpenBLAS functions. In this case,
 it is vital to also specify USE_LOCKING=1 (introduced with OpenBLAS 0.3.7). 
 
-#### <a name="recent_hardware"></a>What support is there for recent PC hardware ? What about GPU ?** 
+#### <a name="recent_hardware"></a>What support is there for recent PC hardware ? What about GPU ?
 
  * As OpenBLAS is a volunteer project, it can take some time for the combination of a capable developer,
 free time, and particular hardware to come along, even for relatively common processors. Starting from 0.3.1, support
@@ -130,7 +130,7 @@ is being added for AVX 512 (TARGET=SKYLAKEX), requiring a compiler that is capab
 While AMD Zen processors should be autodetected by the build system, as of 0.3.2 they are still handled exactly 
 like Intel Haswell. There once was an effort to build an OpenCL implementation that one can still find at https://github.com/xianyi/clOpenBLAS , but work on this stopped in 2015.
 
-#### <a name="sandybridge_perf"></a>How about the level 3 BLAS performance on Intel Sandy Bridge?** 
+#### <a name="sandybridge_perf"></a>How about the level 3 BLAS performance on Intel Sandy Bridge?
 
 We obtained a performance comparable with Intel MKL that actually outperformed Intel MKL in some cases.
 Here is the result of the DGEMM subroutine's performance on Intel Core i5-2500K Windows 7 SP1 64-bit:
@@ -140,7 +140,7 @@ Here is the result of the DGEMM subroutine's performance on Intel Core i5-2500K 
 
 ### OS and Compiler
 
-#### <a name="MSVC"></a>How can I call an OpenBLAS function in Microsoft Visual Studio?** 
+#### <a name="MSVC"></a>How can I call an OpenBLAS function in Microsoft Visual Studio?
 
 Please read [this page](How-to-use-OpenBLAS-in-Microsoft-Visual-Studio).
 
