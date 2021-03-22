@@ -1,17 +1,31 @@
-Microsoft Windows has this thing called "import libraries" (`*.lib`). You don't need it in MinGW because the `ld` linker from GNU Binutils is smart, but MSVC still needs it for linking.
+Microsoft Windows has this thing called "import libraries". You don't need it in MinGW because the `ld` linker from GNU Binutils is smart, but you may still want it for whatever reason.
 
-The `.lib` file is generated from a `.def` file. You should be see it in your `exports` directory: `cd OPENBLAS_TOP_DIR/exports`
+## Make the `.def`
 
-Edit `libopenblas.def`. Insert `LIBRARY libopenblas.dll` to the head, as following. (This can probably be automated in `gensymbols`, but who are we to judge?)
+Import libraries are compiled from a list of what symbols to use, `.def`. This should be already in your `exports` directory: `cd OPENBLAS_TOP_DIR/exports`.
+
+## Making a MinGW import library
+
+MinGW import libraries have the suffix `.a`, same as static libraries.
+
+You need to first prepend `libopenblas.def` with a line `LIBRARY libopenblas.dll`:
+
+    cat <(echo "LIBRARY libopenblas.dll") libopenblas.def > libopenblas.def.1
+    mv libopenblas.def.1 libopenblas.def
+
+Now it probably looks like:
 
     LIBRARY libopenblas.dll
-
     EXPORTS
-
 	   caxpy=caxpy_  @1
-
 	   caxpy_=caxpy_  @2
-
            ...
 
 Then, generate the import library: `dlltool -d libopenblas.def -l libopenblas.a`
+
+## Making a MSVC import library
+
+Unlike MinGW, MSVC absolutely requires an import library. Now the C ABI of MSVC and MinGW are actually identical, so linking is actually okay.
+
+The import libraries of MSVC have the suffix `.lib`. They are generated from a `.def` file using MSVC's `lib.exe`: `lib.exe /nologo /def: libopenblas.def.def /out: libopenblas.def`.
+
