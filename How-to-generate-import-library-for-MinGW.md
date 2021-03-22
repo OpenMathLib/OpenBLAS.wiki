@@ -25,7 +25,7 @@ Then, generate the import library: `dlltool -d libopenblas.def -l libopenblas.a`
 
 ## Making a MSVC import library
 
-Unlike MinGW, MSVC absolutely requires an import library. Now the C ABI of MSVC and MinGW are actually identical, so linking is actually okay.
+Unlike MinGW, MSVC absolutely requires an import library. Now the C ABI of MSVC and MinGW are actually identical, so linking is actually okay. (Any incompatibility in the C ABI would be a bug.)
 
 The import libraries of MSVC have the suffix `.lib`. They are generated from a `.def` file using MSVC's `lib.exe`: `lib.exe /nologo /def: libopenblas.def.def /out: libopenblas.def`.
 
