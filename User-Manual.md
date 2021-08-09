@@ -45,7 +45,7 @@ Example:
 
     make install PREFIX=your_installation_directory
 
-The default directory is /opt/OpenBLAS. Note that any flags passed to `make` during build should also be passed to `make install` to circumvent any install errors.
+The default directory is /opt/OpenBLAS. Note that any flags passed to `make` during build should also be passed to `make install` to circumvent any install errors, i.e. some headers not being copied over correctly.
 
 For more information, please read [Installation Guide](Installation-Guide).
 
