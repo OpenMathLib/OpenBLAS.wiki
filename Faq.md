@@ -32,7 +32,7 @@
 + **[How could I disable OpenBLAS threading affinity on runtime?](#no_affinity)**
 + **[How to solve undefined reference errors when statically linking against libopenblas.a](#static_link)**
 + **[Building OpenBLAS for Haswell or Dynamic Arch on RHEL-6, CentOS-6, Rocks-6.1](#binutils)**
-+ **[Building OpenBLAS in QEMU/KVM](#qemu)**
++ **[Building OpenBLAS in QEMU/KVM/XEN](#qemu)**
 + **[Building OpenBLAS for MIPS](#mips)**
 + **[Building OpenBLAS on POWER fails with the IBM XL compiler](#ppcxl)**
 + **[Replacing system BLAS in Ubuntu/Debian](#debianlts)**
@@ -246,9 +246,12 @@ $ scl enable devtoolset-3 -- make DYNAMIC_ARCH=1
 ```
 AVX-512 (SKYLAKEX) support requires binutils, gcc and gcc-fortran from devtoolset-4 or later and kernel 2.6.32-696 aka 6U9 or 3.10.0-327 aka 7U2 or later to run. In absence of abovementioned toolset OpenBLAS will fall back to AVX2 instructions in place of AVX512 sacrificing some performance on SKYLAKE-X platform
 
-#### <a name="qemu"></a>Building OpenBLAS in QEMU/KVM
+#### <a name="qemu"></a>Building OpenBLAS in QEMU/KVM/XEN
 
 By default, QEMU reports the CPU as "QEMU Virtual CPU version 2.2.0", which shares CPUID with existing 32bit CPU even in 64bit virtual machine, and OpenBLAS recognizes it as PENTIUM2. Depending on the exact combination of CPU features the hypervisor choses to expose, this may not correspond to any CPU that exists, and OpenBLAS will error when trying to build. To fix this, pass `-cpu host` or `-cpu passthough` to QEMU, or another CPU model.
+Similarly, the XEN hypervisor may not pass through all features of the host cpu while reporting the cpu type itself correctly, which can
+lead to compiler error messages about an "ABI change" when compiling AVX512 code. Again changing the Xen configuration by running e.g. 
+"xen-cmdline --set-xen cpuid=avx512" should get around this (as would building OpenBLAS for an older cpu lacking that particular feature, e.g. TARGET=HASWELL)
 
 #### <a name="mips"></a>Building OpenBLAS for MIPS
 
