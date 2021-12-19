@@ -13,7 +13,7 @@ Notes
 
 ### Windows
 
-See [this page](https://linkify.me/3n4fWPa).
+See [this page](https://linkify.me/FfiaxqR).
 
 ### Mac OSX
 
