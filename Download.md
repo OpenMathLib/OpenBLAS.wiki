@@ -4,7 +4,7 @@
 <a href="Document"> [Document]</a>
 <a href="faq"> [FAQ]</a>
 <a href="publications"> [Publications]</a>
-<a href="https://linkify.me/QLkBlID"> [Download]</a>
+<a href="download"> [Download]</a>
 <a href="Mailing-List">[Mailing List]</a>
 <a href="Donation">[Donation]</a>
 </center>
@@ -20,4 +20,4 @@ We provide binary packages for the following platform.
 You can download them from [file hosting on sourceforge.net](http://sourceforge.net/projects/openblas/files/).
 
 ## Source
-Download the latest [stable version](https://linkify.me/QLkBlID) from release page. 
+Download the latest [stable version](https://github.com/xianyi/OpenBLAS/releases) from release page. 
