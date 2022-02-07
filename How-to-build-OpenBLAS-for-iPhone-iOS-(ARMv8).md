@@ -14,7 +14,7 @@ Next, create a file with the following content:
 MIN_IOS_VERSION=10.2
 
 TARGET_SDKROOT="$(xcrun --sdk iphoneos --show-sdk-path)"
-CC="$(xcrun --sdk iphoneos --find clang) -isysroot $TARGET_SDKROOT"
+CC="$(xcrun --sdk iphoneos --find clang)"
 CFLAGS="-isysroot $TARGET_SDKROOT -arch arm64 -target arm64-apple-ios -mios-version-min=$MIN_IOS_VERSION"
 
 HOST_SDKROOT="$(xcrun --show-sdk-path)"
