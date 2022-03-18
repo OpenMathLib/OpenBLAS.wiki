@@ -13,7 +13,7 @@ Notes
 
 ### Windows
 
-See [this page](https://github.com/xianyi/OpenBLAS/wiki/How-to-use-OpenBLAS-in-Microsoft-Visual-Studio).
+See [[How-to-use-OpenBLAS-in-Microsoft-Visual-Studio]].
 
 ### Mac OSX
 
