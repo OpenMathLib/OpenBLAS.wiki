@@ -17,7 +17,7 @@ conda config --add channels conda-forge
 conda install -y cmake flang clangdev perl libflang ninja
 ```
 
-5. Still in the Anaconda Command Prompt window, activate the MSVC environment for 64 bits with `vcvarsall x64`. On Windows 10 with Visual Studio 2017, this would be done by invoking
+5. Still in the Anaconda Command Prompt window, activate the MSVC environment for 64 bits with `vcvarsall x64`. On Windows 11 with Visual Studio 2022, this would be done by invoking:
 
 ```shell
 "c:\Program Files\Microsoft Visual Studio\2022\Preview\vc\Auxiliary\Build\vcvars64.bat"
