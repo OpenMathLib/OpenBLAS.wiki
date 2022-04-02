@@ -6,7 +6,7 @@ Note that you need a Fortran compiler if you plan to build and use the LAPACK fu
 
 A fully-optimized OpenBLAS that can be statically or dynamically linked to your application can currently be built for the 64-bit architecture with the LLVM compiler infrastructure. We're going to use Miniconda3 to grab all of the tools we need, since some of them are in an experimental status. Before you begin, you'll need to have Microsoft Visual Studio 2015 or newer installed.
 
-1. Install Miniconda3 for 64 bits. It should be easily found on [https://docs.conda.io/en/latest/miniconda.html](https://docs.conda.io/en/latest/miniconda.html).
+1. Install Miniconda3 for 64 bits using `winget install --id Anaconda.Miniconda3` or easily download from [conda.io](https://docs.conda.io/en/latest/miniconda.html).
 2. Open the "Anaconda Command Prompt," which should be available in the start menu.
 3. In that command prompt window, use `cd` to change to the directory where you want to build OpenBLAS
 4. Now install all of the tools we need:
@@ -18,13 +18,16 @@ conda install -y cmake flang clangdev perl libflang ninja
 ```
 
 5. Still in the Anaconda Command Prompt window, activate the MSVC environment for 64 bits with `vcvarsall x64`. On Windows 10 with Visual Studio 2017, this would be done by invoking
+
+```shell
+"c:\Program Files\Microsoft Visual Studio\2022\Preview\vc\Auxiliary\Build\vcvars64.bat"
 ```
-"c:/Program Files (x86)/Microsoft Visual Studio/2017/Community/VC/Auxiliary/Build/vcvars64.bat"
-```
-With VS2019, it should be the same - except for the year number obviously. For other/older versions of MSVC,
+
+With VS2019, the command should be the same &ndash; except for the year number, obviously. For other/older versions of MSVC,
 the VS documentation or a quick search on the web should turn up the exact wording you need.
- Confirm that the environment is active by typing `link` - this should return a long list of possible options for the `link` command. If it just returns "command not found" or similar, review and retype the call to vcvars64.bat.
-**NOTE:** if you are working from a Visual Studio Command prompt window instead (so that you do not have to do the vcvars call), you need to invoke `conda activate` so that CONDA_PREFIX etc. get set up correctly before proceding to step 6. Failing to do so will lead to link errors like libflangmain.lib not getting found later in the build.
+
+Confirm that the environment is active by typing `link` - this should return a long list of possible options for the `link` command. If it just returns "command not found" or similar, review and retype the call to vcvars64.bat.
+**NOTE:** if you are working from a Visual Studio Command prompt window instead (so that you do not have to do the vcvars call), you need to invoke `conda activate` so that CONDA_PREFIX etc. get set up correctly before proceeding to step 6. Failing to do so will lead to link errors like libflangmain.lib not getting found later in the build.
 
 6. Now configure the project with CMake. Starting in the project directory, execute the following:
 
@@ -45,7 +48,7 @@ only creates some command files and directories, the actual build happens next.
 ```
 cmake --build . --config Release
 ```
-This step will create the OpenBLAS library in the "lib" directory, and various build-time tests in the test,ctest and openblas_utest directories. However it will not separate the header files you might need for building your own programs from those used internally. To put all relevant files in a more convenient arrangement, run the next step.
+This step will create the OpenBLAS library in the "lib" directory, and various build-time tests in the `test`, `ctest` and `openblas_utest` directories. However it will not separate the header files you might need for building your own programs from those used internally. To put all relevant files in a more convenient arrangement, run the next step.
 
 8. Install all relevant files created by the build
 
@@ -69,7 +72,7 @@ written in pure C will get built. For the same reason it is not possible (and no
 #### 2. Use CMake to generate Visual Studio solution files
 
 ```
-# do this from powershell so cmake can find visual studio
+# Do this from Powershell so cmake can find visual studio
 cmake -G "Visual Studio 14 Win64" -DCMAKE_BUILD_TYPE=Release .
 ```
 
