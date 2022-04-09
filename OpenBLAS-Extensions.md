@@ -2,6 +2,7 @@
 
 | Routine       | Data Types    | Description     |
 | ------------- |:------------- | :---------------|
+| ?axpby        | s,d,c,z       | like axpy with a multiplier for y    |       
 | ?gemm3m       | c,z           | gemm3m            |
 | ?imatcopy     | s,d,c,z       | in-place transpositon/copying   |
 | ?omatcopy     | s,d,c,z       | out-of-place transpositon/copying    |
