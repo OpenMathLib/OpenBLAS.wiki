@@ -19,6 +19,17 @@ See [[How-to-use-OpenBLAS-in-Microsoft-Visual-Studio]].
 
 If your CPU is Sandy Bridge, please use Clang version 3.1 and above. The Clang 3.0 will generate the wrong AVX binary code of OpenBLAS.
 
+#### Build on Apple M1
+
+* without Fortran compiler （cannot build LAPACK)
+```
+    $ make CC=cc NOFORTRAN=1
+```
+* with Fortran compiler (you could `brew install gfortran`) https://github.com/xianyi/OpenBLAS/issues/3032
+```
+    $ export MACOSX_DEPLOYMENT_TARGET=11.0
+    $ make CC=cc FC=gfortran
+```
 ### FreeBSD
 
 You will need to install the following tools from the FreeBSD ports tree:
