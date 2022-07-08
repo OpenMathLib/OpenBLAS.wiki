@@ -23,40 +23,42 @@ A fully-optimized OpenBLAS that can be statically or dynamically linked to your 
    "c:\Program Files\Microsoft Visual Studio\2022\Preview\vc\Auxiliary\Build\vcvars64.bat"
    ```
 
-With VS2019, the command should be the same &ndash; except for the year number, obviously. For other/older versions of MSVC,
-the VS documentation or a quick search on the web should turn up the exact wording you need.
+   With VS2019, the command should be the same &ndash; except for the year number, obviously. For other/older versions of MSVC,
+   the VS documentation or a quick search on the web should turn up the exact wording you need.
 
-Confirm that the environment is active by typing `link` &ndash; this should return a long list of possible options for the `link` command. If it just returns "command not found" or similar, review and retype the call to vcvars64.bat.
-**NOTE:** if you are working from a Visual Studio Command prompt window instead (so that you do not have to do the vcvars call), you need to invoke `conda activate` so that CONDA_PREFIX etc. get set up correctly before proceeding to step 6. Failing to do so will lead to link errors like libflangmain.lib not getting found later in the build.
+   Confirm that the environment is active by typing `link` &ndash; this should return a long list of possible options for the `link` command. If it just 
+   returns "command not found" or similar, review and retype the call to vcvars64.bat.
+   **NOTE:** if you are working from a Visual Studio Command prompt window instead (so that you do not have to do the vcvars call), you need to invoke 
+   `conda activate` so that CONDA_PREFIX etc. get set up correctly before proceeding to step 6. Failing to do so will lead to link errors like 
+   libflangmain.lib not getting found later in the build.
 
 6. Now configure the project with CMake. Starting in the project directory, execute the following:
 
-```
-set "LIB=%CONDA_PREFIX%\Library\lib;%LIB%"
-set "CPATH=%CONDA_PREFIX%\Library\include;%CPATH%"
-mkdir build
-cd build
-cmake .. -G "Ninja" -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl -DCMAKE_Fortran_COMPILER=flang -DCMAKE_MT=mt -DBUILD_WITHOUT_LAPACK=no -DNOFORTRAN=0 -DDYNAMIC_ARCH=ON -DCMAKE_BUILD_TYPE=Release
-```
+   ```
+   set "LIB=%CONDA_PREFIX%\Library\lib;%LIB%"
+   set "CPATH=%CONDA_PREFIX%\Library\include;%CPATH%"
+   mkdir build
+   cd build
+   cmake .. -G "Ninja" -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl -DCMAKE_Fortran_COMPILER=flang -DCMAKE_MT=mt -DBUILD_WITHOUT_LAPACK=no -DNOFORTRAN=0 -DDYNAMIC_ARCH=ON -DCMAKE_BUILD_TYPE=Release
+   ```
 
-You may want to add further options in the `cmake` command here &ndash; for instance, the default only produces a static .lib version of the library. If you would rather have a DLL, add -DBUILD_SHARED_LIBS=ON above. Note that this step
-only creates some command files and directories, the actual build happens next.
+   You may want to add further options in the `cmake` command here &ndash; for instance, the default only produces a static .lib version of the library. If you would rather have a DLL, add -DBUILD_SHARED_LIBS=ON above. Note that this step only creates some command files and directories, the actual build happens next.
 
 
 7. Build the project:
 
-```
-cmake --build . --config Release
-```
-This step will create the OpenBLAS library in the "lib" directory, and various build-time tests in the `test`, `ctest` and `openblas_utest` directories. However it will not separate the header files you might need for building your own programs from those used internally. To put all relevant files in a more convenient arrangement, run the next step.
+   ```
+   cmake --build . --config Release
+   ```
+   This step will create the OpenBLAS library in the "lib" directory, and various build-time tests in the `test`, `ctest` and `openblas_utest` directories. However it will not separate the header files you might need for building your own programs from those used internally. To put all relevant files in a more convenient arrangement, run the next step.
 
 8. Install all relevant files created by the build
 
-```
-cmake --install . --prefix c:\opt -v
-```
-This will copy all files that are needed for building and running your own programs with OpenBLAS to the given location, creating appropriate subdirectories for the individual kinds of files. In the case of "C:\opt" as given above, this would be C:\opt\include\openblas for the header files, C:\opt\bin for the libopenblas.dll and
-C:\opt\lib for the static library. C:\opt\share holds various support files that enable other cmake-based build scripts to find OpenBLAS automatically.
+   ```
+   cmake --install . --prefix c:\opt -v
+   ```
+   This will copy all files that are needed for building and running your own programs with OpenBLAS to the given location, creating appropriate subdirectories for the individual kinds of files. In the case of "C:\opt" as given above, this would be C:\opt\include\openblas for the header files, 
+   C:\opt\bin for the libopenblas.dll and C:\opt\lib for the static library. C:\opt\share holds various support files that enable other cmake-based build scripts to find OpenBLAS automatically.
 
 
 
