@@ -11,17 +11,17 @@ A fully-optimized OpenBLAS that can be statically or dynamically linked to your 
 3. In that command prompt window, use `cd` to change to the directory where you want to build OpenBLAS
 4. Now install all of the tools we need:
 
-```
-conda update -n base conda
-conda config --add channels conda-forge
-conda install -y cmake flang clangdev perl libflang ninja
-```
+   ```
+   conda update -n base conda
+   conda config --add channels conda-forge
+   conda install -y cmake flang clangdev perl libflang ninja
+   ```
 
 5. Still in the Anaconda Command Prompt window, activate the MSVC environment for 64 bits with `vcvarsall x64`. On Windows 11 with Visual Studio 2022, this would be done by invoking:
 
-```shell
-"c:\Program Files\Microsoft Visual Studio\2022\Preview\vc\Auxiliary\Build\vcvars64.bat"
-```
+   ```shell
+   "c:\Program Files\Microsoft Visual Studio\2022\Preview\vc\Auxiliary\Build\vcvars64.bat"
+   ```
 
 With VS2019, the command should be the same &ndash; except for the year number, obviously. For other/older versions of MSVC,
 the VS documentation or a quick search on the web should turn up the exact wording you need.
