@@ -66,6 +66,7 @@ In newer visual studio versions, Microsoft has changed [how it handles complex t
 
 ```
 #if defined(_MSC_VER)
+    #define _SILENCE_CXX17_C_HEADER_DEPRECATION_WARNING
     #include <complex.h>
     #define LAPACK_COMPLEX_CUSTOM
     #define lapack_complex_float _Fcomplex
@@ -73,7 +74,7 @@ In newer visual studio versions, Microsoft has changed [how it handles complex t
 #endif
 ```
 
-For reference, see https://github.com/xianyi/OpenBLAS/issues/3661 and https://github.com/Reference-LAPACK/lapack/issues/683.
+For reference, see https://github.com/xianyi/OpenBLAS/issues/3661, https://github.com/Reference-LAPACK/lapack/issues/683, and https://stackoverflow.com/questions/47520244/using-openblas-lapacke-in-visual-studio.
 
 ### CMake and Visual Studio
 
