@@ -66,7 +66,6 @@ In newer visual studio versions, Microsoft has changed [how it handles complex t
 
 ```
 #if defined(_MSC_VER)
-    #define _SILENCE_CXX17_C_HEADER_DEPRECATION_WARNING
     #include <complex.h>
     #define LAPACK_COMPLEX_CUSTOM
     #define lapack_complex_float _Fcomplex
