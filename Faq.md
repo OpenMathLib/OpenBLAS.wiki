@@ -41,6 +41,7 @@
 + **[Compiling OpenBLAS with gcc's -fbounds-check actually triggers aborts in programs](#boundscheck)**
 + **[Build fails with lots of errors about undefined ?GEMM_UNROLL_M](#newcpu)**
 + **[CMAKE/OSX: Build fails with 'argument list too long'](#cmakeosx)**
++ **[Likely problems with AVX2 support in Docker Desktop for OSX](#xhyve)**
 ### Usage
 + **[Program is Terminated. Because you tried to allocate too many memory regions](#allocmorebuffers)**
 + **[How to choose TARGET manually at runtime when compiled with DYNAMIC_ARCH](#choose_target_dynamic)**
@@ -352,6 +353,11 @@ Do a `make clean` and try again with TARGET set to one of the cpu models listed 
 
 This is a limitation in the maximum length of a command on OSX, coupled with how CMAKE works. You should be able to work around this
 by adding the option `-DCMAKE_Fortran_USE_RESPONSE_FILE_FOR_OBJECTS=1` to your CMAKE arguments.
+
+#### <a name="xhyve"></a>Likely problems with AVX2 support in Docker Desktop for OSX
+
+There have been a few reports of wrong calculation results and build-time test failures when building in a container environment managed by the OSX version of Docker Desktop, which uses the xhyve virtualizer underneath. Judging from these reports, AVX2 support in xhyve appears to be subtly broken but a corresponding ticket in the xhyve issue tracker has not drawn any reaction or comment since 2019. Therefore it is strongly recommended to build OpenBLAS with the NO_AVX2=1 option when inside a container under (or for later use with) the Docker Desktop environment on Intel-based Apple hardware.
+
 ### Usage
 
 #### <a name="allocmorebuffers"></a>Program is Terminated. Because you tried to allocate too many memory regions
