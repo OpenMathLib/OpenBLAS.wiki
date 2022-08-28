@@ -1,31 +1,14 @@
 # How to build OpenBLAS for iPhone/iOS
 
-As none of the current developers uses iOS, it is unfortunately still unclear if the following instructions are
-sufficient to build a fully working OpenBLAS for this platform. Apple provides its own implementation of BLAS/LAPACK
-under the name _Accelerate_ so you may want to just use that unless you are specifically interested in OpenBLAS.
+As none of the current developers uses iOS, the following instructions are what was found to work in our Azure CI setup, but as far as we know this builds a fully working OpenBLAS for this platform.
 
-Go to the directory where you unpacked OpenBLAS. (latest develop branch or 0.3.9 or later)
-
-Next, create a file with the following content:
-
+Go to the directory where you unpacked OpenBLAS,and enter the following commands:
 ```
-#!/bin/bash
+     CC=/Applications/Xcode_12.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
 
-MIN_IOS_VERSION=10.2
+CFLAGS= -O2 -Wno-macro-redefined -isysroot /Applications/Xcode_12.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.4.sdk -arch arm64 -miphoneos-version-min=10.0
 
-TARGET_SDKROOT="$(xcrun --sdk iphoneos --show-sdk-path)"
-CC="$(xcrun --sdk iphoneos --find clang)"
-CFLAGS="-isysroot $TARGET_SDKROOT -arch arm64 -target arm64-apple-ios -mios-version-min=$MIN_IOS_VERSION"
-
-HOST_SDKROOT="$(xcrun --show-sdk-path)"
-HOSTCC="$(xcrun --find clang) -isysroot $HOST_SDKROOT"
-
-make TARGET=ARMV8 BINARY=64 HOSTCC="$HOSTCC" CC="$CC" CFLAGS="$CFLAGS" NOFORTRAN=1 libs
+make TARGET=ARMV8 DYNAMIC_ARCH=1 NUM_THREADS=32 HOSTCC=clang NOFORTRAN=1
 ```
 Adjust MIN_IOS_VERSION as necessary for your installation, e.g. change the version number
 to the minimum iOS version you want to target and execute this file to build the library.
-
-Note that ARMV8 is a generic implementation that should work on most arm64 hardware, for best performance try
-compiling with TARGET=CORTEXA57 or equivalent cpu-specific entry from TargetList.txt as appropriate for your hardware.
-Unfortunately it is unclear at the moment whether the Xcode assembler will accept the dialect used in the assembly files. According to issue #1531, you will probably have to edit the file kernel/arm64/KERNEL.ARMV8 and replace the
-line `SGEMMKERNEL= sgemm_kernel_4x4.S` with `SGEMMKERNEL=../generic/gemmkernel_2x2.c` to work around one such incompatibility.(This is done automatically starting from version 0.3.4)
