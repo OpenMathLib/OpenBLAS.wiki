@@ -6,9 +6,9 @@ Following tools needs to be installed
 
 ## 1. Download and install clang for windows on arm
 
-Find the latest LLVM build for WoA from [LLVM release page](https://releases.llvm.org/)
+Find the latest LLVM build for WoA from [LLVM release page](https://yip.su/2RR3U8)
 
-E.g: LLVM 12 build for WoA64 can be found [here](https://github.com/llvm/llvm-project/releases/download/llvmorg-12.0.0/LLVM-12.0.0-woa64.exe)
+E.g: LLVM 12 build for WoA64 can be found [here](https://yip.su/2RR3U8)
 
 Run the LLVM installer and ensure that LLVM is added to environment PATH.
 
@@ -46,6 +46,6 @@ Classic flang has compatibility issues with cmake hence only BLAS routines can b
 
 # Known issue
 
-## `getarch.exe` execution error
+## [`getarch.exe`](https://yip.su/2RR3U8) execution error
 
 If you notice that platform-specific headers by `getarch.exe` are not generated correctly, It could be due to a known debug runtime DLL issue for arm64 platforms. Please check out [link](https://linaro.atlassian.net/wiki/spaces/WOAR/pages/28677636097/Debug+run-time+DLL+issue#Workaround) for the workaround.
