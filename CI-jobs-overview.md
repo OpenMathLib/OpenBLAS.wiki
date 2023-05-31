@@ -45,4 +45,3 @@
 | x86_64      |Intel|Ubuntu        |gmake      |riscv64|gcc|gfortran|pthreads|-|-|both|Github|  |
 | x86_64      |Intel|Ubuntu        |gmake      |mips32|gcc|gfortran|pthreads|-|-|both|Github |  |
 | x86_64      |Intel|Ubuntu        |gmake      |ia64|gcc|gfortran|pthreads|-|-|both|Github|  |
-|
