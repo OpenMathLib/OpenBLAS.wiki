@@ -41,3 +41,8 @@
 | x86_64      |Intel |Windows2022 | CMAKE/Ninja| - | LLVM 16 | - |  |  + | - | static | Github |  |
 | x86_64      |Intel | Windows2022 |CMAKE/Ninja| - | LLVM 16 | - |  | + | + | static | Github |  | 
 | x86_64      |Intel | Windows2022 |CMAKE/Ninja| - | gcc 13| - |  | + | - | static | Github |   |
+| x86_64      |Intel| Ubuntu        |gmake      |mips64|gcc|gfortran|pthreads|+|-|both|Github|   |
+| x86_64      |Intel|Ubuntu        |gmake      |riscv64|gcc|gfortran|pthreads|-|-|both|Github|  |
+| x86_64      |Intel|Ubuntu        |gmake      |mips32|gcc|gfortran|pthreads|-|-|both|Github |  |
+| x86_64      |Intel|Ubuntu        |gmake      |ia64|gcc|gfortran|pthreads|-|-|both|Github|  |
+|
