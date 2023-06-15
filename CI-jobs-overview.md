@@ -24,6 +24,7 @@
 | arm64       |Apple M1   |OSX    |CMAKE/XCode|x86_64| LLVM| - | - | + | - | static | Cirrus |   |
 | arm64       |Neoverse N1|Linux  |gmake      | -    |gcc10.2| -| -| - | - | both   | Cirrus |   |
 | arm64       |Neoverse N1|Linux  |gmake      |-     |gcc10.2| -| +| - | - | both   |Cirrus | 8 |
+| x86_64      | Ryzen|   FreeBSD  |gmake      | - | gcc12.2|gfortran| pthreads| - | - | both | Cirrus | |
 | x86_64       |GENERIC    |QEMU   |gmake| mips64 | gcc | gfortran | pthreads | - | - | static | Github |  |
 | x86_64      |SICORTEX   |QEMU   |gmake| mips64 | gcc | gfortran | pthreads | - | - | static | Github |  |
 | x86_64      |I6400      |QEMU   |gmake| mips64 | gcc | gfortran | pthreads | - | - | static | Github |  |
