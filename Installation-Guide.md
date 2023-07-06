@@ -26,6 +26,11 @@ or "win64" reflecting the local paths on the system they were built on). Some pr
 name to be lapack.dll, blas.dll, or (in the case of the statistics package "R") even Rblas.dll to act as a
 direct replacement for whatever other implementation of BLAS and LAPACK they use by default. Just copy the
 openblas.dll to the desired name(s).
+Note that the provided binaries are built with INTERFACE64=0, meaning they use standard 32bit integers for
+array indexing and the like (as is the default for most if not all BLAS and LAPACK implementations). If the
+documentation of whatever program you are using with OpenBLAS mentions 64bit integers (INTERFACE64=1) for
+addressing huge matrix sizes, you will need to build OpenBLAS from source (or open an issue ticket to make
+the demand for such a precompiled build known).
 
 ### Mac OSX
 
