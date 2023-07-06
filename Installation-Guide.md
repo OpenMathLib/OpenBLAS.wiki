@@ -15,6 +15,18 @@ Notes
 
 See [[How-to-use-OpenBLAS-in-Microsoft-Visual-Studio]].
 
+The precompiled binaries available with each release (in https://github.com/xianyi/OpenBLAS/releases) are
+created with MinGW (as described in Section 2 of the wiki page mentioned above) using an option list of 
+"NUM_THREADS=64 TARGET=GENERIC DYNAMIC_ARCH=1 DYNAMIC_OLDER=1 CONSISTENT_FPCSR=1" - they should work on
+any x86 or x86_64 computer. The zip archive contains the include files, static and dll libraries as well
+as configuration files for getting them found via CMAKE or pkgconfig - just create a suitable folder for
+your OpenBLAS installation and unzip it there. (Note that you will need to edit the provided openblas.pc
+and OpenBLASConfig.cmake to reflect the installation path on your computer, as distributed they have "win"
+or "win64" reflecting the local paths on the system they were built on). Some programs will expect the DLL
+name to be lapack.dll, blas.dll, or (in the case of the statistics package "R") even Rblas.dll to act as a
+direct replacement for whatever other implementation of BLAS and LAPACK they use by default. Just copy the
+openblas.dll to the desired name(s).
+
 ### Mac OSX
 
 If your CPU is Sandy Bridge, please use Clang version 3.1 and above. The Clang 3.0 will generate the wrong AVX binary code of OpenBLAS.
