@@ -99,7 +99,7 @@ We use netlib blas test, cblas test, and LAPACK test. Meanwhile, we use [BLAS-Te
 * Run LAPACK test. e.g. `make lapack-test`.
 * Clone [BLAS-Tester](https://github.com/xianyi/BLAS-Tester), which can compare the OpenBLAS result with netlib reference BLAS.
 
-The project makes use of several Continuous Integration (CI) services conveniently interfaced with github to automatically check compilability on a number of platforms. We also set up a buildbot at http://build.openblas.net
+The project makes use of several Continuous Integration (CI) services conveniently interfaced with github to automatically check compilability on a number of platforms.
 Lastly, the testsuites included with "numerically heavy" projects like Julia, NumPy, Octave or QuantumEspresso can be used for regression testing.
 
 ## Benchmarking
