@@ -1,6 +1,6 @@
 ## Prerequisites
 
-In addition to the Android NDK, you will need both Perl and a C compiler on the build host as these are currently
+In addition to the Android NDK, you will need a C compiler on the build host as this is currently
 required by the OpenBLAS build environment.
 
 
@@ -31,7 +31,7 @@ On a Mac, it may also be necessary to give the complete path to the `ar` utility
 ```
 AR=${NDK_BUNDLE_DIR}/toolchains/arm-linux-androideabi-4.9/prebuilt/darwin-x86_64/bin/arm-linux-androideabi-gcc-ar
 ```
-otherwise you may get a linker error complaining about a "malformed archive header name at 8" when the native OSX ar command was invoked instead.
+otherwise you may get a linker error complaining about a "malformed archive header name at 8" when the native OSX ar command was invoked instead. Note that with recent NDK versions, the AR tool may be named `llvm-ar` rather than what is assumed above. 
  
 ## Build ARMV8 with clang
 ```
@@ -57,10 +57,12 @@ Note: For NDK 23b, something as simple as
 export PATH=/opt/android-ndk-r23b/toolchains/llvm/prebuilt/linux-x86_64/bin/:$PATH
 make HOSTCC=gcc CC=/opt/android-ndk-r23b/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang ONLY_CBLAS=1 TARGET=ARMV8
 ```
-appears to be sufficient on Linux.
+appears to be sufficient on Linux. On OSX, setting AR to the ar provided in the "bin" path of the NDK (probably llvm-ar) is also necessary.
 
 ## Alternative script which was tested on OSX with NDK(21.3.6528147)
-This script will build openblas for 3 architecture (ARMV7,ARMV8,X86) and put them with `sudo make install` to `/opt/OpenBLAS/lib`
+This script will build openblas for 3 architecture (ARMV7,ARMV8,X86) and put them with `sudo make install` to `/opt/OpenBLAS/lib`.
+Of course you can also copy only the section that is of interest to you - also notice that the AR= line may need adapting to the
+name of the ar tool provided in your $TOOLCHAIN/bin - for example llvm-ar in some recent NDK versions.
 ```
 export NDK=YOUR_PATH_TO_SDK/Android/sdk/ndk/21.3.6528147
 export TOOLCHAIN=$NDK/toolchains/llvm/prebuilt/darwin-x86_64
