@@ -54,6 +54,7 @@
 + **[Speed varies wildly between individual runs on a typical ARMV8 smartphone processor](#biglittle)** 
 + **[I cannot get OpenBLAS to use more than a small subset of available cores on a big system](#numthreads)** 
 + **[Getting "ELF load command address/offset not properly aligned" when loading libopenblas.so](#ELFoffset)**
++ **[Using OpenBLAS with OpenMP](#OpenMP)**
 <hr noshade="noshade">
 
 ### General questions
@@ -422,4 +423,10 @@ Multithreading support in OpenBLAS requires the use of internal buffers for shar
 
 If you get a message "error while loading shared libraries: libopenblas.so.0: ELF load command address/offset not properly aligned" when starting a program that is (dynamically) linked to OpenBLAS, this is very likely due to a bug in the GNU linker (ld) that is part of the
 GNU binutils package. This error was specifically observed on older versions of Ubuntu Linux updated with the (at the time) most recent binutils version 2.38, but an internet search turned up sporadic reports involving various other libraries dating back several years. A bugfix was created by the binutils developers and should be available in later versions of binutils.(See issue 3708 for details)
+
+#### <a name="OpenMP"></a>Using OpenBLAS with OpenMP
+
+OpenMP provides its own locking mechanisms, so when your code makes BLAS/LAPACK calls from inside OpenMP parallel regions it is imperative
+that you use an OpenBLAS that is built with USE_OPENMP=1, as otherwise deadlocks might occur. Furthermore, OpenBLAS will automatically restrict itself to using only a single thread when called from an OpenMP parallel region. When it is certain that calls will only occur
+from the main thread of your program (i.e. outside of omp parallel constructs), a standard pthreads build of OpenBLAS can be used as well. In that case it may be useful to tune the linger behaviour of idle threads in both your OpenMP program (e.g. set OMP_WAIT_POLICY=passive) and OpenBLAS (by redefining the THREAD_TIMEOUT variable at build time, or setting the environment variable OPENBLAS_THREAD_TIMEOUT smaller than the default 26) so that the two alternating thread pools do not unnecessarily hog the cpu during the handover.
  
