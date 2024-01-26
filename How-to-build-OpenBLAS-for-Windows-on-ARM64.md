@@ -1,5 +1,10 @@
 This page describes how to natively build OpenBLAS library for windows on arm64 targets.
 
+See [below](#xcomp) for how to cross-compile OpenBLAS for WoA on an x86_64 Windows host.
+
+_We hope that the procedure can be simplified for/by LLVM 17+ and its flang-new compiler for the FORTRAN parts (LAPACK) of the code but we have no means of verifying that as of January 2024._
+
+
 # Prerequisite
 
 Following tools needs to be installed
@@ -49,3 +54,24 @@ Classic flang has compatibility issues with cmake hence only BLAS routines can b
 ## `getarch.exe` execution error
 
 If you notice that platform-specific headers by `getarch.exe` are not generated correctly, It could be due to a known debug runtime DLL issue for arm64 platforms. Please check out [link](https://linaro.atlassian.net/wiki/spaces/WOAR/pages/28677636097/Debug+run-time+DLL+issue#Workaround) for the workaround.
+
+# <a id="xcomp"></a>Alternative: cross-compiling on Windows x86
+## Prerequisites:
+a working installation of LLVM and Ninja
+
+## Build
+ 1. Load into the appropriate cross compiling developer shell (in this case powershell, for cmd.exe it would be vcvarsamd64_arm64.bat): 
+      'C:\Program Files\Microsoft Visual Studio\2022\Professional\Common7\Tools\Launch-VsDevShell.ps1' -Arch arm64 -HostArch amd64
+
+ 2. Change to the folder where you unpacked the OpenBLAS sources if you haven't already, and create a subfolder for building. 
+    Then change into that folder. 
+
+ 3. Invoke the following CMake command
+
+    ```
+    cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release -DTARGET=ARMV8 -DCMAKE_CROSSCOMPILING=ON -DCMAKE_SYSTEM_NAME="Windows" -DARCH=arm     -DBINARY=64 -DCMAKE_SYSTEM_PROCESSOR=ARM64 -DCMAKE_C_COMPILER=clang-cl -DCMAKE_C_COMPILER_TARGET=arm64-pc-windows-msvc    -DCMAKE_ASM_COMPILER_TARGET=arm64-pc-windows-msvc.
+    ``` 
+    (Note the use of clang-cl instead of clang, and adding in the _COMPILER_TARGET entries. Without C_COMPILER_TARGET, clang-cl will be       trying to compile x64 machine code and not make it past the cmake generation step. Without ASM_COMPILER_TARGET the assembly files in openblas will fail to assemble because the assembler is trying to interpret them as x64 assembly.)
+
+ 4. Invoke Ninja for the actual compilation
+
