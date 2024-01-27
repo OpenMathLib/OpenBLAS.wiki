@@ -57,7 +57,7 @@ If you notice that platform-specific headers by `getarch.exe` are not generated 
 
 # <a id="xcomp"></a>Alternative: cross-compiling on Windows x86
 ## Prerequisites:
-a working installation of LLVM and Ninja (the versions included in the latest Visual Studio 2022 will do) 
+a working installation of LLVM and Ninja (the versions included in the latest Visual Studio 2022 will do, if you install its optional Llvm.Clang component) 
 
 ## Build
  1. Load into the appropriate cross compiling developer shell (in this case powershell, for cmd.exe it would be vcvarsamd64_arm64.bat): 
