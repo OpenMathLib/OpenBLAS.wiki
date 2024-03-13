@@ -6,7 +6,7 @@
 | ?gemm3m       | c,z           | gemm3m            |
 | ?imatcopy     | s,d,c,z       | in-place transpositon/copying   |
 | ?omatcopy     | s,d,c,z       | out-of-place transpositon/copying    |
-| ?geadd        | s,d,c,z       | matrix add   |
+| ?geadd        | s,d,c,z       | ATLAS-like matrix add B = &alpha;*A+&beta;*B  |
 | ?gemmt        | s,d,c,z       | gemm but only a triangular part updated|
 
 * BLAS-like and Conversion functions for bfloat16 (available when OpenBLAS was compiled with BUILD_BFLOAT16=1)
